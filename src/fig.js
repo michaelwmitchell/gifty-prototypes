@@ -13,7 +13,7 @@
   /* spec: {id, lines (text), acts:{label:act}, hits:[[x,y,w,h,act]], step:n, title} */
   function figScreen(key){return function(){var D=FIGDATA[key],lines=D.lines.split('\n'),o='',h=844,btns=[],texts=[],barN=0,hdr=null,i,t,tok,ln;
     for(i=0;i<lines.length;i++){ln=lines[i];if(!ln||ln.charAt(0)==='#'){if(ln.charAt(0)==='#'){var m=/ h=(\d+)/.exec(ln);if(m)h=+m[1]}continue}
-      if(ln.indexOf('hdr ')===0){hdr=ln.slice(4);continue}
+      if(ln==='hdr'||ln.indexOf('hdr ')===0){hdr=ln.slice(4);continue}
       if(ln.charAt(0)==='P'&&ln.charAt(1)===' '){if(ln.indexOf(' o')<0)barN++;continue}
       var bar=ln.indexOf(' | ')>0?ln.indexOf(' | '):-1,head=bar>0?ln.slice(0,bar):ln,body=bar>0?ln.slice(bar+3):'';tok=head.split(' ');var k=tok[0],x=+tok[1],y=+tok[2],w=+tok[3],hh=+tok[4],op=fkv(tok,'o'),ad,st='';
       if(k==='B'){if(y===118&&hh===4&&w===76){if(op==null)barN++;continue}

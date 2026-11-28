@@ -131,3 +131,94 @@ X 28 784 334 24 C P6 16 #141210 0 0 - | Delete my details`,hits:[[262,578,100,60
  var L='# S09b h=1164\nhdr\nX 28 124 334 88 L OB 44 #141210 0 44 - | EVERY STATE\\nA GIFT CAN BE.\nX 28 224 334 20 L P4 13 #141210 0 0 - o=0.6 | Each one needs a card on the dashboard.\n';
  rows.forEach(function(r,i){var y=268+i*80,pw=Math.round(r[2].length*6.4+20);L+='B 28 '+y+' 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1\nX 52 '+(y+14)+' 150 21 L P6 14 #141210 0 0 - | '+r[0]+'\nX 52 '+(y+34)+' 200 45 L P4 11 #8a8077 0 15 - | '+r[1]+'\nB '+(338-pw)+' '+(y+13)+' '+pw+' 22 c='+r[3]+' r=11'+(r[5]?' l='+r[5]+'/1':'')+'\nX '+(348-pw)+' '+(y+17)+' '+(pw-20)+' 14 C P6 9 '+r[4]+' 1 0 - | '+r[2]+'\n'});
  FIGDATA.S09b={title:'GIFT STATES',acts:{},lines:L}})();
+FIGDATA.S05B={title:'FUND THIS GIFT',acts:{'Continue':'next'},lines:`# S05B h=844
+hdr
+X 28 128 334 96 L OB 50 #141210 0 48 - | SEND YOUR\\nGIFT.
+B 28 260 334 224 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+B 52 288 28 28 c=#141210 r=14
+X 52 293 28 20 C P6 13 #fbf7ee 0 0 - | 1
+X 92 290 246 21 L P6 14 #141210 0 0 - | Create an Internet Identity
+X 92 312 246 68 L P4 12 #8a8077 0 17 - | Your device's passkey (Face ID, fingerprint or PIN) makes one in seconds. It's how you'll access your gift dashboard later.
+B 52 388 28 28 c=#141210 r=14
+X 52 393 28 20 C P6 13 #fbf7ee 0 0 - | 2
+X 92 390 246 21 L P6 14 #141210 0 0 - | Pay from any Bitcoin app
+X 92 412 246 51 L P4 12 #8a8077 0 17 - | We'll show an address and the exact amount. Send it from a Bitcoin app on this phone or scan from another device.
+B 28 716 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
+X 28 733 334 24 C P6 16 #fbf7ee 0 0 - | Continue`};
+FIGDATA.S06B={title:'FUND THIS GIFT',acts:{'Pay with a Bitcoin app':'next','COPY ADDRESS':'toast:Address copied. Nothing was sent in this prototype.','COPY AMOUNT':'toast:Amount copied. Nothing was sent in this prototype.'},hits:[[28,556,334,64,'toast:Paying from your balance comes with accounts, after the prototype.']],lines:`# S06B h=844
+hdr
+X 28 128 334 15 L P5 10 #141210 1.4 0 - | WAITING FOR YOUR BITCOIN
+X 28 148 334 46 L P6 38 #141210 0 46 - | 126,620 sat
+X 28 200 334 18 L P4 12 #141210 0 0 - | Send exactly this: 0.00126620 BTC. Bitcoin only.
+X 28 222 334 17 L P4 11 #141210 0 17 - o=0.6 | Your gift link is ready to share once this lands.
+B 28 244 334 116 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 268 160 15 L P5 10 #8a8077 1.2 0 - | GIFT TO JAMIE
+X 178 264 160 20 R P6 13 #141210 0 0 - | 120,500 sat
+B 52 288 286 1 c=#e4dccb
+X 52 302 160 15 L P5 10 #8a8077 1.2 0 - | PROCESSING FEE
+X 178 298 160 20 R P6 13 #141210 0 0 - | 6,000 sat
+B 52 322 286 1 c=#e4dccb
+X 52 336 160 15 L P5 10 #8a8077 1.2 0 - | DEPOSIT FEES
+X 178 332 160 20 R P6 13 #141210 0 0 - | 120 sat
+B 28 376 334 104 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 400 286 15 L P5 10 #8a8077 1.2 0 - | DEPOSIT ADDRESS
+X 52 422 286 44 L MM 13 #141210 0 22 - | bc1q 8f2k 9x0v 4mzp 7wq3\\nh5rt e2ly n6cu d8sa jk4t
+B 28 500 135 44 c=#fbf7ee r=22 d=0,6,16,-2,#000000/0.1
+X 28 515 135 15 C P6 10 #141210 1.2 0 - | COPY ADDRESS
+B 173 500 135 44 c=#fbf7ee r=22 d=0,6,16,-2,#000000/0.1
+X 173 515 135 15 C P6 10 #141210 1.2 0 - | COPY AMOUNT
+B 318 500 44 44 c=#fbf7ee r=22 d=0,6,16,-2,#000000/0.1
+V 330 512 20 20 qr-code #141210
+B 28 556 334 64 c=#efe9dc r=24
+X 52 574 254 20 L P6 13 #141210 0 0 - | Pay from your balance
+X 52 592 254 17 L P4 11 #8a8077 0 0 - | 126,520 sat + 10 sat fee. Settles in seconds.
+V 318 578 20 20 arrow-right #141210
+B 28 640 334 72 c=#efe9dc r=24
+V 52 658 20 20 warning-circle #141210
+X 84 652 254 34 L P4 11 #8a8077 0 17 - | Bitcoin only, exact amount. A send below the minimum shown here never converts.
+B 28 716 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
+X 28 733 334 23 C P6 15 #fbf7ee 0 0 - | Pay with a Bitcoin app`};
+FIGDATA.S06c={acts:{'Text':'toast:Opens your Text app with the gift image and link.','WhatsApp':'toast:Opens WhatsApp with the gift image and link.','Email':'toast:Opens your email app with the gift image and link.','More':'toast:Opens your phone share sheet.','Copy link':'toast:Link copied. Nothing was sent in this prototype.'},lines:`# S06c h=980
+X 28 96 334 48 L OB 50 #141210 0 48 - | IT’S FUNDED.
+X 28 156 334 42 L P4 14 #141210 0 21 - | Now it’s yours to deliver. Choose how to send it to Jamie.
+B 28 232 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+B 44 244 40 48 c=#141210 r=12
+V 52 256 24 24 BTC #f7931a
+X 96 250 76 15 L P5 10 #8a8077 1.2 0 - | YOUR GIFT IS
+X 96 268 187 21 L P6 14 #141210 0 0 - | Bitcoin · $100 · 0.00120 BTC
+B 28 336 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
+X 28 353 334 24 C P6 16 #fbf7ee 0 0 - | Text
+B 28 404 334 56 r=28 l=#141210/1.5
+X 28 421 334 24 C P6 16 #141210 0 0 - | WhatsApp
+B 28 472 334 56 r=28 l=#141210/1.5
+X 28 489 334 24 C P6 16 #141210 0 0 - | Email
+B 28 540 334 56 r=28 l=#141210/1.5
+X 28 557 334 24 C P6 16 #141210 0 0 - | More
+B 28 608 334 56 r=28 l=#141210/1.5
+X 28 625 334 24 C P6 16 #141210 0 0 - | Copy link
+B 28 688 334 281 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 706 294 15 L P5 10 #141210 0 0 - | HOW THIS WORKS
+X 48 731 294 80 L P4 13 #141210 0 0 - | 1. Tap Text, WhatsApp or Email. That app opens with the gift image and link already in a new message. More opens your phone’s own share sheet.
+X 48 821 294 20 L P4 13 #141210 0 0 - | 2. You choose who it goes to, and you send it.
+X 48 851 294 100 L P6 13 #141210 0 0 - | 3. Gifty hasn’t emailed Jamie and won’t send reminders, unless you switch to Gifty before it’s opened. We’ll email you when it’s funded and opened. Following up with Jamie is up to you.`};
+FIGDATA.S06d={acts:{'Send via email':'toast:Opens your email app.','Send via text':'toast:Opens your Text app.','Send via WhatsApp':'toast:Opens WhatsApp.'},lines:`# S06d h=978
+X 28 76 334 48 L OB 50 #141210 0 48 - | IT’S FUNDED.
+X 28 130 334 34 L P4 11 #8a8077 0 0 - | Here’s what Jamie will see. The gift image and link are copied into your message.
+B 20 204 350 714 c=#ffd000 r=24 d=0,6,16,-2,#000000/0.1
+B 20 204 350 150 img
+X 44 378 302 27 L P7 18 #141210 0 0 - | gifty
+X 44 410 302 68 L OB 34 #141210 0 34 - | HAPPY BIRTHDAY, JAMIE.
+B 44 498 302 72 c=#fbf7ee r=20
+B 60 510 40 48 c=#141210 r=12
+V 68 522 24 24 BTC #f7931a
+X 112 516 180 15 L P5 10 #8a8077 1.2 0 - | CHIP SENT YOU
+X 112 534 180 21 L P6 14 #141210 0 0 - | $100 in Bitcoin
+B 44 586 302 96 c=#fbf7ee r=20
+X 68 606 254 15 L P5 10 #8a8077 1.2 0 - | A NOTE FROM CHIP
+X 68 628 254 38 L P4 13 #141210 0 19 - | Happy birthday, Jamie! Hope this one kicks off something big.
+B 44 702 302 54 c=#141210 r=27 d=0,6,16,-2,#000000/0.1
+X 44 718 302 24 C P6 16 #fbf7ee 0 0 - | Send via email
+B 44 770 302 54 r=27 l=#141210/1.5
+X 44 786 302 24 C P6 16 #141210 0 0 - | Send via text
+B 44 838 302 54 r=27 l=#141210/1.5
+X 44 854 302 24 C P6 16 #141210 0 0 - | Send via WhatsApp`};
