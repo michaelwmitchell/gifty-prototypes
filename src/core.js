@@ -65,6 +65,7 @@
       +'<div class="hl" style="left:28px;top:130px;font-size:56px;line-height:56px;width:334px">'+ent.id+'</div>'+tx(28,200,ent.name,{f:6,s:16,w:334,wrap:1,lh:22})
       +box(28,286,334,150,{bg:CR,r:24,sh:SH1,in:tx(24,24,'This screen isn’t in the prototype yet. Use the screen list to jump to one that is, or keep going.',{s:13,c:MD,w:286,wrap:1,lh:20})})+cta(716,'Next screen','next')}}}
 /*__MENU__*/
+/*__FIG__*/
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance';
   var REG={send:[
