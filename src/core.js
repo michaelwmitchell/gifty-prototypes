@@ -103,18 +103,18 @@
     {id:'R03d',name:'Sealed, lessons optional',fn:r03d,mode:'hero',tag:'capture',group:VAR,node:'1646:2350'},
     {id:'R05b',name:'Lessons done + matured, unsealed',fn:figScreen('R05b'),next:'R06',group:VAR,node:'1646:2721'},
     {id:'R05c',name:'Matured, unsealed, no lessons',fn:figScreen('R05c'),next:'R06',group:VAR,node:'1646:2899'},
-    {id:'R05d',name:'No lessons, no claim date, claimable',group:VAR,node:'1646:3518'},
-    {id:'R06',name:'Claimed · gift-page style',group:BAL,node:'1646:3707'},
-    {id:'R06d',name:'Protect your gift',group:BAL,node:'1646:3275'},
+    {id:'R05d',name:'No lessons, no claim date, claimable',fn:figScreen('R05d'),next:'R06',group:VAR,node:'1646:3518'},
+    {id:'R06',name:'Claimed · gift-page style',fn:figScreen('R06'),group:BAL,node:'1646:3707'},
+    {id:'R06d',name:'Protect your gift',fn:figScreen('R06d'),group:BAL,node:'1646:3275'},
     {id:'W01',name:'Your Balance · home',group:BAL,node:'1646:3728'},
-    {id:'R07',name:'Bitcoin · asset screen',group:BAL,node:'1646:3306'},
-    {id:'R07b',name:'Bitcoin · Withdraw',group:BAL,node:'1646:3357'},
-    {id:'R07c',name:'Bitcoin · Deposit',group:BAL,node:'1646:3773'},
+    {id:'R07',name:'Bitcoin · asset screen',fn:figScreen('R07'),group:BAL,node:'1646:3306'},
+    {id:'R07b',name:'Bitcoin · Withdraw',fn:figScreen('R07b'),group:BAL,node:'1646:3357'},
+    {id:'R07c',name:'Bitcoin · Deposit',fn:figScreen('R07c'),group:BAL,node:'1646:3773'},
     {id:'R08',name:'Your gifts · Received',fn:r08,group:BAL,node:'1646:3393'}]};
   REG.menu=[
     {id:'M01',name:'Settings',fn:m01,group:MENU,node:''},{id:'M02',name:'Privacy',fn:m02,group:MENU,node:''},{id:'M03',name:'Terms of service',fn:m03,group:MENU,node:''},
     {id:'M04',name:'Report an issue',fn:m04,group:MENU,node:'',next:'M04b'},{id:'M04b',name:'Report sent',fn:m04b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:''}];
-  REG.recv.forEach(function(e){if(e.id==='W01')e.fn=w01});
+  REG.recv.forEach(function(e){if(e.id==='W01')e.fn=figScreen('W01')});
   REG.send.concat(REG.recv,REG.menu).forEach(function(e){if(!e.fn)e.tag='to build'});
   var state_defaults={amt:100,occ:'because',occName:'Just because'};
   state.id='S01a';state.bp='mobile';
@@ -168,6 +168,7 @@
     else if(k==='occ'){state.occName=a.dataset.v;var m={'Just because':'because','Birthday':'birthday','Graduation':'graduation','Wedding':'wedding','Holiday':'holiday','Christmas':'christmas'}[a.dataset.v];var cs=document.getElementById('cs'),sl=cs?cs.scrollLeft:0;render();var c2=document.getElementById('cs');if(c2){c2.style.scrollBehavior='auto';c2.scrollLeft=sl;c2.getBoundingClientRect();c2.style.scrollBehavior='smooth';var on=c2.querySelector('[data-v="'+a.dataset.v+'"]');if(on){var tgt=on.offsetLeft+on.offsetWidth/2-c2.clientWidth/2+(on.parentNode.offsetLeft||0);c2.scrollLeft=Math.max(0,tgt)}}setOcc(m,true)}
     else if(k==='toast')toast(a.dataset.id||'');
     else if(k==='goid')go(state.flow,a.dataset.id,1);
+    else if(k==='toW')go('recv','W01',1);
     else if(k==='toR8')go('recv','R08',1);
     else if(k==='toS8')go('send','S08',1);
     else if(k==='restart')restart();

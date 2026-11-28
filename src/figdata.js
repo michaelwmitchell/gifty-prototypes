@@ -341,3 +341,160 @@ FIGDATA.R04b={title:'LEARN & UNLOCK',hits:[],acts:{'Mark as completed':'next'},l
  FIGDATA['R05'+v]={nochrome:1,acts:{'Claim your $100':'next','View all lessons':'toast:All lessons open in the real app.','Delete my details':'toast:Details deleted in the real app.'},hits:[[28,b+164+166,163,154,'next'],[28,482,190,36,'toast:The welcome video plays in the real app.'],[28,f+93,334,21,'toast:Details deleted in the real app.']],lines:L}}
  build('a');build('b');build('c');
  FIGDATA.R05=FIGDATA.R05a;})();
+FIGDATA.R06={nochrome:1,acts:{'Go to your balance':'toW','Re-gift':'toast:Re-gifting opens the Send flow in the real app.','Delete my details':'toast:Details deleted in the real app.'},hits:[[28,880,334,21,'toast:Details deleted in the real app.']],lines:`# R06 h=929
+B 0 0 390 540 c=#5b4a3a
+B 0 0 390 540 g=#14120f/0@0,#14120f/0.55@0.4,#14120f/0.95@1
+X 28 262 300 15 L P5 10 #fbf7ee 1.4 0 - | FOR YOUR BIRTHDAY  ·  FROM CHIP
+X 28 284 334 150 L OB 56 #fbf7ee 0 0 - | HAPPY\\nBIRTHDAY,\\nJAMIE!
+X 28 448 334 23 L P4 15 #fbf7ee 0 0 - | 0.00120 BTC is now in your balance.
+B 28 224 96 26 c=#ffd000 r=12
+X 40 230 76 15 C P6 10 #141210 1.2 0 - | CLAIMED
+B 28 560 334 148 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1
+X 52 586 286 15 L P5 10 #8a8077 1.2 0 - | BALANCE TO DATE
+X 52 608 286 52 L P6 40 #141210 0 52 - | $112.00
+X 52 666 286 18 L P4 12 #8a8077 0 0 - | 0.00120 BTC  ·  up $12 since Chip sent it
+B 28 728 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
+X 28 745 334 24 C P6 16 #fbf7ee 0 0 - | Go to your balance
+B 28 796 334 56 r=28 l=#141210/1.5
+X 28 813 334 24 C P6 16 #141210 0 0 - | Re-gift
+X 28 880 334 21 C P6 14 #141210 0 0 - | Delete my details`};
+FIGDATA.R06d={title:' ',acts:{'Open Internet Identity':'toast:Internet Identity opens in a new tab in the real app.','I’ve done it':'next','Later':'next'},lines:`# R06d h=920
+hdr
+X 28 126 334 96 L OB 50 #141210 0 48 - | PROTECT YOUR GIFT.
+X 28 236 334 69 L P4 15 #141210 0 0 - | Add a second way in. If you lose your phone or your Google account, this is how you get back to your bitcoin. Gifty can’t do it for you.
+B 28 310 334 172 c=#fbf7ee r=26 d=0,6,16,-2,#000000/0.1
+X 50 334 150 15 L P5 10 #6e6459 1.4 0 - | WHY IT MATTERS
+X 50 363 290 63 L P4 14 #141210 0 0 - | On Internet Identity, sign in the same way you did here, then add a recovery email or a 24-word recovery phrase.
+X 50 440 290 18 L P4 12 #6e6459 0 0 - | Gifty never shows or sees your recovery phrase.
+B 28 647 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
+X 28 664 334 24 C P6 16 #fbf7ee 0 0 - | Open Internet Identity
+B 28 715 334 56 r=28 l=#141210/1.5
+X 28 732 334 24 C P6 16 #141210 0 0 - | I’ve done it
+B 28 783 334 56 r=28 l=#141210/1.5
+X 28 800 334 24 C P6 16 #141210 0 0 - | Later
+X 28 852 334 18 C P4 12 #141210 0 0 - | We’ll remind you on each visit until you tell us it’s done.`};
+FIGDATA.W01={hits:[[268,202,76,32,'goid:R06d'],[44,317,302,72,'goid:R07']],acts:{},lines:`# W01 h=844
+X 28 96 323 48 L OB 50 #141210 0 48 - | YOUR BALANCE.
+X 28 152 300 15 L P5 10 #141210 1.4 0 - | TOTAL $1,033.50 · UPDATED JUST NOW
+B 28 184 334 68 c=#141210 r=20
+X 46 198 160 21 L P6 14 #fbf7ee 0 0 - | Protect your gift
+X 46 220 200 18 L P4 12 #fbf7ee 0 0 - | Add a backup way to sign in.
+B 268 202 76 32 c=#ffd000 r=16
+X 268 208 76 20 C P6 13 #141210 0 0 - | Set up
+B 28 276 334 293 c=#e0d9c7 r=24 d=0,10,28,0,#000000/0.1
+X 44 292 80 15 L P5 10 #8a8077 1.2 0 - | ASSETS
+B 44 317 302 72 c=#ffffff r=16 d=0,1,2,0,#14120f/0.1
+B 58 331 44 44 c=#f1ebdf r=12
+V 68 341 24 24 BTC #f7931a
+X 114 333 100 21 L P6 14 #141210 0 0 - | Bitcoin
+X 114 356 100 17 L P4 11 #8a8077 0 0 - | 0.01245 BTC
+X 214 342.5 100 21 R P6 14 #141210 0 0 - | $1,033.50
+X 326 338 10 30 L P4 20 #8a8077 0 0 - | ›
+B 44 399 302 72 c=#ffffff r=16 d=0,1,2,0,#14120f/0.1 o=0.7
+B 58 413 44 44 c=#f1ebdf r=12
+X 114 415 100 21 L P6 14 #141210 0 0 - | Ethereum
+X 114 438 130 17 L P4 11 #8a8077 0 0 - | Not available yet
+B 279 422 51 26 c=#1a1a1a/0.1 r=100
+X 289 426 40 18 L P4 12 #8a8077 0 0 - | Soon
+B 44 481 302 72 c=#ffffff r=16 d=0,1,2,0,#14120f/0.1 o=0.7
+B 58 495 44 44 c=#f1ebdf r=12
+X 114 497 100 21 L P6 14 #141210 0 0 - | Solana
+X 114 520 130 17 L P4 11 #8a8077 0 0 - | Not available yet
+B 279 504 51 26 c=#1a1a1a/0.1 r=100
+X 289 508 40 18 L P4 12 #8a8077 0 0 - | Soon
+X 28 585 334 34 C P4 11 #141210 0 0 - | Shows Bitcoin from gifts you’ve claimed. More assets later, Bitcoin only for now.`};
+FIGDATA.R07={title:' ',hits:[[268,202,76,32,'goid:R06d'],[28,744,159,120,'goid:R07c'],[203,744,159,120,'goid:R07b']],acts:{},lines:`# R07 h=968
+hdr
+X 28 96 250 48 L OB 50 #141210 0 48 - | BITCOIN.
+X 28 152 280 15 L P5 10 #141210 1.4 0 - | YOUR BALANCE · UPDATED JUST NOW
+B 28 184 334 68 c=#141210 r=20
+X 46 198 160 21 L P6 14 #fbf7ee 0 0 - | Protect your gift
+X 46 220 200 18 L P4 12 #fbf7ee 0 0 - | Add a backup way to sign in.
+B 268 202 76 32 c=#ffd000 r=16
+X 268 208 76 20 C P6 13 #141210 0 0 - | Set up
+B 28 268 334 196 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+V 52 292 44 44 BTC #f7931a
+X 108 296 100 21 L P6 14 #141210 0 0 - | Bitcoin
+X 108 318 120 15 L P5 10 #6b665e 1.2 0 - | YOUR BALANCE
+X 298 304 40 18 R P5 12 #6b665e 0 0 - | BTC
+X 52 356 230 44 L OB 40 #141210 0 44 - | 0.01245 BTC
+X 52 408 160 24 L P5 16 #6b665e 0 0 - | $1,033.50 USD
+B 254 406 84 26 c=#141210 r=13
+X 254 411 84 17 C P6 11 #fbf7ee 0 0 - | + 1.8% · 7D
+B 28 480 334 36 c=#efe9dc r=18
+X 28 490 83.5 18 C P5 12 #6b665e 0 0 - | Day
+B 114.5 483 77.5 30 c=#fbf7ee r=15 d=0,2,6,0,#000000/0.1
+X 111.5 490 83.5 18 C P6 12 #141210 0 0 - | Week
+X 195 490 83.5 18 C P5 12 #6b665e 0 0 - | Month
+X 278.5 490 83.5 18 C P5 12 #6b665e 0 0 - | Year
+B 28 528 334 196 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+B 52 552 8 8 c=#6b665e r=4
+X 66 548 100 17 L P5 11 #6b665e 0 0 - | Low  $1,001
+B 220 552 8 8 c=#1c7d4d r=4
+X 234 548 100 17 L P5 11 #6b665e 0 0 - | High  $1,058
+V 52 584 300 90.9 Chart_·_area #000
+V 52 584 300 62.9 Chart_·_line #000
+X 52 692 120 18 L P6 12 #141210 0 0 - | 1 BTC = $83,012
+X 160 695 178 14 R P5 9 #6b665e 0 0 - | Sat · Sun · Mon · Tue · Wed · Thu · Fri
+B 28 744 159 120 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+B 83.5 764 48 48 c=#141210 r=24
+X 28 824 159 24 C P6 16 #141210 0 0 - | Deposit
+B 203 744 159 120 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+B 258.5 764 48 48 c=#ffd000 r=24
+X 203 824 159 24 C P6 16 #141210 0 0 - | Withdraw
+X 28 880 334 51 C P4 11 #141210 0 0 - | Deposits arrive after a few network confirmations. Withdrawals go to any bitcoin address, above the network’s minimum.`};
+FIGDATA.R07b={title:' ',acts:{'Review withdrawal':'toast:Withdrawals are reviewed and sent in the real app.'},lines:`# R07b h=884
+hdr
+X 28 96 260 48 L OB 50 #141210 0 48 - | WITHDRAW.
+X 28 152 300 15 L P5 10 #141210 1.4 0 - | AVAILABLE · 0.01245 BTC · $1,033.50
+B 28 184 334 176 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+X 52 206 80 15 L P5 10 #6b665e 1.2 0 - | AMOUNT
+B 286 200 52 26 c=#efe9dc r=13
+X 286 205 52 17 C P6 11 #141210 1 0 - | MAX
+X 52 240 200 48 L OB 44 #141210 0 48 - | $250.00
+X 52 296 220 20 L P5 13 #6b665e 0 0 - | ≈ 0.00301 BTC · 301,000 sat
+B 298 292 40 24 c=#efe9dc r=12
+X 298 296 40 18 C P6 12 #141210 0 0 - | ⇅
+X 52 330 230 17 L P4 11 #6b665e 0 0 - | Available 0.01245 BTC · $1,033.50
+B 28 376 334 150 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+X 52 398 200 15 L P5 10 #6b665e 1.2 0 - | TO BITCOIN ADDRESS
+B 52 422 286 48 c=#ffffff r=14 l=#e4dccb/1
+X 68 436 160 21 L P4 14 #6b665e 0 0 - | bc1q…  paste or scan
+B 238 432 46 28 c=#efe9dc r=14
+X 238 439 46 15 C P6 10 #141210 0.8 0 - | PASTE
+B 288 432 42 28 c=#141210 r=14
+X 288 439 42 15 C P6 10 #fbf7ee 0.8 0 - | SCAN
+X 52 480 286 34 L P4 11 #141210 0 0 - | Bitcoin main network only. Withdrawals can’t be reversed, so double-check it.
+B 28 542 334 88 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+X 52 562 60 18 L P5 12 #6b665e 0 0 - | Fee
+X 188 562 150 18 R P6 12 #141210 0 0 - | ~1,200 sat · $1.00
+B 52 586 286 1 c=#e4dccb
+X 52 598 120 18 L P5 12 #6b665e 0 0 - | Arrives (est.)
+X 168 598 170 18 R P6 12 #141210 0 0 - | ≈ 0.00300 BTC · $249.00
+B 28 716 334 56 c=#141210 r=28 d=0,8,18,-4,#14120f/0.2
+X 28 732 334 24 C P6 16 #fbf7ee 0 0 - | Review withdrawal
+X 28 788 334 51 C P4 11 #141210 0 0 - | The minimum is read live from the network (50,000 sat today). It moves with Bitcoin fees, and the fee comes off what you send. A smaller balance can still go out as ckBTC.`};
+FIGDATA.R07c={title:'DEPOSIT',acts:{'COPY ADDRESS':'toast:Address copied. Nothing was sent in this prototype.','Open a Bitcoin app on this phone':'toast:Opens your Bitcoin app in the real thing.','Email me when it arrives':'toast:Done. You would get an email when it arrives.'},hits:[],lines:`# R07c h=844
+hdr
+X 28 128 334 15 L P5 10 #141210 1.4 0 - | ADD BITCOIN TO YOUR BALANCE
+X 28 148 334 46 L P6 38 #141210 0 46 - | Deposit Bitcoin
+X 28 200 334 18 L P4 12 #141210 0 0 - | Send any amount from another app or an exchange.
+X 28 222 334 17 L P4 11 #141210 0 17 - o=0.6 | It shows up in your balance once the network confirms it.
+B 28 244 334 104 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+X 52 268 286 15 L P5 10 #8a8077 1.2 0 - | DEPOSIT ADDRESS
+X 52 290 286 44 L MM 13 #141210 0 22 - | bc1q 8f2k 9x0v 4mzp 7wq3\\nh5rt e2ly n6cu d8sa jk4t
+B 28 368 135 44 c=#fbf7ee r=22 d=0,1,2,0,#14120f/0.1
+X 28 383 135 15 C P6 10 #141210 1.2 0 - | COPY ADDRESS
+B 318 368 44 44 c=#fbf7ee r=22 d=0,6,16,-2,#000000/0.1
+V 330 380 20 20 qr-code #141210
+B 28 440 334 59 c=#efe9dc r=24 d=0,1,2,0,#14120f/0.1
+V 52 458 20 20 warning-circle #141210
+X 84 452 254 34 L P4 11 #8a8077 0 17 - | Bitcoin only. Very small sends can’t be credited; the live minimum shows here.
+B 28 512 334 186 c=#fbf7ee r=24
+X 48 528 294 17 L P5 11 #625a52 1.2 0 - | EMAIL WHEN IT ARRIVES
+X 48 553 294 63 L P4 14 #141210 0 0 - | Get an email when your deposit arrives. Internet Identity shares your verified address, so there’s nothing to type.
+B 48 624 294 58 c=#141210 r=28
+X 48 641 294 24 C P6 16 #fbf7ee 0 0 - | Email me when it arrives
+B 28 716 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
+X 28 733 334 23 C P6 15 #fbf7ee 0 0 - | Open a Bitcoin app on this phone`};
+FIGDATA.R05d=(function(){var c=FIGDATA.R05c,o={};for(var k in c)o[k]=c[k];o.lines=c.lines.replace('# R05c','# R05d').replace('UNSEALED  ·  SEP 24, 2027','READY TO CLAIM').replace('Matured and unsealed. It’s yours to claim.','Ready to claim, whenever you like.');return o})();
