@@ -71,7 +71,7 @@ js=js.replace("ctx.clearRect(0,0,390,CH)","ctx.clearRect(0,0,CW,CH)").replace("c
 # core block replaces old registry/render/handlers
 a=js.index("  var FL={send:")
 b=js.index("stepsEl.addEventListener('click'"); b=js.index("\n",b)+1
-core=open(os.path.join(here,'src/core.js')).read().replace('/*__MENU__*/',open(os.path.join(here,'src/menu.js')).read()).replace('/*__FIG__*/','var FIGDATA={};\n'+open(os.path.join(here,'src/fig.js')).read())
+core=open(os.path.join(here,'src/core.js')).read().replace('/*__MENU__*/',open(os.path.join(here,'src/menu.js')).read()).replace('/*__FIG__*/','var FIGDATA={};\n'+open(os.path.join(here,'src/fig.js')).read()+open(os.path.join(here,'src/figdata.js')).read())
 js=js[:a]+core+js[b:]
 # drawer block
 a=js.index("  /* tweak drawer (narrow screens)")

@@ -72,10 +72,10 @@
     {id:'S01a',name:'Choose your gift · on load',fn:s01a,group:SEND,node:'1646:817',next:'S01b'},
     {id:'S01b',name:'How much Bitcoin? · asset selected',fn:s01b,group:SEND,node:'1646:345'},
     {id:'S02',name:'Who is the lucky person?',fn:s02,group:SEND,node:'1646:426'},
-    {id:'S02b',name:'That address cannot open a gift',group:SEND,node:'1646:467'},
-    {id:'S02c',name:'Confirm this address',group:SEND,node:'1646:507'},
+    {id:'S02b',name:'That address cannot open a gift',fn:figScreen('S02b'),group:SEND,node:'1646:467'},
+    {id:'S02c',name:'Confirm this address',fn:figScreen('S02c'),next:'S03',group:SEND,node:'1646:507'},
     {id:'S03',name:'Personalize your gift',fn:s03,mode:'full',group:SEND,node:'1646:681'},
-    {id:'S03b',name:'Learn & Unlock · open right away',group:SEND,node:'1646:757'},
+    {id:'S03b',name:'Learn & Unlock · open right away',fn:figScreen('S03b'),next:'S04',group:SEND,node:'1646:757'},
     {id:'S03c',name:'Learn & Unlock · claim date set',group:SEND,node:'1646:961'},
     {id:'S04',name:'Review your gift',fn:s04,group:SEND,node:'1646:715'},
     {id:'S05',name:'Send your gift',fn:s05,group:SEND,node:'1646:534'},
@@ -166,6 +166,7 @@
     else if(k==='need')toast('Choose a gift first.');
     else if(k==='amt'){state.amt=+a.dataset.v;render()}
     else if(k==='occ'){state.occName=a.dataset.v;var m={'Just because':'because','Birthday':'birthday','Graduation':'graduation','Wedding':'wedding','Holiday':'holiday','Christmas':'christmas'}[a.dataset.v];var cs=document.getElementById('cs'),sl=cs?cs.scrollLeft:0;render();var c2=document.getElementById('cs');if(c2){c2.style.scrollBehavior='auto';c2.scrollLeft=sl;c2.getBoundingClientRect();c2.style.scrollBehavior='smooth';var on=c2.querySelector('[data-v="'+a.dataset.v+'"]');if(on){var tgt=on.offsetLeft+on.offsetWidth/2-c2.clientWidth/2+(on.parentNode.offsetLeft||0);c2.scrollLeft=Math.max(0,tgt)}}setOcc(m,true)}
+    else if(k==='goid')go(state.flow,a.dataset.id,1);
     else if(k==='toR8')go('recv','R08',1);
     else if(k==='toS8')go('send','S08',1);
     else if(k==='restart')restart();
