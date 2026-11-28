@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e1e22">
+<title>Gifty prototypes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=JetBrains+Mono:wght@500&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--page:#1e1e22;--rail:#2a2a30;--ink:#f4f4f6;--muted:#a6a6b0;--line:#3a3a42;--accent:#ffd000;--accent-ink:#141210;--font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;--dw:360px;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--font);min-height:100vh}
+button{font-family:var(--font);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* drawer */
+.drawer{position:fixed;left:0;top:0;bottom:0;width:var(--dw);max-width:92vw;z-index:50;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.32,.72,0,1),visibility 0s 0s}
+.drawer:not(.open){transform:translateX(-100%);visibility:hidden;transition:transform .3s cubic-bezier(.32,.72,0,1),visibility 0s .3s}
+.dtab{position:absolute;left:100%;top:44vh;width:24px;height:68px;visibility:visible;display:flex;align-items:center;justify-content:center;padding:0;background:var(--rail);color:var(--ink);border:1px solid var(--line);border-left:0;border-radius:0 12px 12px 0;cursor:pointer}
+.dtab svg{width:14px;height:14px;transition:transform .3s}
+.drawer.open .dtab svg{transform:rotate(180deg)}
+.dhead{padding:18px 16px 0;display:flex;flex-direction:column;gap:12px}
+.dhead h1{margin:0;font-size:16px;font-weight:600}
+.dhead p{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
+.tabs{display:flex;background:#1f1f24;border:1px solid var(--line);border-radius:999px;padding:2px}
+.tabs button{flex:1;font:600 12px var(--font);color:var(--muted);background:transparent;border:0;border-radius:999px;padding:9px 8px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#141210}
+.panel{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
+.panel[hidden]{display:none}
+.grp{display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.hint{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.pill{font:500 13px var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed=true],.seg button[aria-current=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pill.dark{background:var(--ink);color:#141210;border-color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.moves{display:flex;flex-wrap:wrap;gap:8px}
+.moves button{font:500 13px var(--font);color:var(--ink);background:#34343b;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.moves .play{background:var(--ink);color:#141210;border-color:var(--ink);min-width:92px}
+.moves .msg{flex-basis:100%;font-size:11px;color:var(--muted);min-height:16px}
+.moves button[aria-pressed=true]:not(.play){background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sh{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:6px 0 2px}
+.sl{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.sl li{display:flex;align-items:center;gap:4px}
+.sl .go{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;text-align:left;font:500 13px var(--font);color:var(--ink);background:transparent;border:0;border-radius:10px;padding:9px 10px;cursor:pointer}
+.sl .go b{font-weight:700;min-width:38px}
+.sl .go span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d6d6dc}
+.sl .go:hover{background:#34343b}
+.sl .go[aria-current=true]{background:#fff;color:#141210}
+.sl .go[aria-current=true] span{color:#141210}
+.sl .tag{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 6px;flex:none}
+.sl .go[aria-current=true] .tag{color:#555;border-color:#bbb}
+.sl .todo b,.sl .todo span{opacity:.5}
+.cbtn{flex:none;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;position:relative;background:transparent;color:var(--muted);border:0;border-radius:50%;cursor:pointer}
+.cbtn:hover{background:#34343b;color:var(--ink)}
+.cbtn svg{width:16px;height:16px}
+.cbtn i{position:absolute;top:2px;right:0;min-width:15px;height:15px;border-radius:8px;background:var(--accent);color:#141210;font:700 9px/15px var(--font);text-align:center;font-style:normal;padding:0 3px}
+/* stage */
+main{margin-left:0;padding:24px;display:flex;justify-content:center;transition:margin-left .3s cubic-bezier(.32,.72,0,1)}
+body.dock main{margin-left:var(--dw)}
+.stage-col{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.stage{position:relative;background:#ffd000;border-radius:6px;box-shadow:0 0 0 1px #0e0e11,0 20px 50px rgba(0,0,0,.5);overflow:hidden;flex:none}
+.stage .phone{position:absolute;top:0;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.phone canvas{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.scr,.chrome{position:absolute;left:0;top:0;transform-origin:0 0;color:#141210;font-family:'Poppins',system-ui,sans-serif}
+.scr{width:390px;z-index:1}
+.chrome{z-index:3;height:80px}
+.scr div,.chrome div{position:absolute}
+#mpop{position:absolute;z-index:20;transform-origin:top right;width:230px;padding:8px;background:#fbf7ec;border-radius:22px;box-shadow:0 18px 40px -8px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.08);font-family:'Poppins',system-ui,sans-serif;animation:mIn .18s ease-out}
+#mpop[hidden]{display:none}
+#mpop .mi{display:block;width:100%;text-align:left;background:none;border:0;border-radius:14px;padding:10px 14px;font:500 15px 'Poppins',system-ui,sans-serif;color:#141210;cursor:pointer}
+#mpop .mi:hover,#mpop .mi:focus-visible{background:#efe9dc;outline:0}
+#mpop .md{display:block;height:1px;background:#e4dcc8;margin:6px 10px}
+@keyframes mIn{from{opacity:0;transform:scale(.94)}}
+@keyframes ccIn{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+.scr:not(.noani) .cc{animation:ccIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+.scr .cc.dk{transition:transform .25s}.scr .cc.dk:hover{transform:translateY(-4px)}
+.cs{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){.scr .cc{animation:none!important}}
+.scr .t,.chrome .t{white-space:nowrap;line-height:normal}
+.scr .w{white-space:normal}
+.scr [contenteditable]{outline:0;-webkit-user-select:text;user-select:text}
+.scr [data-act],.chrome [data-act]{cursor:pointer}
+.hl{font-family:'Oswald',Impact,sans-serif;font-weight:700;line-height:48px;white-space:nowrap}
+.cs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}
+.cs::-webkit-scrollbar{display:none}
+.glass{pointer-events:none;z-index:2}
+#toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,12px);background:#141210;color:#fff;font:500 13px var(--font);padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* comments */
+#cfab{position:fixed;right:16px;bottom:16px;z-index:70;height:48px;padding:0 16px 0 14px;display:flex;align-items:center;gap:8px;background:rgba(30,30,34,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:24px;font:600 13px var(--font);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#cfab svg{width:18px;height:18px}
+#cpop{position:fixed;right:16px;bottom:74px;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;z-index:70;background:var(--rail);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.55);padding:16px;display:flex;flex-direction:column;gap:10px}
+#cpop[hidden]{display:none}
+#cpop h2{margin:0;font-size:14px;font-weight:600;line-height:1.35}
+#cpop label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;display:flex;flex-direction:column;gap:6px}
+#cpop input,#cpop select,#cpop textarea{font:400 14px var(--font);color:var(--ink);background:#1f1f24;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+#cpop textarea{min-height:92px;resize:vertical}
+#cpop .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#cpop .st{font-size:11px;color:var(--muted);min-height:15px}
+#cpop .lnk{font:500 12px var(--font);color:var(--muted);background:transparent;border:0;text-decoration:underline;cursor:pointer;padding:4px 0}
+@media (max-width:820px){
+  :root{--dw:min(340px,86vw)}
+  body{background:#ffd000}
+  main{padding:env(safe-area-inset-top,0px) 0 0 0}
+  body.dock main{margin-left:0}
+  .stage{border-radius:0;box-shadow:none}
+  .drawer{border-radius:0 18px 18px 0;box-shadow:6px 0 28px rgba(0,0,0,.35)}
+  #cfab span{display:none}
+  #cfab{width:44px;height:44px;right:10px;bottom:10px;padding:0;justify-content:center}
+  #cpop{bottom:62px;right:10px}
+}
+@media (prefers-reduced-motion:reduce){.drawer,.drawer:not(.open),main{transition:none}}
+</style>
+</head>
+<body>
+<aside class="drawer" id="rail" aria-label="Prototype controls">
+  <button class="dtab" id="tab" type="button" aria-expanded="false" aria-controls="rail" aria-label="Open controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="dhead">
+    <h1 id="dtitle">Gifty MVP · send + receive</h1>
+    <div class="grp" id="bpg"><span class="lbl" id="bp-l">Preview size</span><div class="seg" id="bps" role="group" aria-labelledby="bp-l"><button data-bp="mobile" aria-pressed="true">Mobile</button><button data-bp="tablet" aria-pressed="false">Tablet</button><button data-bp="desktop" aria-pressed="false">Desktop</button></div></div>
+    <div class="tabs" role="tablist" aria-label="Drawer">
+      <button role="tab" id="t-list" aria-selected="true" aria-controls="p-list">Screen list</button>
+      <button role="tab" id="t-anim" aria-selected="false" aria-controls="p-anim">Animation controls</button>
+    </div>
+  </div>
+  <section class="panel" id="p-list" role="tabpanel" aria-labelledby="t-list">
+    <p class="hint">Click through the screen, or jump to any frame. Choices you make while sending carry into the recipient's screens. Screens tagged <b>capture</b> are still Figma pictures with tap areas, and <b>to build</b> are not in the prototype yet.</p>
+    <div class="grp"><span class="lbl" id="fl-l">Flow</span><div class="seg" id="flows" role="group" aria-labelledby="fl-l"><button data-f="send" aria-pressed="true">Send</button><button data-f="recv" aria-pressed="false">Receive</button><button data-f="menu" aria-pressed="false">Menu</button></div></div>
+    <div class="seg"><button class="pill dark" id="restart">Restart</button><button class="pill" id="ffwd" hidden>Fast-forward to claim date</button></div>
+    <div id="list"></div>
+  </section>
+  <section class="panel" id="p-anim" role="tabpanel" aria-labelledby="t-anim" hidden>
+    <p class="hint">Touch only: drag to tilt, tap to pop. A 7-second celebration plays on S03 (pick an occasion) and when the recipient views and opens the gift (R02, R03). Then it settles and stays still.</p>
+    <div class="grp"><span class="lbl" id="occ-l">Occasion</span>
+      <div class="seg" role="group" aria-labelledby="occ-l" id="occ">
+        <button data-o="because" aria-pressed="true">Just because</button><button data-o="birthday" aria-pressed="false">Birthday</button><button data-o="graduation" aria-pressed="false">Graduation</button><button data-o="wedding" aria-pressed="false">Wedding</button><button data-o="holiday" aria-pressed="false">Holiday</button><button data-o="christmas" aria-pressed="false">Christmas</button>
+      </div></div>
+    <div class="grp"><span class="lbl" id="cb-l">Celebration</span>
+      <div class="seg" id="cb" role="group" aria-labelledby="cb-l"><button id="replay">Replay</button><button id="redmo" aria-pressed="false">Reduce motion</button></div>
+      <span class="lbl" id="lk-l" style="margin-top:10px;display:block">Look</span>
+      <div class="seg" id="look" role="group" aria-labelledby="lk-l"><button data-l="drawn" aria-pressed="false">Drawn</button><button data-l="photo" aria-pressed="true">Photoreal</button></div>
+      <p class="hint">Reduce motion shows the still version: a quiet scatter that doesn't move. It also follows the device setting.</p></div>
+    <div class="grp"><label class="lbl" for="int">Intensity <span id="intv"></span></label><input id="int" type="range" min="10" max="100" value="55"></div>
+    <div class="grp"><label class="lbl" for="grav">Tilt strength <span id="gv"></span></label><input id="grav" type="range" min="0" max="100" value="60"></div>
+    <div class="grp"><span class="lbl" id="mv-l">Physics</span>
+      <div class="moves" id="moves" role="group" aria-labelledby="mv-l">
+        <button class="play" id="pause" aria-pressed="false">Pause</button>
+        <button data-fx="shake">Shake</button><button data-fx="vortex">Whirlpool</button><button data-fx="fountain">Fountain</button><button data-fx="gust">Gust</button><button data-fx="zerog">Zero gravity</button><button data-fx="spray">Bubble spray</button><button data-fx="pop">Pop</button><button data-fx="settle">Settle</button>
+        <div class="msg" id="mmsg">Moves act on a running celebration and keep it going for a moment.</div>
+      </div></div>
+  </section>
+</aside>
+<main>
+  <div class="stage-col" id="sc">
+    <div class="stage" id="stage"><div id="mpop" class="mpop" hidden></div>
+      <div class="chrome" id="chrome"></div>
+      <div class="phone" id="phone"><canvas id="cv"></canvas><div class="scr" id="scr"></div></div>
+    </div>
+  </div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="cfab" type="button" aria-expanded="false" aria-controls="cpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span id="cfl">Comment</span></button>
+<div id="cpop" hidden role="dialog" aria-labelledby="cph">
+  <h2 id="cph">Comment on this screen</h2>
+  <label>Your name<input id="cn" autocomplete="name" placeholder="Name"></label>
+  <label>Type<select id="ct"><option>Visual</option><option>Copy</option><option>Interaction</option><option>Bug</option><option>Question</option></select></label>
+  <label>Comment<textarea id="cc" placeholder="What did you notice?"></textarea></label>
+  <div class="row"><button class="pill dark" id="cs-send" type="button">Add comment</button><span class="st" id="cst"></span></div>
+  <div class="row"><button class="lnk" id="cexp" type="button">Copy all as CSV</button><button class="lnk" id="csync" type="button">Sync saved comments</button></div>
+</div>
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>

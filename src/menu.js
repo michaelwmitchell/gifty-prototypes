@@ -1,0 +1,111 @@
+  /* ================= menu popover + menu pages (new screens, built here) ================= */
+  var MENUITEMS=[{t:'Your gifts',f:'recv',id:'R08'},{t:'Your balance',f:'recv',id:'W01'},{t:'Send a gift',f:'send',id:'S01a',div:1},
+    {t:'Settings',f:'menu',id:'M01',div:1},{t:'Privacy',f:'menu',id:'M02'},{t:'Terms of service',f:'menu',id:'M03'},{t:'Report an issue',f:'menu',id:'M04',div:1},{t:'Sign in',f:'menu',id:'M05'}];
+  var menuOpen=false;
+  function menuHTML(){return MENUITEMS.map(function(m){return '<button type="button" class="mi" data-mf="'+m.f+'" data-mid="'+m.id+'">'+m.t+'</button>'+(m.div?'<i class="md"></i>':'')}).join('')}
+  function placeMenu(){var el=document.getElementById('mpop');if(!el)return;var ent=curEnt(),cap=ent.tag==='capture',lx=K>1.28?92:32,mr;
+    if(WIDE&&!cap)mr=SW-lx;else mr=B+(WIDE?(CW-390)/2:0)+362;
+    el.style.transform='scale('+SC+')';el.style.top=(70*SC)+'px';el.style.right=(SW*SC-mr*SC)+'px'}
+  function setMenu(on){menuOpen=!!on;var el=document.getElementById('mpop');if(!el)return;el.hidden=!menuOpen;if(menuOpen){el.innerHTML=menuHTML();placeMenu()}}
+  document.getElementById('stage').addEventListener('click',function(e){
+    var b=e.target.closest('.mi');if(b){setMenu(false);hist.push({flow:state.flow,id:state.id});go(b.dataset.mf,b.dataset.mid,0);return}
+    var h=e.target.closest('[data-act="menu"]');if(h){setMenu(!menuOpen);e.stopPropagation();return}
+    if(menuOpen&&!e.target.closest('#mpop'))setMenu(false)},true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menuOpen)setMenu(false)});
+  function mhead(t,sub){return logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:'+(sub?118:120)+'px;width:'+(CW-56)+'px;font-size:50px;line-height:52px">'+t+'</div>'}
+  function para(x,y,w,t,o){return tx(x,y,t,{s:(o&&o.s)||13,c:(o&&o.c)||MD,w:w,wrap:1,lh:(o&&o.lh)||20})}
+  function est(t,w,s,lh){return Math.ceil(t.length*s*.56/w)*lh}
+  function toggle(x,y,on,k){return box(x,y,44,26,{bg:on?IN:'#d9d2bf',r:13,attr:'data-act="tog" data-v="'+k+'"',in:box(on?20:2,2,22,22,{bg:CR,r:11})})}
+  function chev(x,y){return tx(x,y,'›',{f:6,s:22,c:MU,np:1})}
+  var CARD=function(y,h,inner){return box(28,y,CW-56,h,{bg:CR,r:24,sh:SH1})+inner};
+  function sett(){var s=state.set=state.set||{g:1,r:1,rd:1,n:0,anim:1,dol:1};return s}
+  /* ---------- Settings (long page, grouped cards) ---------- */
+  function m01(){var s=sett(),y=196,o='',W=CW-104;
+    function group(label,rows){var pit=rows.map(function(w){return w.t==='tog'?68:60}),tot=pit.reduce(function(a,b){return a+b},0),h=24+18+tot+6,r='',yy=y+22+24,acc=0;r+=tx(52,y+20,label,{f:5,s:10,ls:1.2,c:MU});
+      rows.forEach(function(w,i){var ry=yy+acc;acc+=pit[i];
+        if(w.t==='tog')r+=tx(52,ry+2,w.l,{f:6,s:14,w:W-60})+tx(52,ry+24,w.sub,{s:11,c:MU,w:W-60,wrap:1,lh:15})+toggle(CW-96,ry+8,s[w.k],w.k);
+        else if(w.t==='val')r+=tx(52,ry+2,w.l,{f:6,s:14})+tx(52,ry+24,w.v,{s:12,c:MU,w:W-60})+(w.act?tx(CW-52,ry+10,w.act,{f:6,s:13,w:100,a:'r',attr:'data-act="soon" data-n="'+w.l+'"'}):'');
+        else r+=tx(52,ry+10,w.l,{f:6,s:14,c:w.danger?'#b3261e':IN,w:W-40})+chev(CW-62,ry+4).replace('np:1','')+box(28,ry-8,CW-56,52,{attr:w.go?'data-act="gomenu" data-id="'+w.go+'"':'data-act="soon" data-n="'+w.l+'"'});
+        if(i<rows.length-1)r+=box(52,ry+pit[i]-10,W,1,{bg:DV})});
+      o+=CARD(y,h,r);y+=h+16}
+    group('ACCOUNT',[{t:'val',l:'Name Jamie sees',v:'Chip',act:'Edit'},{t:'val',l:'Email for gift updates',v:'jamie.okafor@gmail.com',act:'Change'},{t:'val',l:'Sign-in',v:'Google, on this device',act:''}]);
+    group('NOTIFICATIONS',[{t:'tog',k:'g',l:'Gift updates by email',sub:'When a gift is funded, opened or claimed.'},{t:'tog',k:'r',l:'Return date reminders',sub:'A heads-up before a gift can come back to you.'},{t:'tog',k:'n',l:'News from Gifty',sub:'Occasional product news. Off unless you turn it on.'}]);
+    group('SECURITY',[{t:'val',l:'Protect your gift',v:'Recovery set up on 2 ways in',act:'Review'},{t:'link',l:'Where you are signed in'}]);
+    group('PREFERENCES',[{t:'tog',k:'dol',l:'Show amounts in dollars first',sub:'Bitcoin amounts stay on every receipt.'},{t:'tog',k:'anim',l:'Celebration animations',sub:'The snow globe. Turn off to keep things still.'},{t:'val',l:'Display currency',v:'US dollars (USD)',act:''}]);
+    group('YOUR DATA',[{t:'link',l:'Download my details'},{t:'link',l:'Delete my details',danger:1}]);
+    group('HELP AND LEGAL',[{t:'link',l:'Your reports',go:'M04b'},{t:'link',l:'Privacy',go:'M02'},{t:'link',l:'Terms of service',go:'M03'}]);
+    var ab=CARD(y,92,tx(52,y+20,'ABOUT',{f:5,s:10,ls:1.2,c:MU})+tx(52,y+44,'Gifty prototype · build 0.9 · Nov 2026',{s:12,c:MU})+tx(52,y+64,'Prototype build, nothing here moves real money.',{s:11,c:MU}));
+    o+=ab;y+=92+16;
+    o+=box(28,y,CW-56,56,{bg:'transparent',r:28,b:IN,attr:'data-act="signout"'})+tx(CW/2,y+17,'Sign out',{f:6,s:16,w:CW-56,a:'c',np:1});
+    return {h:y+56+60,html:mhead('SETTINGS')+o}}
+  /* ---------- Privacy and Terms: accordion docs ---------- */
+  var PRIV={intro:'We use your details to deliver gifts and keep your account working. We don’t sell them, and we don’t use your gift message for marketing.',updated:'Draft · Nov 2026 · pending legal review',
+   secs:[
+   ['What we collect','When you send a gift: your name, the recipient’s name and email address, the amount, the occasion, your message, and (if you add one) your own email address for gift updates. When you open a gift: your email address and the way you sign in. You sign in with Internet Identity, so we never see your passkey or password. When you report an issue: the gift reference, the time and the app version.'],
+   ['How we use it','To deliver gifts and the emails that go with them, to show you your gifts and balance, to answer your reports, to keep Gifty from being used to harm others, and to understand how the product is doing in totals, not about you. We don’t use your gift message for marketing.'],
+   ['Who can see what','The person you send to sees your name, the occasion and your message. You see the gifts you’ve sent and their status, never the recipient’s balance. Bitcoin amounts for each gift account are visible on the public ledger, the way any bitcoin transaction is. Only the Gifty team members who need it to run the service can see account records.'],
+   ['Who we share it with','Companies that help us run Gifty: an email provider (Resend) that sends gift emails and keeps their content for about 30 days and backups for 7, stored in the US; the Internet Computer network that runs Gifty’s protocol; a public DNS service your browser asks to pick the right sign-in button; and a public price service for the bitcoin price. We share only what each one needs to do its job.'],
+   ['How long we keep it','A gift you start but don’t fund closes after 30 days, and its message is deleted. A funded gift waits for the recipient until its return date. Account records stay while your account is open. Email providers and backups keep copies for the periods above.'],
+   ['Your choices','Change or clear your email for gift updates at any time in Settings. Turn news from Gifty on or off. Choose “Delete my details” in Settings and it’s done right away. If you haven’t opened a gift yet, email support@giftylabs.io from the address the gift was sent to and we’ll delete after confirming it’s you.'],
+   ['Email from Gifty','Gift emails come from gifts.giftylabs.io. Updates about your gifts stop when you clear your email in Settings. News from Gifty is separate, comes from its own address, and has an unsubscribe link in every message.'],
+   ['Security','We work to protect your details with access limits, encryption in transit and regular reviews. No service can promise perfect security, so we tell you quickly if something affects your details.'],
+   ['Children','Gifty is for people 18 and older. If you think a child has used it, tell us and we’ll look into it.'],
+   ['Changes and contact','If we change this policy in a way that matters, we’ll tell you in the app and by email before it applies. Questions or requests: support@giftylabs.io.']]};
+  var TERMS={intro:'Gifty lets you give bitcoin by email, priced in dollars. Please check the details before you send. These are draft terms for the prototype.',updated:'Draft · Nov 2026 · pending legal review',
+   secs:[
+   ['What Gifty is','Gifty is an app for giving bitcoin to someone by email, with an optional message, lessons and a claim date. You choose an amount in dollars; the recipient receives bitcoin. Gifty is not a bank, and it isn’t investment advice.'],
+   ['Who can use it','You must be 18 or older and able to enter into a contract, and you can’t use Gifty where it isn’t permitted or if you’re on a sanctions list. We may limit availability in some places.'],
+   ['Your account and signing in','You sign in with Internet Identity. You are responsible for keeping your ways in and your recovery set up. If you lose every way in, we may not be able to restore access.'],
+   ['Sending a gift','You pick the amount and the recipient, check the review screen, and fund the gift. The dollar amount is converted to bitcoin at the price shown when you fund it. Check the recipient’s email address: once a gift is claimed it can’t be taken back. If a gift isn’t funded in 30 days it closes.'],
+   ['Receiving a gift','A recipient signs in, completes any lessons the sender chose, and claims the gift once its claim date has passed. A gift must be opened before its return date; after that it returns to the sender and can no longer be opened.'],
+   ['Fees','Processing and network fees are shown on the review screen before you send. Fees can change, and the amounts shown there are what apply to that gift.'],
+   ['Bitcoin and price changes','Bitcoin’s price can rise or fall between sending and claiming. Gifty doesn’t guarantee any value or return, and a gift’s dollar value is not fixed.'],
+   ['What you can’t do','Don’t use Gifty to break the law, defraud or harass anyone, send messages that are unlawful or abusive, or interfere with the service. We can pause or end access if you do.'],
+   ['Messages and media','You’re responsible for what you write or upload to a gift. Keep it to things you have the right to share.'],
+   ['Availability and changes','We may update, pause or change Gifty, including pausing the protocol for safety or maintenance. We’ll tell you about changes that matter.'],
+   ['Our responsibility','Gifty is provided as available. To the extent the law allows, we’re not responsible for losses caused by things outside our control, such as network problems, a mistyped address, or price changes. Nothing here limits rights the law gives you.'],
+   ['Disagreements and contact','Governing law and how disputes are handled will be set out here once counsel finalises them. Questions: support@giftylabs.io.']]};
+  function docPage(pid,title,D,btn){var open=(state.open=state.open||{}),op=open[pid]==null?0:open[pid],dy=title.indexOf('<br>')>0?52:0,y=250,o='',W=CW-104;
+    var ih=est(D.intro,W,13,20)+20;
+    o+=CARD(196+dy,ih+46,tx(52,214+dy,'THE SHORT VERSION',{f:5,s:10,ls:1.2,c:MU})+para(52,238+dy,W,D.intro))+'';
+    y=196+dy+ih+46+16;
+    var inner='',cy=y+8,tot=0;
+    D.secs.forEach(function(sc,i){var isOpen=op===i,h=isOpen?est(sc[1],W,13,20)+18:0;
+      inner+=box(28,cy,CW-56,52,{attr:'data-act="sec" data-v="'+i+'" data-p="'+pid+'"'})+tx(52,cy+14,(i+1)+'.  '+sc[0],{f:6,s:14,w:W-30,np:1})+tx(CW-62,cy+10,isOpen?'−':'+',{f:5,s:22,c:MU,np:1});
+      cy+=52;if(isOpen){inner+=para(52,cy-2,W,sc[1]);cy+=h}
+      if(i<D.secs.length-1){inner+=box(52,cy,W,1,{bg:DV})}});
+    o+=CARD(y,cy-y+8,inner);y=cy+8+16;
+    o+=tx(CW/2,y,D.updated,{s:11,c:MU,w:CW-56,a:'c',np:1})+box(28,y+34,CW-56,56,{bg:IN,r:28,sh:SH2,attr:'data-act="doc"'})+tx(CW/2,y+51,btn,{f:6,s:16,c:CR,w:CW-56,a:'c',np:1});
+    return {h:y+34+56+60,html:mhead(title,title.length>14)+o}}
+  function m02(){return docPage('m02','PRIVACY',PRIV,'Read the full Privacy Policy')}
+  function m03(){return docPage('m03','TERMS OF<br>SERVICE',TERMS,'Read the full Terms of Service')}
+  /* ---------- Report an issue ---------- */
+  var RPT=['Something broke','A gift problem','A payment or fee','An idea','Something else'],SEV=['I can’t continue','It’s annoying','Just letting you know'];
+  function m04(){var r=state.rep=state.rep||{k:0,sev:1,shot:0,ctx:1,reply:1,gift:0},o='',y=248;
+    o+=para(28,y,CW-56,'Tell us what happened and we’ll look into it. Gift problems get looked at first.',{s:14});y+=52;
+    o+=tx(28,y,'WHAT KIND OF ISSUE?',{f:5,s:10,ls:1.2,c:MU});y+=24;
+    var cx=28;RPT.forEach(function(t,i){var w=t.length*8.2+32;if(cx+w>CW-28){cx=28;y+=44}o+=box(cx,y,w,36,{bg:i===r.k?IN:CR,r:18,sh:i===r.k?null:SH2,attr:'data-act="rpt" data-f="k" data-v="'+i+'"'})+tx(cx+w/2,y+9,t,{f:6,s:13,c:i===r.k?CR:MD,w:w,a:'c',np:1});cx+=w+8});y+=56;
+    o+=tx(28,y,'HOW BAD IS IT?',{f:5,s:10,ls:1.2,c:MU});y+=24;cx=28;
+    SEV.forEach(function(t,i){var w=t.length*8.2+32;if(cx+w>CW-28){cx=28;y+=44}o+=box(cx,y,w,36,{bg:i===r.sev?IN:CR,r:18,sh:i===r.sev?null:SH2,attr:'data-act="rpt" data-f="sev" data-v="'+i+'"'})+tx(cx+w/2,y+9,t,{f:6,s:13,c:i===r.sev?CR:MD,w:w,a:'c',np:1});cx+=w+8});y+=56;
+    o+=CARD(y,r.gift?200:170,tx(52,y+18,'WHAT HAPPENED',{f:5,s:10,ls:1.2,c:MU})+'<div class="t w" contenteditable="true" spellcheck="false" style="left:52px;top:'+(y+42)+'px;width:'+(CW-104)+'px;font-size:15px;line-height:22px;height:96px;overflow:hidden;color:'+MU+'">What were you trying to do, and what did you see instead?</div>'+tx(CW-52,y+140,'0 / 1000',{s:11,c:MU,w:100,a:'r',np:1}));y+=(r.gift?200:170)+16;
+    o+=CARD(y,148,tx(52,y+18,'WHICH GIFT IS THIS ABOUT?',{f:5,s:10,ls:1.2,c:MU})+box(52,y+42,CW-104,44,{bg:'#efe9dc',r:14,attr:'data-act="rpt" data-f="gift" data-v="'+(r.gift?0:1)+'"'})+tx(68,y+53,r.gift?'Jamie · $100 · Gifty ref GFT-4821':'Not about a specific gift',{f:5,s:13,c:MD,w:CW-150,np:1})+chev(CW-72,y+46)+tx(52,y+98,'Attach a screenshot',{f:6,s:14})+toggle(CW-96,y+94,r.shot,'shot')+tx(52,y+122,'Cover anything private first.',{s:11,c:MU}));y+=148+16;
+    o+=CARD(y,r.ctx?206:104,tx(52,y+18,'WHAT WE SEND WITH IT',{f:5,s:10,ls:1.2,c:MU})+tx(52,y+42,'Include technical details',{f:6,s:14})+toggle(CW-96,y+38,r.ctx,'ctx')+(r.ctx?para(52,y+72,CW-104,'The gift reference, the time, the app version, your device and browser, and the screen you were on. Never your gift link, your message or your sign-in details.',{s:12,lh:18})+box(52,y+156,CW-104,1,{bg:DV})+tx(52,y+170,'Reply to jamie.okafor@gmail.com',{s:12,c:MU,w:CW-104}):''));y+=(r.ctx?206:104)+16;
+    o+=cta(y,'Send report','sendrpt');
+    return {h:y+56+60,html:mhead('REPORT AN<br>ISSUE')+o}}
+  function m04b(){return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:118px;width:'+(CW-56)+'px;font-size:50px;line-height:52px">THANKS.<br>WE GOT IT.</div>'
+    +para(28,240,CW-56,'Your report is with the Gifty team. We’ll reply by email, usually within one business day.',{s:14})
+    +CARD(310,150,tx(52,328,'YOUR REPORT',{f:5,s:10,ls:1.2,c:MU})+tx(52,350,'GFT-R-20418',{f:6,s:22})+tx(52,386,'Gift problem · Jamie · $100',{s:12,c:MU})+para(52,408,CW-104,'Keep this number if you write to support@giftylabs.io.',{s:12,c:MU,lh:18}))
+    +CARD(476,120,tx(52,494,'WHAT HAPPENS NEXT',{f:5,s:10,ls:1.2,c:MU})+para(52,516,CW-104,'We look at it, reply by email, and you can follow it under Settings, Your reports. Add more detail by replying to our email.',{s:12,lh:18}))
+    +cta(716,'Back to your gifts','toR8')}}
+  function m05(){var b=function(y,t,dark){return box(28,y,CW-56,56,{bg:dark?IN:CR,r:28,sh:SH2,attr:'data-act="signin"'})+tx(CW/2,y+17,t,{f:6,s:16,c:dark?CR:IN,w:CW-56,a:'c',np:1})};
+    return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:146px;width:'+(CW-56)+'px;font-size:50px">SIGN IN<br>TO GIFTY</div>'
+    +para(28,262,CW-56,'Use the same way you signed in when you opened your first gift.',{s:14})
+    +b(330,'Continue with Google',1)+b(398,'Continue with Apple')+b(466,'Continue with Internet Identity')
+    +para(28,548,CW-56,'New to Gifty? You’ll get one when someone sends you a gift, or you can send one yourself.',{s:12,c:MU,lh:18})
+    +tx(CW/2,716,'Don’t have an account? Send a gift',{f:6,s:13,w:CW-56,a:'c',attr:'data-act="tosend"'})}}
+  function w01(){var row=function(y,n,sub,amt,act){return box(28,y,CW-56,76,{bg:CR,r:20,sh:SH2,attr:act})+box(44,y+16,44,44,{in:BTC})+tx(100,y+16,n,{f:6,s:15,np:1})+tx(100,y+40,sub,{s:11,c:MU,np:1})+tx(CW-44,y+22,amt,{f:6,s:15,w:140,a:'r',np:1})};
+    return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:120px;width:'+(CW-56)+'px;font-size:50px;line-height:52px">YOUR<br>BALANCE</div>'
+    +box(28,246,CW-56,150,{bg:CR,r:26,sh:SH1})+tx(52,268,'TOTAL',{f:5,s:10,ls:1.2,c:MU})+tx(52,288,'$'+(state.bal||100).toFixed(2),{f:6,s:40,lh:48})+tx(52,346,'0.00120 BTC · 120,000 sat',{s:12,c:MU})
+    +tx(28,420,'ASSETS',{f:5,s:10,ls:1.2})+row(444,'Bitcoin','0.00120 BTC','$'+(state.bal||100).toFixed(2),'data-act="soon" data-n="Bitcoin details"')
+    +box(28,716,(CW-68)/2,56,{bg:IN,r:28,sh:SH2,attr:'data-act="soon" data-n="Deposit"'})+tx(28+(CW-68)/4,733,'Deposit',{f:6,s:16,c:CR,w:(CW-68)/2,a:'c',np:1})
+    +box(40+(CW-68)/2,716,(CW-68)/2,56,{bg:CR,r:28,sh:SH2,attr:'data-act="soon" data-n="Withdraw"'})+tx(40+(CW-68)/2*1.5,733,'Withdraw',{f:6,s:16,w:(CW-68)/2,a:'c',np:1})}}
