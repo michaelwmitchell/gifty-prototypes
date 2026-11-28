@@ -7,6 +7,7 @@
   function fkv(tok,k){for(var i=0;i<tok.length;i++)if(tok[i].indexOf(k+'=')===0)return tok[i].slice(k.length+1);return null}
   function ficon(name,x,y,w,h,c){var s='';
     if(/BTC/.test(name))s=BTC;else if(/warning/.test(name))s=IC.warn;else if(/arrow-ri/.test(name))s=IC.arr;else if(/qr/.test(name))s=IC.qr;else if(/check|ok/.test(name))s=IC.ok;else if(/clock|time/.test(name))s=IC.clk;
+    else if(/play/.test(name))s='<svg viewBox="0 0 22 22" width="100%" height="100%"><path d="M6 3.5v15l13-7.5z" fill="'+(c||IN)+'"/></svg>';
     else if(/Mini_card/.test(name))return box(x,y,w,h,{bg:IN,r:12,in:box(8,12,24,24,{in:BTC})});
     else s='<svg viewBox="0 0 20 20" width="100%" height="100%"><circle cx="10" cy="10" r="8" fill="none" stroke="'+(c||IN)+'" stroke-width="1.6"/></svg>';
     return box(x,y,w,h,{in:s})}
@@ -29,7 +30,7 @@
         var multi=body.indexOf('\\n')>=0||hh>(lh||sz*1.3)*1.5,isHead=tok[6]==='OB';
         st='left:'+ad[0]+'px;top:'+y+'px;width:'+ad[1]+'px;font-family:'+fk[1]+',sans-serif;font-weight:'+fk[0]+';font-size:'+sz+'px;color:'+fcol(cc)+';text-align:'+(al==='C'?'center':al==='R'?'right':'left')+';';
         if(ls)st+='letter-spacing:'+ls+'px;';if(lh)st+='line-height:'+lh+'px;';if(u)st+='text-decoration:underline;';if(op)st+='opacity:'+op+';';if(!multi)st+='white-space:nowrap;';
-        if(isHead){st+='line-height:'+(lh||sz)+'px;';o+='<div class="hl" style="'+st+'">'+ftxt(fr)+'</div>'}
+        if(isHead){st+='line-height:'+(lh||sz)+'px;'+(multi?'white-space:normal;':'');o+='<div class="hl" style="'+st+'">'+ftxt(fr)+'</div>'}
         else o+='<div class="t'+(multi?' w':'')+'" style="'+st+(multi?'white-space:normal;':'')+'">'+ftxt(fr)+'</div>';
         texts.push({x:ad[0],y:y,w:ad[1],h:hh,label:body.replace(/\{[^}]*\}/g,'').replace(/\\n/g,' ')})}
       else if(k==='V'){ad=fadapt(x,w);o+=ficon(tok[5],ad[0],y,ad[1],hh,tok[6])}
@@ -39,5 +40,5 @@
       var act=(D.acts&&lab!=null&&D.acts[lab]!==undefined)?D.acts[lab]:(b.dark?'next':null);
       if(act)o+=box(b.x,b.y,b.w,b.h,{attr:'data-act="'+act.split(':')[0]+'"'+(act.indexOf(':')>0?' data-id="'+act.split(':')[1]+'"':'')})});
     (D.hits||[]).forEach(function(q){var a=fadapt(q[0],q[2]);o+=box(a[0],q[1],a[1],q[3],{attr:'data-act="'+q[4].split(':')[0]+'"'+(q[4].indexOf(':')>0?' data-id="'+q[4].split(':')[1]+'"':'')})});
-    var top=logo()+menu()+(hdr!=null?hrow(0,D.title||'SEND A GIFT',hdr||' '):'')+(barN?prog(barN):'');
+    var top=(D.nochrome?'':logo()+menu())+(hdr!=null?hrow(0,D.title||'SEND A GIFT',hdr||' '):'')+(barN?prog(barN):'');
     return {h:h,html:top+o}}}

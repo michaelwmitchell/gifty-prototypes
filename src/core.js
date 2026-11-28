@@ -88,14 +88,14 @@
     {id:'S06B',name:'Fund your gift · Path B',fn:figScreen('S06B'),next:'S06c',group:PB,node:'1646:1234'},
     {id:'S06c',name:'Your gift is funded · send it yourself',fn:figScreen('S06c'),next:'S06d',group:PB,node:'1646:1270'},
     {id:'S06d',name:'Variant · funded gift preview',fn:figScreen('S06d'),group:PB,node:'1646:1354'},
-    {id:'S08B',name:'Your gifts · Self sent filter',group:PB,node:'1646:1290'}],
+    {id:'S08B',name:'Your gifts · Self sent filter',fn:figScreen('S08B'),group:PB,node:'1646:1290'}],
   recv:[
-    {id:'R01',name:'Gift email',group:RECV,node:'1646:1647'},
+    {id:'R01',name:'Gift email',fn:figScreen('R01'),nochrome:1,next:'R02',group:RECV,node:'1646:1647'},
     {id:'R02',name:'Gift preview · identity steps explained',fn:r02,mode:'hero',tag:'capture',group:RECV,node:'1646:3191',next:'R02c'},
-    {id:'R02b',name:'Internet Identity (non-Gmail)',group:RECV,node:'1646:3265'},
+    {id:'R02b',name:'Internet Identity (non-Gmail)',fn:figScreen('R02b'),nochrome:1,next:'R03',group:RECV,node:'1646:3265'},
     {id:'R02c',name:'Welcome back · sign in the way you did last time',fn:r02c,group:RECV,node:'1646:1677',next:'R03'},
     {id:'R03',name:'Your gift · lessons to unlock',fn:r03,mode:'hero',tag:'capture',group:RECV,node:'1646:1718'},
-    {id:'R04',name:'Lesson · first play',group:RECV,node:'1646:1700'},
+    {id:'R04',name:'Lesson · first play',fn:figScreen('R04'),next:'R04b',group:RECV,node:'1646:1700'},
     {id:'R04b',name:'Lesson · video finished',group:RECV,node:'1646:3689'},
     {id:'R05',name:'Your gift · lessons done, ready to claim',group:RECV,node:'1646:1913'},
     {id:'R03b',name:'Sealed until a date + lessons',fn:r03b,mode:'hero',tag:'capture',group:VAR,node:'1646:2141'},
@@ -149,7 +149,7 @@
   function render(){applyBP();if(menuOpen)setMenu(false);ledges=[];var ent=curEnt(),s=(ent.fn||ph(ent))();H=s.h;mode=ent.mode||'';CH=mode==='hero'?540:H;
     cv.style.zIndex=(mode===''||mode==='full')?0:2;if(pile.height!==Math.round(CH*PS))sizePile();
     scr.style.height=H+'px';scr.innerHTML=s.html;var key=state.flow+state.id+state.bp;scr.classList.toggle('noani',key===lastKey);lastKey=key;
-    var cap=ent.tag==='capture',lx=K>1.28?92:32,ly=K>1.28?26:22;
+    var cap=ent.tag==='capture'||ent.nochrome,lx=K>1.28?92:32,ly=K>1.28?26:22;
     chrome.innerHTML=(WIDE&&!cap)?'<div class="t" style="left:'+lx+'px;top:'+(ly+2)+'px;font-weight:700;font-size:24px;color:#141210">gifty</div>'+menuBtn(SW-lx-40):'';
     chrome.style.display=(WIDE&&!cap)?'block':'none';
     syncUI();fit();onScreen();

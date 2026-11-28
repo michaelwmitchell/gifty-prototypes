@@ -222,3 +222,93 @@ B 44 770 302 54 r=27 l=#141210/1.5
 X 44 786 302 24 C P6 16 #141210 0 0 - | Send via text
 B 44 838 302 54 r=27 l=#141210/1.5
 X 44 854 302 24 C P6 16 #141210 0 0 - | Send via WhatsApp`};
+FIGDATA.S08B={hits:[[44,196,148,40,'toS8'],[44,318,302,84,'goid:S08b'],[44,408,302,84,'goid:S08b']],acts:{'Send another gift':'tosend'},lines:`# S08B h=844
+X 28 96 252 48 L OB 50 #141210 0 48 - | YOUR GIFTS.
+X 28 152 250 15 L P5 10 #141210 1.4 0 - | 2 SELF SENT · $175
+B 28 180 334 328 c=#f1ebdf r=24 d=0,10,28,0,#000000/0.1
+B 44 196 302 40 c=#efe9dc r=20
+B 47 199 148 34 c=#141210 r=17
+X 47 207 148 18 C P6 12 #fbf7ee 0 0 - | Sent · 4
+X 195 207 148 18 C P5 12 #8a8077 0 0 - | Received · 4
+B 44 248 38 28 c=#efe9dc r=14
+X 56 253.5 20 17 L P5 11 #141210 0 0 - | All
+B 163 248 69 28 c=#efe9dc r=14
+X 175 253.5 50 17 L P5 11 #141210 0 0 - | Opened
+B 238 248 63 28 c=#efe9dc r=14
+X 250 253.5 45 17 L P5 11 #141210 0 0 - | Sealed
+B 88 248 71 28 c=#141210 r=14
+X 100 253.5 50 17 L P5 11 #fbf7ee 0 0 - | Self sent
+X 44 290 200 15 L P5 10 #141210 1.4 0 - | SORT · NEWEST FIRST
+B 44 318 302 84 c=#ffffff r=16 d=0,1,2,0,#14120f/0.1
+B 58 332 52 52 c=#f1ebdf r=15
+V 71 345 26 26 BTC #f7931a
+X 130 330 120 21 L P6 14 #141210 0 0 - | Jamie · $100
+X 130 350 150 17 L P4 11 #8a8077 0 0 - | Birthday · opened Sep 10
+B 271 330 61 22 c=#141210 r=11
+X 281 334 41 14 L P6 9 #fbf7ee 1 0 - | OPENED
+B 130 382 46 6 c=#3f7d58 r=3
+B 182 382 46 6 c=#3f7d58 r=3
+B 234 382 46 6 c=#e4dccb r=3
+X 285 377 47 15 R P4 10 #8a8077 0 0 - | 2 of 3
+B 44 408 302 84 c=#ffffff r=16 d=0,1,2,0,#14120f/0.1
+B 58 422 52 52 c=#f1ebdf r=15
+V 71 435 26 26 BTC #f7931a
+X 130 420 120 21 L P6 14 #141210 0 0 - | Mom · $75
+X 130 440 170 17 L P4 11 #8a8077 0 0 - | Just because · claimed Aug 2
+B 264 420 68 22 c=#fbf7ee r=11 l=#3f7d58/1
+X 275 424 46 14 L P6 9 #3f7d58 1 0 - | CLAIMED
+B 130 472 46 6 c=#3f7d58 r=3
+B 182 472 46 6 c=#3f7d58 r=3
+B 234 472 46 6 c=#3f7d58 r=3
+X 285 467 47 15 R P4 10 #8a8077 0 0 - | 3 of 3
+B 28 716 334 56 c=#141210 r=28 d=0,8,18,-4,#14120f/0.2
+X 28 732 334 24 C P6 16 #fbf7ee 0 0 - | Send another gift`};
+FIGDATA.R01={nochrome:1,acts:{'View gift':'next'},lines:`# R01 h=745
+B 0 0 390 176 c=#ffffff
+X 20 62 80 20 L P4 13 #8a8077 0 0 - | ‹  Inbox
+X 344 62 26 20 L P4 13 #8a8077 0 0 - | · · ·
+X 20 100 350 26 L P6 17 #141210 0 0 - | Michael Mitchell sent you a birthday gift
+B 20 132 32 32 c=#ffd000 r=16
+X 20 138 32 20 C P7 13 #141210 0 0 - | G
+X 62 132 240 20 L P6 13 #141210 0 0 - | Michael Mitchell via Gifty
+X 62 148 268 15 L P4 10 #8a8077 0 0 - | gifts@gifts.giftylabs.io · to jamie.okafor@gmail.com
+X 290 134 80 17 R P4 11 #8a8077 0 0 - | 9:41 AM
+B 0 175 390 1 c=#e4dccb
+B 20 204 350 424 c=#ffd000 r=24 d=0,6,16,-2,#000000/0.1
+X 44 228 302 27 L P7 18 #141210 0 0 - | gifty
+X 44 260 302 68 L OB 34 #141210 0 34 - | MICHAEL MITCHELL SENT YOU A GIFT.
+X 44 346 302 15 L P5 10 #8a8077 1.2 0 - | A NOTE FROM MICHAEL MITCHELL
+X 44 368 302 38 L P4 13 #141210 0 19 - | Happy birthday, Jamie! Hope this one kicks off something big.
+X 44 412 302 19 L P4 12 #141210 0 19 - o=0.7 | Three short lessons to watch before you open it.
+B 44 472 302 54 c=#141210 r=27 d=0,6,16,-2,#000000/0.1
+X 44 488 302 24 C P6 16 #fbf7ee 0 0 - | View gift
+X 44 542 302 34 L P4 11 #141210 0 17 - o=0.7 | See your gift right away. You only sign in when you open it.
+X 44 584 302 34 L P4 11 #141210 0 17 - o=0.7 | Not sure this is from Michael Mitchell? Check with them before you open it.
+X 20 668 350 51 C P4 11 #8a8077 0 0 - | You received this email because Michael Mitchell used Gifty to send a gift to this address. Looking at your gift doesn't open it or create an account.  ·  Stop reminders and future gift emails`};
+FIGDATA.R02b={nochrome:1,acts:{'Continue to Gifty':'next'},lines:`# R02b h=844
+X 28 28 334 28 C P5 9 #6e6459 1.2 0 - | REFERENCE ONLY · THIS SCREEN BELONGS TO INTERNET IDENTITY
+X 28 60 334 20 C P5 13 #6e6459 0 0 - | id.ai
+B 151 196 88 88 c=#ffd000 r=22
+X 151 224 88 36 C P7 24 #141210 0 0 - | gifty
+X 28 308 334 24 C P6 16 #141210 0 0 - | apps.giftylabs.io
+X 28 338 334 21 C P4 14 #6e6459 0 0 - | Gifty: open the Bitcoin gift Chip sent you.
+B 28 640 334 56 c=#141210 r=14
+X 28 656 334 24 C P6 16 #ffffff 0 0 - | Continue to Gifty
+X 28 716 334 21 C P5 14 #141210 0 0 u | Choose another way`};
+FIGDATA.R04={title:'LEARN & UNLOCK',hits:[[167,222,56,56,'next']],acts:{'Mark as completed':''},lines:`# R04 h=844
+hdr 1 OF 3
+B 28 118 106 4 c=#141210 r=2
+B 142 118 106 4 c=#141210 r=2 o=0.3
+B 256 118 106 4 c=#141210 r=2 o=0.3
+B 28 148 334 200 c=#141210 r=24 d=0,10,28,-4,#000000/0.1
+B 167 222 56 56 c=#fbf7ee r=28
+V 184 239 22 22 play #141210
+B 52 312 286 3 c=#5c544d r=2
+B 52 312 6 3 c=#fbf7ee r=2
+X 52 292 120 15 L P4 10 #fbf7ee 0 0 - o=0.7 | 0:00 / 4:10
+X 28 364 334 15 L P5 10 #141210 1.4 0 - o=0.6 | LESSON 1 · 4:10 · PICKED BY CHIP
+X 28 384 334 68 L OB 34 #141210 0 34 - | WHAT IS BITCOIN,\\nREALLY?
+X 28 464 334 57 L P4 13 #141210 0 19 - o=0.8 | A short, plain explanation of what you are actually holding: a scarce digital bearer asset with no company behind it. Four minutes, no jargon.
+B 28 716 334 56 c=#141210 r=28 o=0.3
+X 28 733 334 24 C P6 16 #fbf7ee 0 0 - o=0.5 | Mark as completed
+X 28 784 334 34 C P4 11 #6e6459 0 0 - | Watch it through once to mark it complete. No skipping ahead the first time.`};
