@@ -82,3 +82,52 @@ B 274 416 64 36 c=#1a1a1a r=6
 X 278 436 56 15 R P4 10 #ffffff 0 0 - | 3:45
 B 274 464 64 36 c=#1a1a1a r=6
 X 278 484 56 15 R P4 10 #ffffff 0 0 - | 5:02`};
+FIGDATA.S03c={title:'SEND A GIFT',acts:{'Continue to review':'next'},lines:FIGDATA.S03b.lines.split('\n').filter(function(l){return l.indexOf('# ')!==0&&l.indexOf('hdr')!==0&&l.indexOf(' 28 5')<0&&l.indexOf('X 28 588')<0&&l.indexOf('X 202 588')<0&&l.indexOf(' 28 612 ')<0&&l.indexOf(' 30 614 ')<0&&l.indexOf(' 30 625 ')<0&&l.indexOf(' 197 625 ')<0&&l.indexOf(' 28 716 ')<0&&l.indexOf('X 28 733')<0&&!/^[BXV] (52|84|274|278|301) (5[1-9]\d|6[0-3]\d|412\b)/.test(l)||/ 52 412 /.test(l)}).join('\n').replace(/^/,'# S03c h=950\nhdr STEP 03 / 04\n')+`
+X 28 580 160 15 L P5 10 #141210 1.4 0 - | CLAIM DATE
+X 202 580 160 15 R P5 10 #141210 1.4 0 - o=0.6 | OPTIONAL
+B 28 604 334 44 c=#efe9dc r=22
+B 197 606 163 40 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
+X 30 617 165 20 C P6 13 #8a8077 0 0 - | Open right away
+X 197 617 163 20 C P6 13 #141210 0 0 - | Set a claim date
+X 28 552 334 17 L P4 11 #141210 0 17 - o=0.6 | Your dashboard shows each lesson as Jamie completes it.
+B 28 702 334 44 c=#fbf7ee r=17 d=0,6,16,-2,#000000/0.1
+X 46 714 202 21 L P5 14 #141210 0 0 - | Claimable from Sep 24, 2027
+X 295 715 49 18 L P4 12 #6e6459 0 0 u | Change
+X 28 658 334 34 L P4 11 #141210 0 17 - o=0.6 | Your gift will be sealed until a maturation date you select. Jamie can watch it while it matures.
+X 28 758 334 17 L P4 11 #141210 0 17 - o=0.6 | Jamie has 90 days from funding to open it.
+B 28 822 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
+X 28 839 334 24 C P6 16 #fbf7ee 0 0 - | Continue to review`};
+FIGDATA.S08b={title:'SENT GIFT',acts:{'Resend email':'toast:Resent. This is a prototype, nothing was sent.','Delete my details':'toast:Details deleted in the real app.'},lines:`# S08b h=852
+hdr
+B 28 700 334 56 r=28 l=#141210/1.5 d=0,8,18,-4,#14120f/0.2
+X 28 716 334 24 C P6 16 #141210 0 0 - | Resend email
+B 152 120 58 22 c=#efe9dc r=11
+X 162 124 38 14 L P6 9 #8a8077 1 0 - | SEALED
+X 152 146 183 59 L OB 40 #141210 0 0 - | SAM · $250
+X 152 200 159 20 L P4 13 #141210 0 0 - | Graduation · sent Sep 29
+B 28 248 334 197 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 50 273 100 15 L P5 10 #6e6459 1.4 0 - | TO
+X 240 270 100 21 R P6 14 #141210 0 0 - | Sam
+X 50 306 100 15 L P5 10 #6e6459 1.4 0 - | DELIVERED
+X 190 303 150 21 R P6 14 #141210 0 0 - | By email, Sep 29
+X 50 339 100 15 L P5 10 #6e6459 1.4 0 - | OPENED
+X 240 336 100 21 R P6 14 #141210 0 0 - | Not yet
+X 50 372 100 15 L P5 10 #6e6459 1.4 0 - | LESSONS
+X 240 369 100 21 R P6 14 #141210 0 0 - | 0 of 3 done
+X 50 405 140 15 L P5 10 #6e6459 1.4 0 - | CLAIMABLE FROM
+X 240 402 100 21 R P6 14 #141210 0 0 - | Jun 12, 2036
+B 28 112 104 104 c=#f1ebdf r=29
+V 54 138 52 52 BTC #f7931a
+B 28 461 334 101 c=#fbf7ee r=24
+X 48 477 294 17 L P4 11 #625a52 1.2 0 - | YOUR NOTE
+X 48 500 294 46 L P4 15 #141210 0 0 - | Congratulations, Sam! So proud of you. Spend it, save it or learn from it.
+B 28 578 334 60 c=#fbf7ee r=24
+X 48 589.5 215 17 L P4 11 #625a52 1.2 0 - | GIFT LINK
+X 48 608.5 215 18 L P4 12 #625a52 0 0 - | View only. Sam signs in to open it.
+X 275 597.5 67 21 L P6 14 #141210 0 0 - | Copy link
+B 28 768 334 56 r=28 l=#141210/1.5 d=0,8,18,-4,#14120f/0.2
+X 28 784 334 24 C P6 16 #141210 0 0 - | Delete my details`,hits:[[262,578,100,60,'copy']]};
+(function(){var rows=[['Funding pending','Deposit resumes on load. Your dashboard shows the same progress.','FUNDING PENDING','#efe9dc','#8a8077',0],['Claiming','Recipient started the claim; balance not settled yet. Nothing for you to do.','CLAIMING','#141210','#fbf7ee',0],['Abandoned','Signed in, never funded. Closes at 30 days if it stays unfunded.','ABANDONED','#e0dbd0','#8a8077',0],['Dust','Below the minter’s 100 sat check fee. Never converts, cannot be recovered.','DUST','#e0dbd0','#8a8077',0],['Under-declared','Gift email is held until you top up. Claiming waits for the top-up.','UNDER-DECLARED','#fbf7ee','#a3331e','#a3331e'],['Residual','Extra funds arrived beyond the declared amount. Recover them.','RESIDUAL','#fbf7ee','#a3331e','#a3331e'],['Recovered','Your gift has been recovered. Your funds are back in your own account.','RECOVERED','#fbf7ee','#3f7d58','#3f7d58'],['Self sent','Shared from your phone. No Gifty emails or reminders to Jamie.','SELF SENT','#fbf7ee','#a3331e','#a3331e'],['Not shared yet','Funded, link not sent yet. Share it from the gift detail.','NOT SHARED','#fbf7ee','#a3331e','#a3331e'],['Delivered','Delivered to Jamie’s address. This shows here only; no email is sent.','DELIVERED','#fbf7ee','#a3331e','#a3331e'],['Bounced','Gifty’s email didn’t reach Jamie. The gift is unchanged. You get one email about it.','BOUNCED','#fbf7ee','#a3331e','#a3331e']];
+ var L='# S09b h=1164\nhdr\nX 28 124 334 88 L OB 44 #141210 0 44 - | EVERY STATE\\nA GIFT CAN BE.\nX 28 224 334 20 L P4 13 #141210 0 0 - o=0.6 | Each one needs a card on the dashboard.\n';
+ rows.forEach(function(r,i){var y=268+i*80,pw=Math.round(r[2].length*6.4+20);L+='B 28 '+y+' 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1\nX 52 '+(y+14)+' 150 21 L P6 14 #141210 0 0 - | '+r[0]+'\nX 52 '+(y+34)+' 200 45 L P4 11 #8a8077 0 15 - | '+r[1]+'\nB '+(338-pw)+' '+(y+13)+' '+pw+' 22 c='+r[3]+' r=11'+(r[5]?' l='+r[5]+'/1':'')+'\nX '+(348-pw)+' '+(y+17)+' '+(pw-20)+' 14 C P6 9 '+r[4]+' 1 0 - | '+r[2]+'\n'});
+ FIGDATA.S09b={title:'GIFT STATES',acts:{},lines:L}})();

@@ -76,14 +76,14 @@
     {id:'S02c',name:'Confirm this address',fn:figScreen('S02c'),next:'S03',group:SEND,node:'1646:507'},
     {id:'S03',name:'Personalize your gift',fn:s03,mode:'full',group:SEND,node:'1646:681'},
     {id:'S03b',name:'Learn & Unlock · open right away',fn:figScreen('S03b'),next:'S04',group:SEND,node:'1646:757'},
-    {id:'S03c',name:'Learn & Unlock · claim date set',group:SEND,node:'1646:961'},
+    {id:'S03c',name:'Learn & Unlock · claim date set',fn:figScreen('S03c'),next:'S04',group:SEND,node:'1646:961'},
     {id:'S04',name:'Review your gift',fn:s04,group:SEND,node:'1646:715'},
     {id:'S05',name:'Send your gift',fn:s05,group:SEND,node:'1646:534'},
     {id:'S06',name:'Deposit on phone',fn:s06,group:SEND,node:'1646:553'},
     {id:'S07',name:'On its way',fn:s07,group:SEND,node:'1646:590'},
     {id:'S08',name:'Your gifts · Sent',fn:s08,tag:'capture',group:SEND,node:'1646:1037'},
-    {id:'S08b',name:'Sent gift detail',group:SEND,node:'1646:1122'},
-    {id:'S09b',name:'Every state a gift can be',group:SEND,node:'1646:636'},
+    {id:'S08b',name:'Sent gift detail',fn:figScreen('S08b'),group:SEND,node:'1646:1122'},
+    {id:'S09b',name:'Every state a gift can be',fn:figScreen('S09b'),group:SEND,node:'1646:636'},
     {id:'S05B',name:'Send your gift · Path B',group:PB,node:'1646:1215'},
     {id:'S06B',name:'Fund your gift · Path B',group:PB,node:'1646:1234'},
     {id:'S06c',name:'Your gift is funded · send it yourself',group:PB,node:'1646:1270'},
@@ -166,6 +166,7 @@
     else if(k==='need')toast('Choose a gift first.');
     else if(k==='amt'){state.amt=+a.dataset.v;render()}
     else if(k==='occ'){state.occName=a.dataset.v;var m={'Just because':'because','Birthday':'birthday','Graduation':'graduation','Wedding':'wedding','Holiday':'holiday','Christmas':'christmas'}[a.dataset.v];var cs=document.getElementById('cs'),sl=cs?cs.scrollLeft:0;render();var c2=document.getElementById('cs');if(c2){c2.style.scrollBehavior='auto';c2.scrollLeft=sl;c2.getBoundingClientRect();c2.style.scrollBehavior='smooth';var on=c2.querySelector('[data-v="'+a.dataset.v+'"]');if(on){var tgt=on.offsetLeft+on.offsetWidth/2-c2.clientWidth/2+(on.parentNode.offsetLeft||0);c2.scrollLeft=Math.max(0,tgt)}}setOcc(m,true)}
+    else if(k==='toast')toast(a.dataset.id||'');
     else if(k==='goid')go(state.flow,a.dataset.id,1);
     else if(k==='toR8')go('recv','R08',1);
     else if(k==='toS8')go('send','S08',1);
