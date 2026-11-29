@@ -71,7 +71,7 @@
   var REG={send:[
     {id:'S01a',name:'Choose your gift · on load',fn:s01a,group:SEND,node:'1646:817',next:'S01b'},
     {id:'S01b',name:'How much Bitcoin? · asset selected',fn:s01b,group:SEND,node:'1646:345'},
-    {id:'S02',name:'Who is the lucky person?',fn:s02,group:SEND,node:'1646:426'},
+    {id:'S02',name:'Who is the lucky person?',fn:s02,group:SEND,node:'1646:426',next:'S02c'},
     {id:'S02b',name:'That address cannot open a gift',fn:figScreen('S02b'),group:SEND,node:'1646:467'},
     {id:'S02c',name:'Confirm this address',fn:figScreen('S02c'),next:'S03',group:SEND,node:'1646:507'},
     {id:'S03',name:'Personalize your gift',fn:s03,mode:'full',group:SEND,node:'1646:681'},
