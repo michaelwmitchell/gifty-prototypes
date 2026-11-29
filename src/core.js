@@ -67,7 +67,7 @@
 /*__MENU__*/
 /*__FIG__*/
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
-  var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance';
+  var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)';
   var REG={send:[
     {id:'S01a',name:'Choose your gift · on load',fn:s01a,group:SEND,node:'1646:817',next:'S01b'},
     {id:'S01b',name:'How much Bitcoin? · asset selected',fn:s01b,group:SEND,node:'1646:345'},
@@ -108,6 +108,20 @@
     {id:'R05b',name:'Lessons done + matured, unsealed',fn:figScreen('R05b'),next:'R06',group:VAR,node:'1646:2721'},
     {id:'R05c',name:'Matured, unsealed, no lessons',fn:figScreen('R05c'),next:'R06',group:VAR,node:'1646:2899'},
     {id:'R05d',name:'No lessons, no claim date, claimable',fn:figScreen('R05d'),next:'R06',group:VAR,node:'1646:3518'},
+    {id:'E02',name:'Reminder · 14 days',fn:EMAILFN['E02'],nochrome:1,group:EM_G,node:'1652:271'},
+    {id:'E03',name:'Reminder · 7 days',fn:EMAILFN['E03'],nochrome:1,group:EM_G,node:'1652:293'},
+    {id:'E04',name:'Sender · funded',fn:EMAILFN['E04'],nochrome:1,group:EM_G,node:'1652:315'},
+    {id:'E05',name:'Sender · funded, send it yourself',fn:EMAILFN['E05'],nochrome:1,group:EM_G,node:'1652:334'},
+    {id:'E06',name:'Sender · gift opened',fn:EMAILFN['E06'],nochrome:1,group:EM_G,node:'1652:356'},
+    {id:'E07',name:'Sender · not opened yet',fn:EMAILFN['E07'],nochrome:1,group:EM_G,node:'1652:371'},
+    {id:'E08',name:'Sender · fund by date',fn:EMAILFN['E08'],nochrome:1,group:EM_G,node:'1652:390'},
+    {id:'E09',name:'Sender · top up',fn:EMAILFN['E09'],nochrome:1,group:EM_G,node:'1652:406'},
+    {id:'E10a',name:'On hold · delivered',fn:EMAILFN['E10a'],nochrome:1,group:EM_G,node:'1652:422'},
+    {id:'E10b',name:'Sender · bounced',fn:EMAILFN['E10b'],nochrome:1,group:EM_G,node:'1652:437'},
+    {id:'E11',name:'Sender · gift claimed',fn:EMAILFN['E11'],nochrome:1,group:EM_G,node:'1652:453'},
+    {id:'E12',name:'On hold · sender delete details',fn:EMAILFN['E12'],nochrome:1,group:EM_G,node:'1652:468'},
+    {id:'E13',name:'On hold · recipient delete details',fn:EMAILFN['E13'],nochrome:1,group:EM_G,node:'1652:482'},
+    {id:'E14',name:'Deposit arrived',fn:EMAILFN['E14'],nochrome:1,group:EM_G,node:'1748:1016'},
     {id:'R06',name:'Claimed · gift-page style',fn:figScreen('R06'),group:BAL,node:'1646:3707'},
     {id:'R06d',name:'Protect your gift',fn:figScreen('R06d'),group:BAL,node:'1646:3275'},
     {id:'W01',name:'Your Balance · home',group:BAL,node:'1646:3728'},
