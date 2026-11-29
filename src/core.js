@@ -128,7 +128,7 @@
     {id:'R07',name:'Bitcoin · asset screen',fn:figScreen('R07'),group:BAL,node:'1646:3306'},
     {id:'R07b',name:'Bitcoin · Withdraw',fn:figScreen('R07b'),group:BAL,node:'1646:3357'},
     {id:'R07c',name:'Bitcoin · Deposit',fn:figScreen('R07c'),group:BAL,node:'1646:3773'},
-    {id:'R08',name:'Your gifts · Received',fn:r08,group:BAL,node:'1646:3393'}]};
+    {id:'R08',name:'Your gifts · Received',fn:function(){FIGDATA.R08=buildR08(state.r8f||'All');return figScreen('R08')()},group:BAL,node:'1646:3393'}]};
   REG.menu=[
     {id:'M01',name:'Settings',fn:m01,group:MENU,node:''},{id:'M02',name:'Privacy',fn:m02,group:MENU,node:''},{id:'M03',name:'Terms of service',fn:m03,group:MENU,node:''},
     {id:'M04',name:'Report an issue',fn:m04,group:MENU,node:'',next:'M04b'},{id:'M04b',name:'Report sent',fn:m04b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:''}];
@@ -196,7 +196,8 @@
     else if(k==='goid')go(state.flow,a.dataset.id,1);
     else if(k==='chk'){state.chk=state.chk||{g:1,n:0};var kk2=a.dataset.v;state.chk[kk2]=state.chk[kk2]?0:1;render()}
     else if(k==='rng'){state.rng=a.dataset.id;render()}
-    else if(k==='s8f'){state.s8f=a.dataset.id;render()}
+    else if(k==='r8f'){state.r8f=a.dataset.id.replace(/_/g,' ');render()}
+    else if(k==='s8f'){state.s8f=a.dataset.id.replace(/_/g,' ');render()}
     else if(k==='lesson')lessonOv(+a.dataset.id);
     else if(k==='lclose')closeLov();
     else if(k==='toW')go('recv','W01',1);
