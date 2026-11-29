@@ -195,6 +195,7 @@
     else if(k==='toast')toast(a.dataset.id||'');
     else if(k==='goid')go(state.flow,a.dataset.id,1);
     else if(k==='chk'){state.chk=state.chk||{g:1,n:0};var kk2=a.dataset.v;state.chk[kk2]=state.chk[kk2]?0:1;render()}
+    else if(k==='rng'){state.rng=a.dataset.id;render()}
     else if(k==='s8f'){state.s8f=a.dataset.id;render()}
     else if(k==='lesson')lessonOv(+a.dataset.id);
     else if(k==='lclose')closeLov();

@@ -457,7 +457,7 @@ B 203 744 159 120 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
 B 258.5 764 48 48 c=#ffd000 r=24
 X 203 824 159 24 C P6 16 #141210 0 0 - | Withdraw
 X 28 880 334 51 C P4 11 #141210 0 0 - | Deposits arrive after a few network confirmations. Withdrawals go to any bitcoin address, above the network’s minimum.`};
-FIGDATA.R07b={title:' ',acts:{'Review withdrawal':'toast:Withdrawals are reviewed and sent in the real app.'},lines:`# R07b h=884
+FIGDATA.R07b={title:' ',acts:{'Review withdrawal':'toast:Withdrawals are reviewed and sent in the real app.'},hits:[[286,200,52,26,'toast:Set_to_your_full_available_balance.'],[238,432,46,28,'toast:Pasted_a_sample_address.'],[288,432,42,28,'toast:Scanning_opens_the_camera_in_the_real_app.'],[298,292,40,24,'toast:Switched_between_dollars_and_bitcoin.']],lines:`# R07b h=884
 hdr
 X 28 96 260 48 L OB 50 #141210 0 48 - | WITHDRAW.
 X 28 152 300 15 L P5 10 #141210 1.4 0 - | AVAILABLE · 0.01245 BTC · $1,033.50

@@ -10,6 +10,7 @@ def sub1(pat,rep,flags=0):
     assert n==1,(pat[:60],n)
     js=re.sub(pat,lambda m:rep,js,flags=flags)
 sub1(r"\+cta\(772,'Continue','next'\)\+menu\(\)\}\}", "+box(28,700,334,56,{r:28,attr:'data-act=\\\"goid\\\" data-id=\\\"P03a\\\" style=\\\"border:1.5px solid #141210;box-sizing:border-box;cursor:pointer\\\"'})+tx(195,717,'Preview your gift',{f:6,s:16,w:334,a:'c',np:1})+cta(772,'Continue','next')+menu()}}")
+sub1(r"return box\(cx-24,729,48,48,\{bg:IN,r:24,in:", "return box(cx-24,729,48,48,{bg:IN,r:24,attr:'data-act=\\\"toast\\\" data-id=\\\"'+lbl+' sharing opens in the real app.\\\"',in:")
 sub1(r"function prog\(n\)\{var o='';for\(var i=0;i<4;i\+\+\)o\+=box\(28\+88\*i,118,76,4,\{bg:IN,r:2,op:i<n\?1:\.28\}\);return o\}","function prog(n,t){t=t||4;var o='',g=12,w=(CW-56-g*(t-1))/t;for(var i=0;i<t;i++)o+=box(28+(w+g)*i,118,w,4,{bg:IN,r:2,op:i<n?1:.28});return o}")
 sub1(r"\+box\(52,846,18,18,\{in:CHK\}\)\+tx\(80,846,'Email me about my gifts',\{s:12\}\)\n\s*\+box\(52,874,18,18,\{r:5,b:IN\}\)\+tx\(80,874,'Send me news from Gifty',\{s:12\}\)","+chkRow(846,'g','Email me about my gifts')+chkRow(874,'n','Send me news from Gifty')")
 sub1(r"  var CHK='","  function chkRow(y,k,l){var on=(state.chk||{g:1,n:0})[k];return (on?box(52,y,18,18,{in:CHK}):box(52,y,18,18,{r:5,b:IN}))+tx(80,y,l,{s:12})+box(44,y-6,260,30,{attr:'data-act=\"chk\" data-v=\"'+k+'\"'})}\n  var CHK='")

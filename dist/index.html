@@ -316,7 +316,7 @@ window.GIFTY_PROTOTYPES={"commentsUrl": ""};
       +box(28,640,(CW-56),72,{bg:'#efe9dc',r:24,clip:1,led:1,in:box(24,18,20,20,{in:IC.warn})+tx(56,12,'Bitcoin only, exact amount. A dust-sized send under 100 sat never converts and cannot be recovered.',{s:11,lh:17,c:MU,w:CW-136,wrap:1})})
       +cta(716,'Pay with a Bitcoin app','next').replace('font-size:16px','font-size:15px')+menu()}}
   function s07(){
-    var share=function(cx,t,lbl,fs){return box(cx-24,729,48,48,{bg:IN,r:24,in:tx(0,0,t,{f:7,s:fs||16,c:'#fff',w:48,a:'c'}).replace('top:0px','top:0;line-height:48px;height:48px')})+tx(cx,783,lbl,{f:5,s:10,w:80,a:'c'})};
+    var share=function(cx,t,lbl,fs){return box(cx-24,729,48,48,{bg:IN,r:24,attr:'data-act=\"toast\" data-id=\"'+lbl+' sharing opens in the real app.\"',in:tx(0,0,t,{f:7,s:fs||16,c:'#fff',w:48,a:'c'}).replace('top:0px','top:0;line-height:48px;height:48px')})+tx(cx,783,lbl,{f:5,s:10,w:80,a:'c'})};
     return {h:1031,html:logo()+menu()
       +head('ON ITS','WAY.',50,(CW-56)).replace('top:146px','top:96px')
       +tx(28,208,'We’re wrapping your gift and sending it to Jamie. This can take about an hour, so feel free to close this page. We’ll email you when it lands, and again when Jamie opens it.',{s:14,lh:21,w:(CW-56),wrap:1})
@@ -464,8 +464,8 @@ window.GIFTY_PROTOTYPES={"commentsUrl": ""};
     function group(label,rows){var pit=rows.map(function(w){return w.t==='tog'?68:60}),tot=pit.reduce(function(a,b){return a+b},0),h=24+18+tot+6,r='',yy=y+22+24,acc=0;r+=tx(52,y+20,label,{f:5,s:10,ls:1.2,c:MU});
       rows.forEach(function(w,i){var ry=yy+acc;acc+=pit[i];
         if(w.t==='tog')r+=tx(52,ry+2,w.l,{f:6,s:14,w:W-60})+tx(52,ry+24,w.sub,{s:11,c:MU,w:W-60,wrap:1,lh:15})+toggle(CW-96,ry+8,s[w.k],w.k);
-        else if(w.t==='val')r+=tx(52,ry+2,w.l,{f:6,s:14})+tx(52,ry+24,w.v,{s:12,c:MU,w:W-60})+(w.act?tx(CW-52,ry+10,w.act,{f:6,s:13,w:100,a:'r',attr:'data-act="soon" data-n="'+w.l+'"'}):'');
-        else r+=tx(52,ry+10,w.l,{f:6,s:14,c:w.danger?'#b3261e':IN,w:W-40})+chev(CW-62,ry+4).replace('np:1','')+box(28,ry-8,CW-56,52,{attr:w.go?'data-act="gomenu" data-id="'+w.go+'"':'data-act="soon" data-n="'+w.l+'"'});
+        else if(w.t==='val')r+=tx(52,ry+2,w.l,{f:6,s:14})+tx(52,ry+24,w.v,{s:12,c:MU,w:W-60})+(w.act?tx(CW-52,ry+10,w.act,{f:6,s:13,w:100,a:'r',attr:'data-act="toast" data-id="'+w.l+' opens in the real app."'}):'');
+        else r+=tx(52,ry+10,w.l,{f:6,s:14,c:w.danger?'#b3261e':IN,w:W-40})+chev(CW-62,ry+4).replace('np:1','')+box(28,ry-8,CW-56,52,{attr:w.go?'data-act="gomenu" data-id="'+w.go+'"':'data-act="toast" data-id="'+w.l+' opens in the real app."'});
         if(i<rows.length-1)r+=box(52,ry+pit[i]-10,W,1,{bg:DV})});
       o+=CARD(y,h,r);y+=h+16}
     group('ACCOUNT',[{t:'val',l:'Name Jamie sees',v:'Chip',act:'Edit'},{t:'val',l:'Email for gift updates',v:'jamie.okafor@gmail.com',act:'Change'},{t:'val',l:'Sign-in',v:'Google, on this device',act:''}]);
@@ -568,7 +568,13 @@ var FIGDATA={};
     else s='<svg viewBox="0 0 20 20" width="100%" height="100%"><circle cx="10" cy="10" r="8" fill="none" stroke="'+(c||IN)+'" stroke-width="1.6"/></svg>';
     return box(x,y,w,h,{in:s})}
   /* spec: {id, lines (text), acts:{label:act}, hits:[[x,y,w,h,act]], step:n, title} */
-  function figScreen(key){return function(){var D=FIGDATA[key],lines=D.lines.split('\n'),o='',sy=0,sx=0,sh=0,sstack=null,sver=false,h=844,btns=[],texts=[],barN=0,barT=0,cmax=0,hdr=null,i,t,tok,ln;
+  var RNG={'24H':'▲ 2.4% today','7D':'▲ 5.1% this week','1M':'▲ 8.7% this month','1Y':'▲ 31.2% this year','5Y':'▲ 214% in 5 years','MAX':'▲ 380% all time'};
+  function rngFix(L){if(L.indexOf('| 24H')<0)return {l:L,h:[]};var cur=state.rng||'1Y',hits=[],cy=0;
+    L=L.replace(/B \d+ [\d.]+ 44 28 c=#141210 r=14\n/,'');
+    L=L.replace(/X (\d+) ([\d.]+) 44 15 C P6 10 #[0-9a-f]+ 0 0 - \| (24H|7D|1M|1Y|5Y|MAX)/g,function(m,x,y,t){var on=t===cur;cy=+y-7;hits.push([+x,cy,44,28,'rng:'+t]);return (on?'B '+x+' '+cy+' 44 28 c=#141210 r=14\n':'')+'X '+x+' '+y+' 44 15 C P6 10 '+(on?'#fbf7ee':'#6e6459')+' 0 0 - | '+t});
+    L=L.replace(/X (\d+) ([\d.]+) 90 17 L P6 11 #3f7d58 0 0 - \| ▲ 2\.4% today/,function(m,x,y){return 'X '+x+' '+y+' 120 17 L P6 11 #3f7d58 0 0 - | '+RNG[cur]});
+    return {l:L,h:hits}}
+  function figScreen(key){return function(){var D0=FIGDATA[key],rf=rngFix(D0.lines),D=Object.assign({},D0,{lines:rf.l,hits:(D0.hits||[]).concat(rf.h.map(function(q){return q.slice()}))}),lines=D.lines.split('\n'),o='',sy=0,sx=0,sh=0,sstack=null,sver=false,h=844,btns=[],texts=[],barN=0,barT=0,cmax=0,hdr=null,i,t,tok,ln;
     for(i=0;i<lines.length;i++){ln=lines[i];if(!ln||ln.charAt(0)==='#'){if(ln.charAt(0)==='#'){var m=/ h=(\d+)/.exec(ln);if(m)h=+m[1]}continue}
       if(ln.charAt(0)==='S'&&ln.charAt(1)===' '){var sp=ln.split(' ');sstack=o;o='';sy=+sp[1];sh=+sp[2];continue}
       if(ln.indexOf('SY ')===0){var sq=ln.split(' ');sstack=o;o='';sx=+sq[1];sy=+sq[2];sver=[+sq[3],+sq[4],+sq[5]];continue}
@@ -600,7 +606,7 @@ var FIGDATA={};
     btns.forEach(function(b){var lab=null;texts.forEach(function(tt){if(tt.y>=b.y-4&&tt.y<=b.y+b.h&&tt.x>=b.x-2&&tt.x+tt.w<=b.x+b.w+2&&tt.h<=30)lab=tt.label});
       var act=(D.acts&&lab!=null&&D.acts[lab]!==undefined)?D.acts[lab]:(b.dark?'next':null);
       if(act)o+=box(b.x,b.y,b.w,b.h,{attr:'data-act="'+act.split(':')[0]+'"'+(act.indexOf(':')>0?' data-id="'+act.split(':')[1]+'"':'')})});
-    (D.hits||[]).forEach(function(q){var a=fadapt(q[0],q[2]);o+=box(a[0],q[1],a[1],q[3],{attr:'data-act="'+q[4].split(':')[0]+'"'+(q[4].indexOf(':')>0?' data-id="'+q[4].split(':')[1]+'"':'')})});
+    (D.hits||[]).forEach(function(q){var a=fadapt(q[0],q[2]);o+=box(a[0],q[1],a[1],q[3],{attr:'data-act="'+q[4].split(':')[0]+'"'+(q[4].indexOf(':')>0?' data-id="'+q[4].slice(q[4].indexOf(':')+1).replace(/_/g,' ')+'"':'')})});
     var top=(D.nochrome?'':logo()+menu())+(hdr!=null?hrow(0,D.title||'SEND A GIFT',hdr||' '):'')+(barT?prog(barN,barT):'');
     return {h:h,html:top+o}}}
   function emailScreen(o){return function(){var sc=CW/600,P="font-family:Poppins,sans-serif;",
@@ -1106,7 +1112,7 @@ B 203 744 159 120 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
 B 258.5 764 48 48 c=#ffd000 r=24
 X 203 824 159 24 C P6 16 #141210 0 0 - | Withdraw
 X 28 880 334 51 C P4 11 #141210 0 0 - | Deposits arrive after a few network confirmations. Withdrawals go to any bitcoin address, above the network’s minimum.`};
-FIGDATA.R07b={title:' ',acts:{'Review withdrawal':'toast:Withdrawals are reviewed and sent in the real app.'},lines:`# R07b h=884
+FIGDATA.R07b={title:' ',acts:{'Review withdrawal':'toast:Withdrawals are reviewed and sent in the real app.'},hits:[[286,200,52,26,'toast:Set_to_your_full_available_balance.'],[238,432,46,28,'toast:Pasted_a_sample_address.'],[288,432,42,28,'toast:Scanning_opens_the_camera_in_the_real_app.'],[298,292,40,24,'toast:Switched_between_dollars_and_bitcoin.']],lines:`# R07b h=884
 hdr
 X 28 96 260 48 L OB 50 #141210 0 48 - | WITHDRAW.
 X 28 152 300 15 L P5 10 #141210 1.4 0 - | AVAILABLE · 0.01245 BTC · $1,033.50
@@ -1366,6 +1372,7 @@ function buildS08(f){
     else if(k==='toast')toast(a.dataset.id||'');
     else if(k==='goid')go(state.flow,a.dataset.id,1);
     else if(k==='chk'){state.chk=state.chk||{g:1,n:0};var kk2=a.dataset.v;state.chk[kk2]=state.chk[kk2]?0:1;render()}
+    else if(k==='rng'){state.rng=a.dataset.id;render()}
     else if(k==='s8f'){state.s8f=a.dataset.id;render()}
     else if(k==='lesson')lessonOv(+a.dataset.id);
     else if(k==='lclose')closeLov();

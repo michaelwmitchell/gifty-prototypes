@@ -24,8 +24,8 @@
     function group(label,rows){var pit=rows.map(function(w){return w.t==='tog'?68:60}),tot=pit.reduce(function(a,b){return a+b},0),h=24+18+tot+6,r='',yy=y+22+24,acc=0;r+=tx(52,y+20,label,{f:5,s:10,ls:1.2,c:MU});
       rows.forEach(function(w,i){var ry=yy+acc;acc+=pit[i];
         if(w.t==='tog')r+=tx(52,ry+2,w.l,{f:6,s:14,w:W-60})+tx(52,ry+24,w.sub,{s:11,c:MU,w:W-60,wrap:1,lh:15})+toggle(CW-96,ry+8,s[w.k],w.k);
-        else if(w.t==='val')r+=tx(52,ry+2,w.l,{f:6,s:14})+tx(52,ry+24,w.v,{s:12,c:MU,w:W-60})+(w.act?tx(CW-52,ry+10,w.act,{f:6,s:13,w:100,a:'r',attr:'data-act="soon" data-n="'+w.l+'"'}):'');
-        else r+=tx(52,ry+10,w.l,{f:6,s:14,c:w.danger?'#b3261e':IN,w:W-40})+chev(CW-62,ry+4).replace('np:1','')+box(28,ry-8,CW-56,52,{attr:w.go?'data-act="gomenu" data-id="'+w.go+'"':'data-act="soon" data-n="'+w.l+'"'});
+        else if(w.t==='val')r+=tx(52,ry+2,w.l,{f:6,s:14})+tx(52,ry+24,w.v,{s:12,c:MU,w:W-60})+(w.act?tx(CW-52,ry+10,w.act,{f:6,s:13,w:100,a:'r',attr:'data-act="toast" data-id="'+w.l+' opens in the real app."'}):'');
+        else r+=tx(52,ry+10,w.l,{f:6,s:14,c:w.danger?'#b3261e':IN,w:W-40})+chev(CW-62,ry+4).replace('np:1','')+box(28,ry-8,CW-56,52,{attr:w.go?'data-act="gomenu" data-id="'+w.go+'"':'data-act="toast" data-id="'+w.l+' opens in the real app."'});
         if(i<rows.length-1)r+=box(52,ry+pit[i]-10,W,1,{bg:DV})});
       o+=CARD(y,h,r);y+=h+16}
     group('ACCOUNT',[{t:'val',l:'Name Jamie sees',v:'Chip',act:'Edit'},{t:'val',l:'Email for gift updates',v:'jamie.okafor@gmail.com',act:'Change'},{t:'val',l:'Sign-in',v:'Google, on this device',act:''}]);
