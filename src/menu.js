@@ -32,7 +32,7 @@
     group('NOTIFICATIONS',[{t:'tog',k:'g',l:'Gift updates by email',sub:'When a gift is funded, opened or claimed.'},{t:'tog',k:'r',l:'Return date reminders',sub:'A heads-up before a gift can come back to you.'},{t:'tog',k:'n',l:'News from Gifty',sub:'Occasional product news. Off unless you turn it on.'}]);
     group('SECURITY',[{t:'val',l:'Protect your gift',v:'Recovery set up on 2 ways in',act:'Review'},{t:'link',l:'Where you are signed in'}]);
     group('PREFERENCES',[{t:'tog',k:'dol',l:'Show amounts in dollars first',sub:'Bitcoin amounts stay on every receipt.'},{t:'tog',k:'anim',l:'Celebration animations',sub:'The snow globe. Turn off to keep things still.'},{t:'val',l:'Display currency',v:'US dollars (USD)',act:''}]);
-    group('YOUR DATA',[{t:'link',l:'Download my details'},{t:'link',l:'Delete my details',danger:1}]);
+    group('YOUR DATA',[{t:'link',l:'Download my details'},{t:'link',l:'Delete my details',danger:1,go:'M06'}]);
     group('HELP AND LEGAL',[{t:'link',l:'Your reports',go:'M04b'},{t:'link',l:'Privacy',go:'M02'},{t:'link',l:'Terms of service',go:'M03'}]);
     var ab=CARD(y,92,tx(52,y+20,'ABOUT',{f:5,s:10,ls:1.2,c:MU})+tx(52,y+44,'Gifty prototype · build 0.9 · Nov 2026',{s:12,c:MU})+tx(52,y+64,'Prototype build, nothing here moves real money.',{s:11,c:MU}));
     o+=ab;y+=92+16;
@@ -97,6 +97,16 @@
     +CARD(310,150,tx(52,328,'YOUR REPORT',{f:5,s:10,ls:1.2,c:MU})+tx(52,350,'GFT-R-20418',{f:6,s:22})+tx(52,386,'Gift problem · Jamie · $100',{s:12,c:MU})+para(52,408,CW-104,'Keep this number if you write to support@giftylabs.io.',{s:12,c:MU,lh:18}))
     +CARD(476,120,tx(52,494,'WHAT HAPPENS NEXT',{f:5,s:10,ls:1.2,c:MU})+para(52,516,CW-104,'We look at it, reply by email, and you can follow it under Settings, Your reports. Add more detail by replying to our email.',{s:12,lh:18}))
     +cta(716,'Back to your gifts','toR8')}}
+  function m06(){var d=state.del=state.del||{ok:0};
+    return {h:844,html:mhead('DELETE MY<br>DETAILS')
+    +para(28,248,CW-56,'This removes your name, your email for gift updates and your report history from Gifty. It happens right away and can’t be undone.',{s:14})
+    +CARD(330,150,tx(52,348,'WHAT HAPPENS',{f:5,s:10,ls:1.2,c:MU})+para(52,372,CW-104,'Gifts you have sent stay with the people you sent them to. Gifts waiting for you stay yours until their return date, but we can no longer email you about them. Signing in again later starts a fresh account.',{s:12,lh:18}))
+    +box(28,500,CW-56,56,{bg:CR,r:28,sh:SH2,attr:'data-act="chkdel"'})+box(48,518,20,20,{bg:d.ok?IN:'transparent',r:6,b:IN,attr:'data-act="chkdel"'})+(d.ok?tx(58,520,'✓',{f:6,s:14,c:CR,a:'c',w:20,np:1}):'')+tx(80,520,'I understand this can’t be undone.',{f:6,s:13,w:CW-130,np:1})
+    +box(28,716,CW-56,56,{bg:d.ok?'#b3261e':'#d9d2bf',r:28,attr:d.ok?'data-act="next"':'data-act="toast" data-id="Tick the box to continue."'})+tx(CW/2,733,'Delete my details',{f:6,s:16,c:CR,w:CW-56,a:'c',np:1})
+    +tx(CW/2,786,'Cancel',{f:6,s:14,c:MU,w:CW-56,a:'c',attr:'data-act="gomenu" data-id="M01"'})}}
+  function m06b(){return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:118px;width:'+(CW-56)+'px;font-size:50px;line-height:52px">DONE.<br>YOUR DETAILS<br>ARE GONE.</div>'
+    +para(28,300,CW-56,'We’ve removed your name, your email for gift updates and your report history. You’ll get a confirmation email at jamie.okafor@gmail.com, the last one we send.',{s:14})
+    +cta(716,'Back to Gifty','tosend')}}
   function m05(){var b=function(y,t,dark){return box(28,y,CW-56,56,{bg:dark?IN:CR,r:28,sh:SH2,attr:'data-act="signin"'})+tx(CW/2,y+17,t,{f:6,s:16,c:dark?CR:IN,w:CW-56,a:'c',np:1})};
     return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:146px;width:'+(CW-56)+'px;font-size:50px">SIGN IN<br>TO GIFTY</div>'
     +para(28,262,CW-56,'Use the same way you signed in when you opened your first gift.',{s:14})
