@@ -111,7 +111,7 @@ X 28 658 334 34 L P4 11 #141210 0 17 - o=0.6 | Your gift will be sealed until a 
 X 28 758 334 17 L P4 11 #141210 0 17 - o=0.6 | Jamie has 90 days from funding to open it.
 B 28 822 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
 X 28 839 334 24 C P6 16 #fbf7ee 0 0 - | Continue to review`};
-FIGDATA.S08b={title:'SENT GIFT',acts:{'Resend email':'toast:Resent. This is a prototype, nothing was sent.','Delete my details':'toast:Details deleted in the real app.'},lines:`# S08b h=852
+FIGDATA.S08b={title:'SENT GIFT',acts:{'Resend email':'toast:Resent. This is a prototype, nothing was sent.','Delete my details':'gomenu:M06'},lines:`# S08b h=852
 hdr
 B 28 700 334 56 r=28 l=#141210/1.5 d=0,8,18,-4,#14120f/0.2
 X 28 716 334 24 C P6 16 #141210 0 0 - | Resend email
@@ -352,10 +352,10 @@ FIGDATA.R04b={title:'LEARN & UNLOCK',hits:[],acts:{'Mark as completed':'next'},l
  cards.forEach(function(c){var x=28+c[2]*171,y=b+180+c[3]*166;L+='B '+x+' '+y+' 163 154 c=#fbf7ee r=22 d=0,6,16,-2,#000000/0.1'+(c[4]?' o=0.6':'')+'\nB '+(x+16)+' '+(y+16)+' 40 40 c=#ffd000 r=12\nX '+(x+16)+' '+(y+70)+' 131 '+(c[0].length>14?36:18)+' L P6 14 #141210 0 0 - | '+c[0]+'\nX '+(x+16)+' '+(y+(c[0].length>14?112:94))+' 131 30 L P4 11 #6e6459 0 0 - | '+c[1]+'\n'+(c[4]?'B '+(x+106)+' '+(y+18)+' 43 20 c=#efe9dc r=10\nX '+(x+114)+' '+(y+22)+' 30 12 L P6 8 #6e6459 1 0 - | SOON\n':'')});
  var f=b+180+3*166+10;
  L+='X 28 '+f+' 334 34 C P7 12 #141210 0 0 - | New to this? The Gifty welcome video covers it in two minutes.\nX 28 '+(f+48)+' 334 17 C P4 11 #6e6459 0 0 - | Chip via Gifty  ·  app.giftylabs.io\nX 28 '+(f+93)+' 334 21 C P6 14 #141210 0 0 - | Delete my details\n';
- FIGDATA['R05'+v]={nochrome:1,acts:{'Claim your $100':'next','View all lessons':'toast:All lessons open in the real app.','Delete my details':'toast:Details deleted in the real app.'},hits:[[28,b+180+166,163,154,'next'],[28,b+180,163,154,'tosend'],[199,b+180+166,163,154,'toast:Spending at partner stores is coming soon.'],[28,b+180+332,163,154,'toast:Staking is coming soon.'],[199,b+180+332,163,154,'toast:Planning is coming soon.'],[199,b+180,163,154,'toast:Transfers to an exchange are coming soon.'],[28,cy,820,290,'goid:R04'],[28,482,190,36,'toast:The welcome video plays in the real app.'],[28,f+93,334,21,'toast:Details deleted in the real app.']],lines:L}}
+ FIGDATA['R05'+v]={nochrome:1,acts:{'Claim your $100':'next','View all lessons':'toast:All lessons open in the real app.','Delete my details':'gomenu:M06'},hits:[[28,b+180+166,163,154,'next'],[28,b+180,163,154,'tosend'],[199,b+180+166,163,154,'toast:Spending at partner stores is coming soon.'],[28,b+180+332,163,154,'toast:Staking is coming soon.'],[199,b+180+332,163,154,'toast:Planning is coming soon.'],[199,b+180,163,154,'toast:Transfers to an exchange are coming soon.'],[28,cy,820,290,'goid:R04'],[28,482,190,36,'toast:The welcome video plays in the real app.'],[28,f+93,334,21,'gomenu:M06']],lines:L}}
  build('a');build('b');build('c');
  FIGDATA.R05=FIGDATA.R05a;})();
-FIGDATA.R06={nochrome:1,acts:{'Go to your balance':'toW','Re-gift':'toast:Re-gifting opens the Send flow in the real app.','Delete my details':'toast:Details deleted in the real app.'},hits:[[28,880,334,21,'toast:Details deleted in the real app.']],lines:`# R06 h=929
+FIGDATA.R06={nochrome:1,acts:{'Go to your balance':'toW','Re-gift':'toast:Re-gifting opens the Send flow in the real app.','Delete my details':'gomenu:M06'},hits:[[28,880,334,21,'gomenu:M06']],lines:`# R06 h=929
 B 0 0 390 540 c=#5b4a3a
 B 0 0 390 540 g=#14120f/0@0,#14120f/0.55@0.4,#14120f/0.95@1
 X 28 262 300 15 L P5 10 #fbf7ee 1.4 0 - | FOR YOUR BIRTHDAY  ·  FROM CHIP
@@ -559,7 +559,7 @@ FIGDATA.R05d=(function(){var c=FIGDATA.R05c,o={};for(var k in c)o[k]=c[k];o.line
   if(les)hits.push([28,cy+316,334,56,live?'goid:R04':'lesson:0']);
   if(claim)hits.push([28,764,334,56,live?'next':'toast:Claiming is disabled in a preview.']);
   var h=f+93+49;
-  var out={nochrome:1,acts:{'Delete my details':'toast:Details deleted in the real app.','View all lessons':'toast:All lessons open in the real app.'},hits:hits,lines:'# '+(live?'R03':'P03')+v+' h='+h+'\n'+L};
+  var out={nochrome:1,acts:{'Delete my details':'gomenu:M06','View all lessons':'toast:All lessons open in the real app.'},hits:hits,lines:'# '+(live?'R03':'P03')+v+' h='+h+'\n'+L};
   return out}
  ['a','b','c','d'].forEach(function(v){FIGDATA['P03'+v]=P(v);FIGDATA['R03'+v]=P(v,1)});FIGDATA.__P=P;
 })();
