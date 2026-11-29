@@ -83,7 +83,7 @@ js=js[:a]+core+js[b:]
 a=js.index("  /* tweak drawer (narrow screens)")
 b=js.index("window.addEventListener('resize',fit);"); b=js.index("\n",b)+1
 js=js[:a]+open(os.path.join(here,'src/drawer.js')).read()+js[b:]
-cfg=json.dumps({"commentsUrl":os.environ.get('COMMENTS_URL','')})
+cfg=json.dumps({"commentsUrl":os.environ.get('COMMENTS_URL','https://script.google.com/macros/s/AKfycbwVjwunbWj8Sq6phgiQbZzCFXGOQPK6h8POP6gHxuuj9nRIbQuUTwGMR2ZsIj46ra8R/exec')})
 shell=open(os.path.join(here,'src/shell.html')).read()
 out=shell.replace('__SCRIPT__','window.GIFTY_PROTOTYPES='+cfg+';\n(function(){\n'+js+'\n})();',1) if False else shell.replace('__SCRIPT__','window.GIFTY_PROTOTYPES='+cfg+';\n'+js,1)
 os.makedirs(os.path.join(here,'dist'),exist_ok=True)
