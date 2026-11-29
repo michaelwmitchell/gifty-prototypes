@@ -85,7 +85,7 @@
     {id:'S05',name:'Send your gift',fn:s05,group:SEND,node:'1646:534'},
     {id:'S06',name:'Deposit on phone',fn:s06,group:SEND,node:'1646:553'},
     {id:'S07',name:'On its way',fn:s07,group:SEND,node:'1646:590'},
-    {id:'S08',name:'Your gifts · Sent',fn:s08,tag:'capture',group:SEND,node:'1646:1037'},
+    {id:'S08',name:'Your gifts · Sent',fn:function(){FIGDATA.S08=buildS08(state.s8f||'All');return figScreen('S08')()},group:SEND,node:'1646:1037'},
     {id:'S08b',name:'Sent gift detail',fn:figScreen('S08b'),group:SEND,node:'1646:1122'},
     {id:'S09b',name:'Every state a gift can be',fn:figScreen('S09b'),group:SEND,node:'1646:636'},
     {id:'S05B',name:'Send your gift · Path B',fn:figScreen('S05B'),next:'S06B',group:PB,node:'1646:1215'},
@@ -195,6 +195,7 @@
     else if(k==='toast')toast(a.dataset.id||'');
     else if(k==='goid')go(state.flow,a.dataset.id,1);
     else if(k==='chk'){state.chk=state.chk||{g:1,n:0};var kk2=a.dataset.v;state.chk[kk2]=state.chk[kk2]?0:1;render()}
+    else if(k==='s8f'){state.s8f=a.dataset.id;render()}
     else if(k==='lesson')lessonOv(+a.dataset.id);
     else if(k==='lclose')closeLov();
     else if(k==='toW')go('recv','W01',1);

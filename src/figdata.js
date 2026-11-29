@@ -563,3 +563,27 @@ FIGDATA.R05d=(function(){var c=FIGDATA.R05c,o={};for(var k in c)o[k]=c[k];o.line
   return out}
  ['a','b','c','d'].forEach(function(v){FIGDATA['P03'+v]=P(v)});
 })();
+function buildS08(f){
+ var rows=[{n:'Jamie · $100',s:'Birthday · opened Sep 10',st:'OPENED',L:2,t:['All','Opened']},{n:'Sam · $250',s:'Claimable from Jun 12, 2036',st:'SEALED',L:0,t:['All','Sealed']},{n:'Mom · $75',s:'Just because · claimed Aug 2',st:'CLAIMED',L:3,self:1,t:['All','Claimed','Self sent']},{n:'Alex · $100',s:'Holidays · not opened in 90 days',st:'EXPIRED',L:-1,t:['All','Expired','Needs action']}];
+ var vis=rows.filter(function(r){return r.t.indexOf(f)>=0});
+ var L='# S08 h='+Math.max(844,180+138+vis.length*90+90+80)+'\nX 28 96 334 48 L OB 50 #141210 0 48 - | YOUR GIFTS.\nX 28 152 334 15 L P5 10 #141210 1.4 0 - | 4 SENT  ·  $525  ·  0.00632 BTC\n';
+ var ch=138+Math.max(1,vis.length)*90+(vis.length?0:10)+20+(vis.length&&vis[vis.length-1].L<0?0:0);
+ L+='B 28 180 334 '+ch+' c=#f1ebdf r=24 d=0,10,28,0,#000000/0.14\nB 44 196 302 40 c=#efe9dc r=20\nB 47 199 148 34 c=#141210 r=17\nX 47 207 148 18 C P6 12 #fbf7ee 0 0 - | Sent · 4\nX 195 207 148 18 C P5 12 #8a8077 0 0 - | Received · 4\n';
+ var chips=[['All',0,28],['Self sent',44,67],['Opened',119,56],['Sealed',194,60],['Claimed',263,67],['Expired',341,59],['Needs action',412,86]];
+ L+='S 248 28\n';
+ var hits=[[75,199,148,34,'toR8']];
+ chips.forEach(function(c){var on=c[0]===f,w=c[0]==='All'?32:c[2]+22,x=44+c[1];L+='B '+x+' 248 '+(c[0]==='All'?42:c[2]+24)+' 28 c='+(on?'#141210':'#efe9dc')+' r=14\nX '+x+' 255 '+(c[0]==='All'?42:c[2]+24)+' 15 C P5 11 '+(on?'#fbf7ee':'#141210')+' 0 0 - | '+c[0]+'\nH '+x+' 248 '+(c[0]==='All'?42:c[2]+24)+' 28 s8f:'+c[0].replace(/ /g,'_')+'\n'});
+ L+='E\nX 44 290 200 15 L P5 10 #141210 1.4 0 - | SORT  ·  NEWEST FIRST\n';
+ var y=318;
+ if(!vis.length)L+='X 44 '+y+' 302 20 C P4 12 #8a8077 0 0 - | Nothing here yet.\n';
+ vis.forEach(function(r){
+  L+='B 44 '+y+' 302 84 c=#ffffff r=16 d=0,8,10,0,#14120f/0.14\nB 58 '+(y+14)+' 52 52 c=#f1ebdf r=15\nV 71 '+(y+27)+' 26 26 BTC #f7931a\nX 130 '+(y+12)+' 170 20 L P6 14 #141210 0 0 - | '+r.n+'\nX 130 '+(y+32)+' 200 17 L P4 11 #8a8077 0 0 - | '+r.s+'\n';
+  var pc=r.st==='OPENED'?['#141210','#fbf7ee',null]:r.st==='SEALED'?['#efe9dc','#8a8077',null]:r.st==='CLAIMED'?['#fbf7ee','#3f7d58','#3f7d58']:['#e0dbd0','#8a8077',null],pw=r.st.length*7+22,px=346-16-pw;
+  L+='B '+px+' '+(y+12)+' '+pw+' 22 c='+pc[0]+' r=11'+(pc[2]?' l='+pc[2]+'/1':'')+'\nX '+px+' '+(y+17)+' '+pw+' 12 C P6 9 '+pc[1]+' 1 0 - | '+r.st+'\n';
+  if(r.self)L+='B '+(px-30)+' '+(y+12)+' 22 22 r=9999 l=#141210/1.5\nX '+(px-30)+' '+(y+16)+' 22 14 C P6 10 #141210 0 0 - | ↗\n';
+  if(r.L>=0){for(var i=0;i<3;i++)L+='B '+(130+i*52)+' '+(y+64)+' 46 6 c='+(i<r.L?'#3f7d58':'#e4dccb')+' r=3\n';L+='X 305 '+(y+59)+' 40 12 L P4 10 #8a8077 0 0 - | '+r.L+' of 3\n'}
+  else L+='B 130 '+(y+56)+' 96 22 r=11 l=#141210/1.5\nX 130 '+(y+60)+' 96 12 C P6 9 #141210 1 0 - | RECOVER\nH 130 '+(y+56)+' 96 22 toast:Recovering_an_expired_gift_opens_in_the_real_app.\n';
+  hits.push([44,y,302,r.L<0?50:84,'goid:S08b']);y+=90});
+ var by=Math.max(716,180+ch+24);
+ L+='B 28 '+by+' 334 56 c=#141210 r=28 d=0,8,9,0,#14120f/0.22\nX 28 '+(by+16)+' 334 24 C P6 16 #fbf7ee 0 0 - | Send another gift\nH 28 '+by+' 334 56 tosend\n';
+ return {nochrome:0,acts:{},hits:hits,lines:L}}
