@@ -15,14 +15,17 @@
     else s='<svg viewBox="0 0 20 20" width="100%" height="100%"><circle cx="10" cy="10" r="8" fill="none" stroke="'+(c||IN)+'" stroke-width="1.6"/></svg>';
     return box(x,y,w,h,{in:s})}
   /* spec: {id, lines (text), acts:{label:act}, hits:[[x,y,w,h,act]], step:n, title} */
-  function figScreen(key){return function(){var D=FIGDATA[key],lines=D.lines.split('\n'),o='',sy=0,sh=0,sstack=null,h=844,btns=[],texts=[],barN=0,hdr=null,i,t,tok,ln;
+  function figScreen(key){return function(){var D=FIGDATA[key],lines=D.lines.split('\n'),o='',sy=0,sx=0,sh=0,sstack=null,sver=false,h=844,btns=[],texts=[],barN=0,barT=0,cmax=0,hdr=null,i,t,tok,ln;
     for(i=0;i<lines.length;i++){ln=lines[i];if(!ln||ln.charAt(0)==='#'){if(ln.charAt(0)==='#'){var m=/ h=(\d+)/.exec(ln);if(m)h=+m[1]}continue}
       if(ln.charAt(0)==='S'&&ln.charAt(1)===' '){var sp=ln.split(' ');sstack=o;o='';sy=+sp[1];sh=+sp[2];continue}
+      if(ln.indexOf('SY ')===0){var sq=ln.split(' ');sstack=o;o='';sx=+sq[1];sy=+sq[2];sver=[+sq[3],+sq[4],+sq[5]];continue}
+      if(ln.charAt(0)==='H'&&ln.charAt(1)===' '){var hq=ln.split(' ');var hr=fadapt(+hq[1]-sx,+hq[3]);var ha=hq[5];o+=box(sver?+hq[1]-sx:hr[0],+hq[2]-sy,sver?+hq[3]:hr[1],+hq[4],{attr:'data-act="'+ha.split(':')[0]+'"'+(ha.indexOf(':')>0?' data-id="'+ha.split(':')[1]+'"':'')});continue}
+      if(ln==='E'&&sver){var ah=fadapt(sx,sver[0]);o=sstack+'<div style="position:absolute;left:'+ah[0]+'px;top:'+sy+'px;width:'+ah[1]+'px;height:'+sver[1]+'px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;border-radius:'+sver[2]+'px"><div style="position:relative;width:'+ah[1]+'px;height:'+Math.max(sver[1],cmax)+'px">'+o+'</div></div>';sy=0;sx=0;sstack=null;sver=false;continue}
       if(ln==='E'){o=sstack+'<div style="position:absolute;left:0;top:'+sy+'px;width:'+CW+'px;height:'+sh+'px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none"><div style="position:relative;width:830px;height:'+sh+'px">'+o+'</div></div>';sy=0;sstack=null;continue}
       if(ln==='hdr'||ln.indexOf('hdr ')===0){hdr=ln.slice(4);continue}
-      if(ln.charAt(0)==='P'&&ln.charAt(1)===' '){if(ln.indexOf(' o')<0)barN++;continue}
-      var bar=ln.indexOf(' | ')>0?ln.indexOf(' | '):-1,head=bar>0?ln.slice(0,bar):ln,body=bar>0?ln.slice(bar+3):'';tok=head.split(' ');var k=tok[0],x=+tok[1],y=+tok[2]-sy,w=+tok[3],hh=+tok[4],op=fkv(tok,'o'),ad,st='';var fadapt0=fadapt,fadapt1=sy?function(a,b){return [a,b]}:fadapt0;
-      if(k==='B'){if(y===118&&hh===4&&w===76){if(op==null)barN++;continue}
+      if(ln.charAt(0)==='P'&&ln.charAt(1)===' '){barT++;if(ln.indexOf(' o')<0)barN++;continue}
+      var bar=ln.indexOf(' | ')>0?ln.indexOf(' | '):-1,head=bar>0?ln.slice(0,bar):ln,body=bar>0?ln.slice(bar+3):'';tok=head.split(' ');var k=tok[0],x=+tok[1],y=+tok[2]-sy,w=+tok[3],hh=+tok[4],op=fkv(tok,'o'),ad,st='';var fadapt0=fadapt,fadapt1=sy?function(a,b){return [a-sx,b]}:fadapt0;if(sver&&y+hh>cmax)cmax=y+hh;
+      if(k==='B'){if(y===118&&hh===4){barT++;if(op==null)barN++;continue}
         ad=fadapt1(x,w);var c=fkv(tok,'c'),g=fkv(tok,'g'),r=fkv(tok,'r'),rr=fkv(tok,'rr'),l=fkv(tok,'l'),d=fkv(tok,'d');
         st='left:'+ad[0]+'px;top:'+y+'px;width:'+ad[1]+'px;height:'+hh+'px;';
         if(c)st+='background:'+fcol(c)+';';else if(g){var gs=g.split(',').map(function(s){var p=s.split('@');return fcol(p[0])+' '+(+p[1]*100)+'%'});st+='background:linear-gradient(180deg,'+gs.join(',')+');'}else if(tok.indexOf('img')>0)st+='background:#d8cfbb;';
@@ -45,5 +48,5 @@
       var act=(D.acts&&lab!=null&&D.acts[lab]!==undefined)?D.acts[lab]:(b.dark?'next':null);
       if(act)o+=box(b.x,b.y,b.w,b.h,{attr:'data-act="'+act.split(':')[0]+'"'+(act.indexOf(':')>0?' data-id="'+act.split(':')[1]+'"':'')})});
     (D.hits||[]).forEach(function(q){var a=fadapt(q[0],q[2]);o+=box(a[0],q[1],a[1],q[3],{attr:'data-act="'+q[4].split(':')[0]+'"'+(q[4].indexOf(':')>0?' data-id="'+q[4].split(':')[1]+'"':'')})});
-    var top=(D.nochrome?'':logo()+menu())+(hdr!=null?hrow(0,D.title||'SEND A GIFT',hdr||' '):'')+(barN?prog(barN):'');
+    var top=(D.nochrome?'':logo()+menu())+(hdr!=null?hrow(0,D.title||'SEND A GIFT',hdr||' '):'')+(barT?prog(barN,barT):'');
     return {h:h,html:top+o}}}

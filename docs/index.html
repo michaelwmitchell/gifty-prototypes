@@ -86,6 +86,7 @@ body.dock main{margin-left:var(--dw)}
 .cs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}
 .cs::-webkit-scrollbar{display:none}
 .glass{pointer-events:none;z-index:2}
+#lov{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center}.lv-scrim{position:absolute;inset:0;background:rgba(20,18,15,.55);backdrop-filter:blur(3px)}.lv-card{position:relative;width:min(360px,88vw);background:#fbf7ee;border-radius:26px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:var(--font)}.lv-vid{position:relative;height:190px;border-radius:18px;background:#141210;display:flex;align-items:center;justify-content:center}.lv-play{width:56px;height:56px;border-radius:50%;background:#fbf7ee;display:flex;align-items:center;justify-content:center}.lv-t{position:absolute;left:16px;bottom:22px;font-size:11px;color:#fbf7ee;opacity:.75}.lv-bar{position:absolute;left:16px;right:16px;bottom:12px;height:3px;border-radius:2px;background:#5c544d}.lv-bar i{display:block;width:6px;height:3px;background:#fbf7ee;border-radius:2px}.lv-k{margin:16px 4px 4px;font-size:10px;letter-spacing:1.4px;font-weight:500;color:#6e6459}.lv-h{margin:0 4px;font-family:'Oswald',Impact,sans-serif;font-weight:700;font-size:28px;line-height:32px;text-transform:uppercase;color:#141210}.lv-card p{margin:8px 4px 14px;font-size:13px;line-height:19px;color:#6e6459}.lv-x{width:100%;height:48px;border-radius:24px;border:1.5px solid #141210;background:transparent;font:600 15px var(--font);color:#141210;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,12px);background:#141210;color:#fff;font:500 13px var(--font);padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:86vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 /* comments */
@@ -181,6 +182,7 @@ window.GIFTY_PROTOTYPES={"commentsUrl": ""};
   var ETHG='<svg viewBox="0 0 28 28" width="100%" height="100%"><path d="M13.7144 1.71436L13.543 2.22864V16.9715L13.7144 17.1429L20.5715 13.1144L13.7144 1.71436Z" fill="#8A92B2"/><path d="M13.7143 1.71436L6.85718 13.1144L13.7143 17.1429V9.94293V1.71436Z" fill="#B6BCD4"/><path d="M13.7144 18.4286L13.6287 18.6V23.8286L13.7144 24.0857L20.5715 14.4L13.7144 18.4286Z" fill="#8A92B2"/><path d="M13.7143 24.0857V18.4286L6.85718 14.4L13.7143 24.0857Z" fill="#B6BCD4"/><path d="M13.7144 17.1429L20.5715 13.1143L13.7144 9.94287V17.1429Z" fill="#62688F"/><path d="M6.85718 13.1143L13.7143 17.1429V9.94287L6.85718 13.1143Z" fill="#7A81A6"/></svg>';
   var XRPG='<svg viewBox="0 0 28 28" width="100%" height="100%"><path d="M19.7743 6.85718H22.2514L17.0957 11.9632C16.1943 12.8513 14.9797 13.3491 13.7143 13.3491C12.4488 13.3491 11.2342 12.8513 10.3328 11.9632L5.17282 6.85718H7.65425L11.5714 10.734C12.1418 11.2971 12.9111 11.6127 13.7125 11.6127C14.514 11.6127 15.2833 11.2971 15.8537 10.734L19.7743 6.85718ZM7.62425 21.054H5.14282L10.3328 15.9172C11.2342 15.0291 12.4488 14.5312 13.7143 14.5312C14.9797 14.5312 16.1943 15.0291 17.0957 15.9172L22.2857 21.0532H19.8042L15.8571 17.1429C15.2867 16.5799 14.5175 16.2642 13.716 16.2642C12.9145 16.2642 12.1452 16.5799 11.5748 17.1429L7.62339 21.054H7.62425Z" fill="#23292F"/></svg>';
   var CARET='<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#141210" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  function chkRow(y,k,l){var on=(state.chk||{g:1,n:0})[k];return (on?box(52,y,18,18,{in:CHK}):box(52,y,18,18,{r:5,b:IN}))+tx(80,y,l,{s:12})+box(44,y-6,260,30,{attr:'data-act="chk" data-v="'+k+'"'})}
   var CHK='<svg viewBox="0 0 18 18" width="100%" height="100%"><rect width="18" height="18" rx="5" fill="#141210"/><path d="M4.5 9.5L7.5 12.5L13.5 5.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
 
   var state={flow:'send',id:'S01a',amt:100,occ:'because',occName:'Just because',bp:'mobile'};
@@ -215,13 +217,13 @@ window.GIFTY_PROTOTYPES={"commentsUrl": ""};
     return '<div class="t'+(o.wrap?' w':'')+'" style="'+s+'"'+(o.attr?' '+o.attr:'')+'>'+t+'</div>';}
   function logo(){if(WIDE)return '';return tx(28,24,'gifty',{f:7,s:24})}
   function menu(){if(WIDE)return '';return box(322,22,40,40,{attr:'data-act="menu"',bg:CR,r:20,sh:SH2,clip:1,in:box(12,14,16,2,{bg:IN,r:1})+box(12,19,16,2,{bg:IN,r:1})+box(12,24,16,2,{bg:IN,r:1})})}
-  function prog(n){var o='';for(var i=0;i<4;i++)o+=box(28+88*i,118,76,4,{bg:IN,r:2,op:i<n?1:.28});return o}
+  function prog(n,t){t=t||4;var o='',g=12,w=(CW-56-g*(t-1))/t;for(var i=0;i<t;i++)o+=box(28+(w+g)*i,118,w,4,{bg:IN,r:2,op:i<n?1:.28});return o}
   function head(l1,l2,s,w){return '<div class="hl" style="left:28px;top:146px;width:'+w+'px;font-size:'+s+'px">'+l1+'<br>'+l2+'</div>'}
   function sub(t,w){return tx(28,258,t,{s:14,w:w||(CW-60),wrap:1})}
   function hrow(n,title,stepTxt){title=title||'SEND A GIFT';stepTxt=stepTxt==null?'STEP 0'+n+' / 04':stepTxt;return '<div style="left:26px;top:76px;width:'+(CW-54)+'px;height:32px">'
     +'<div style="left:0;top:4px;width:24px;height:24px" data-act="back">'+CARET+'</div>'
     +tx(28,8,'BACK',{f:5,s:10,ls:1.4,attr:'data-act="back"'})
-    +tx(168,8,title,{f:7,s:10,ls:1.4,w:160,a:'c'})
+    +tx((CW-54)/2,8,title,{f:7,s:10,ls:1.4,w:160,a:'c'})
     +tx(CW-54,8,stepTxt,{f:5,s:10,ls:1.4,w:160,a:'r'})+'</div>'}
   function strip(){var A=AMT[state.amt];
     return box(28,312,(CW-56),72,{bg:CR,r:24,sh:SH2,clip:1,led:1,in:
@@ -256,8 +258,7 @@ window.GIFTY_PROTOTYPES={"commentsUrl": ""};
       +tx(52,712,'Use the name Jamie knows you by: your full name, or what Jamie calls you, like “Uncle Tom.”',{s:11,c:MU,w:(CW-104),wrap:1})
       +tx(52,764,'YOUR EMAIL',{f:5,s:10,ls:1.2,c:MU,w:200})+tx(285,766,'OPTIONAL',{f:5,s:9,ls:1.2,c:MD})
       +fieldBox(52,784,(CW-104),0,'chip@gmail.com',0,1)
-      +box(52,846,18,18,{in:CHK})+tx(80,846,'Email me about my gifts',{s:12})
-      +box(52,874,18,18,{r:5,b:IN})+tx(80,874,'Send me news from Gifty',{s:12})
+      +chkRow(846,'g','Email me about my gifts')+chkRow(874,'n','Send me news from Gifty')
       +tx(52,904,'Used for all your gifts until you change or clear it. Never shown to a recipient.',{s:11,c:MU,w:(CW-104),wrap:1})
       +cta(992,'Continue','next')
       +tx(CW/2,1067,'Sending to a team? Send multiple gifts →',{f:6,s:14,w:(CW-56),a:'c',u:1})+menu()}}
@@ -566,14 +567,17 @@ var FIGDATA={};
     else s='<svg viewBox="0 0 20 20" width="100%" height="100%"><circle cx="10" cy="10" r="8" fill="none" stroke="'+(c||IN)+'" stroke-width="1.6"/></svg>';
     return box(x,y,w,h,{in:s})}
   /* spec: {id, lines (text), acts:{label:act}, hits:[[x,y,w,h,act]], step:n, title} */
-  function figScreen(key){return function(){var D=FIGDATA[key],lines=D.lines.split('\n'),o='',sy=0,sh=0,sstack=null,h=844,btns=[],texts=[],barN=0,hdr=null,i,t,tok,ln;
+  function figScreen(key){return function(){var D=FIGDATA[key],lines=D.lines.split('\n'),o='',sy=0,sx=0,sh=0,sstack=null,sver=false,h=844,btns=[],texts=[],barN=0,barT=0,cmax=0,hdr=null,i,t,tok,ln;
     for(i=0;i<lines.length;i++){ln=lines[i];if(!ln||ln.charAt(0)==='#'){if(ln.charAt(0)==='#'){var m=/ h=(\d+)/.exec(ln);if(m)h=+m[1]}continue}
       if(ln.charAt(0)==='S'&&ln.charAt(1)===' '){var sp=ln.split(' ');sstack=o;o='';sy=+sp[1];sh=+sp[2];continue}
+      if(ln.indexOf('SY ')===0){var sq=ln.split(' ');sstack=o;o='';sx=+sq[1];sy=+sq[2];sver=[+sq[3],+sq[4],+sq[5]];continue}
+      if(ln.charAt(0)==='H'&&ln.charAt(1)===' '){var hq=ln.split(' ');var hr=fadapt(+hq[1]-sx,+hq[3]);var ha=hq[5];o+=box(sver?+hq[1]-sx:hr[0],+hq[2]-sy,sver?+hq[3]:hr[1],+hq[4],{attr:'data-act="'+ha.split(':')[0]+'"'+(ha.indexOf(':')>0?' data-id="'+ha.split(':')[1]+'"':'')});continue}
+      if(ln==='E'&&sver){var ah=fadapt(sx,sver[0]);o=sstack+'<div style="position:absolute;left:'+ah[0]+'px;top:'+sy+'px;width:'+ah[1]+'px;height:'+sver[1]+'px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;border-radius:'+sver[2]+'px"><div style="position:relative;width:'+ah[1]+'px;height:'+Math.max(sver[1],cmax)+'px">'+o+'</div></div>';sy=0;sx=0;sstack=null;sver=false;continue}
       if(ln==='E'){o=sstack+'<div style="position:absolute;left:0;top:'+sy+'px;width:'+CW+'px;height:'+sh+'px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none"><div style="position:relative;width:830px;height:'+sh+'px">'+o+'</div></div>';sy=0;sstack=null;continue}
       if(ln==='hdr'||ln.indexOf('hdr ')===0){hdr=ln.slice(4);continue}
-      if(ln.charAt(0)==='P'&&ln.charAt(1)===' '){if(ln.indexOf(' o')<0)barN++;continue}
-      var bar=ln.indexOf(' | ')>0?ln.indexOf(' | '):-1,head=bar>0?ln.slice(0,bar):ln,body=bar>0?ln.slice(bar+3):'';tok=head.split(' ');var k=tok[0],x=+tok[1],y=+tok[2]-sy,w=+tok[3],hh=+tok[4],op=fkv(tok,'o'),ad,st='';var fadapt0=fadapt,fadapt1=sy?function(a,b){return [a,b]}:fadapt0;
-      if(k==='B'){if(y===118&&hh===4&&w===76){if(op==null)barN++;continue}
+      if(ln.charAt(0)==='P'&&ln.charAt(1)===' '){barT++;if(ln.indexOf(' o')<0)barN++;continue}
+      var bar=ln.indexOf(' | ')>0?ln.indexOf(' | '):-1,head=bar>0?ln.slice(0,bar):ln,body=bar>0?ln.slice(bar+3):'';tok=head.split(' ');var k=tok[0],x=+tok[1],y=+tok[2]-sy,w=+tok[3],hh=+tok[4],op=fkv(tok,'o'),ad,st='';var fadapt0=fadapt,fadapt1=sy?function(a,b){return [a-sx,b]}:fadapt0;if(sver&&y+hh>cmax)cmax=y+hh;
+      if(k==='B'){if(y===118&&hh===4){barT++;if(op==null)barN++;continue}
         ad=fadapt1(x,w);var c=fkv(tok,'c'),g=fkv(tok,'g'),r=fkv(tok,'r'),rr=fkv(tok,'rr'),l=fkv(tok,'l'),d=fkv(tok,'d');
         st='left:'+ad[0]+'px;top:'+y+'px;width:'+ad[1]+'px;height:'+hh+'px;';
         if(c)st+='background:'+fcol(c)+';';else if(g){var gs=g.split(',').map(function(s){var p=s.split('@');return fcol(p[0])+' '+(+p[1]*100)+'%'});st+='background:linear-gradient(180deg,'+gs.join(',')+');'}else if(tok.indexOf('img')>0)st+='background:#d8cfbb;';
@@ -596,10 +600,14 @@ var FIGDATA={};
       var act=(D.acts&&lab!=null&&D.acts[lab]!==undefined)?D.acts[lab]:(b.dark?'next':null);
       if(act)o+=box(b.x,b.y,b.w,b.h,{attr:'data-act="'+act.split(':')[0]+'"'+(act.indexOf(':')>0?' data-id="'+act.split(':')[1]+'"':'')})});
     (D.hits||[]).forEach(function(q){var a=fadapt(q[0],q[2]);o+=box(a[0],q[1],a[1],q[3],{attr:'data-act="'+q[4].split(':')[0]+'"'+(q[4].indexOf(':')>0?' data-id="'+q[4].split(':')[1]+'"':'')})});
-    var top=(D.nochrome?'':logo()+menu())+(hdr!=null?hrow(0,D.title||'SEND A GIFT',hdr||' '):'')+(barN?prog(barN):'');
+    var top=(D.nochrome?'':logo()+menu())+(hdr!=null?hrow(0,D.title||'SEND A GIFT',hdr||' '):'')+(barT?prog(barN,barT):'');
     return {h:h,html:top+o}}}
-FIGDATA.S02b={title:'SEND A GIFT',acts:{},lines:`# S02b h=1128
+FIGDATA.S02b={title:'SEND A GIFT',acts:{},hits:[[44,848,260,30,'chk:g'],[44,876,260,30,'chk:n']],lines:`# S02b h=1128
 hdr STEP 02 / 04
+P 28
+P 116
+P 204 o
+P 292 o
 X 28 146 330 96 L OB 48 #141210 0 48 - | WHO IS THE\\nLUCKY PERSON?
 X 28 258 330 21 L P4 14 #141210 0 0 - | They don't need a Bitcoin app, just an email.
 B 28 400 334 248 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
@@ -632,6 +640,10 @@ X 80 882 150 18 L P4 12 #141210 0 0 - | Send me news from Gifty
 X 52 912 286 34 L P4 11 #8a8077 0 0 - | Used for all your gifts until you change or clear it. Never shown to a recipient.`};
 FIGDATA.S02c={title:'SEND A GIFT',acts:{'Yes, this address is right':'next','Edit address':'back'},lines:`# S02c h=844
 hdr STEP 02 / 04
+P 28
+P 116
+P 204 o
+P 292 o
 X 28 146 330 96 L OB 50 #141210 0 48 - | CONFIRM THIS\\nADDRESS.
 X 28 258 330 42 L P4 14 #141210 0 0 - | Make sure you're sending this to the right person.
 B 28 716 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
@@ -650,6 +662,10 @@ B 28 648 334 56 r=28 l=#141210/1.5
 X 28 665 334 24 C P6 16 #141210 0 0 - | Edit address`};
 FIGDATA.S03b={title:'SEND A GIFT',acts:{'Continue to review':'next'},lines:`# S03b h=844
 hdr STEP 03 / 04
+P 28
+P 116
+P 204
+P 292 o
 X 28 146 334 96 L OB 50 #141210 0 48 - | LEARN &\\nUNLOCK.
 X 28 258 334 42 L P4 14 #141210 0 21 - | Add lessons to the gift. Jamie completes each one before claiming.
 X 28 324 160 15 L P5 10 #141210 1.4 0 - | LESSONS
@@ -938,7 +954,7 @@ FIGDATA.R04b={title:'LEARN & UNLOCK',hits:[],acts:{'Mark as completed':'next'},l
  cards.forEach(function(c){var x=28+c[2]*171,y=b+164+c[3]*166;L+='B '+x+' '+y+' 163 154 c=#fbf7ee r=22 d=0,6,16,-2,#000000/0.1'+(c[4]?' o=0.6':'')+'\nB '+(x+16)+' '+(y+16)+' 40 40 c=#ffd000 r=12\nX '+(x+16)+' '+(y+70)+' 131 '+(c[0].length>14?36:18)+' L P6 14 #141210 0 0 - | '+c[0]+'\nX '+(x+16)+' '+(y+(c[0].length>14?112:94))+' 131 30 L P4 11 #6e6459 0 0 - | '+c[1]+'\n'+(c[4]?'B '+(x+106)+' '+(y+18)+' 43 20 c=#efe9dc r=10\nX '+(x+114)+' '+(y+22)+' 30 12 L P6 8 #6e6459 1 0 - | SOON\n':'')});
  var f=b+164+3*166+10;
  L+='X 28 '+f+' 334 34 C P7 12 #141210 0 0 - | New to this? The Gifty welcome video covers it in two minutes.\nX 28 '+(f+48)+' 334 17 C P4 11 #6e6459 0 0 - | Chip via Gifty  ·  app.giftylabs.io\nX 28 '+(f+93)+' 334 21 C P6 14 #141210 0 0 - | Delete my details\n';
- FIGDATA['R05'+v]={nochrome:1,acts:{'Claim your $100':'next','View all lessons':'toast:All lessons open in the real app.','Delete my details':'toast:Details deleted in the real app.'},hits:[[28,b+164+166,163,154,'next'],[28,482,190,36,'toast:The welcome video plays in the real app.'],[28,f+93,334,21,'toast:Details deleted in the real app.']],lines:L}}
+ FIGDATA['R05'+v]={nochrome:1,acts:{'Claim your $100':'next','View all lessons':'toast:All lessons open in the real app.','Delete my details':'toast:Details deleted in the real app.'},hits:[[28,b+164+166,163,154,'next'],[28,b+164,163,154,'tosend'],[199,b+164+166,163,154,'toast:Spending at partner stores is coming soon.'],[28,b+164+332,163,154,'toast:Staking is coming soon.'],[199,b+164+332,163,154,'toast:Planning is coming soon.'],[199,b+164,163,154,'toast:Transfers to an exchange are coming soon.'],[28,cy,820,290,'goid:R04'],[28,482,190,36,'toast:The welcome video plays in the real app.'],[28,f+93,334,21,'toast:Details deleted in the real app.']],lines:L}}
  build('a');build('b');build('c');
  FIGDATA.R05=FIGDATA.R05a;})();
 FIGDATA.R06={nochrome:1,acts:{'Go to your balance':'toW','Re-gift':'toast:Re-gifting opens the Send flow in the real app.','Delete my details':'toast:Details deleted in the real app.'},hits:[[28,880,334,21,'toast:Details deleted in the real app.']],lines:`# R06 h=929
@@ -1098,6 +1114,15 @@ X 48 641 294 24 C P6 16 #fbf7ee 0 0 - | Email me when it arrives
 B 28 716 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
 X 28 733 334 23 C P6 15 #fbf7ee 0 0 - | Open a Bitcoin app on this phone`};
 FIGDATA.R05d=(function(){var c=FIGDATA.R05c,o={};for(var k in c)o[k]=c[k];o.lines=c.lines.replace('# R05c','# R05d').replace('UNSEALED  ·  SEP 24, 2027','READY TO CLAIM').replace('Matured and unsealed. It’s yours to claim.','Ready to claim, whenever you like.');return o})();
+(function(){
+ var T=[['What is bitcoin, really?','4:10'],['Why only 21 million exist','3:45'],['Keys, not accounts','5:02'],['Placeholder title','4:20'],['Placeholder title','3:30'],['Placeholder title','5:10']];
+ function rows(){var L='B 28 348 334 196 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1\nSY 28 348 334 196 24\n';
+  T.forEach(function(t,i){var y=48*i;L+='B 24 '+(28+y)+' 20 20 r=9999 l='+(i<3?'#3f7d58':'#8a8077')+'/1.5\n'+(i<3?'V 24 '+(28+y)+' 20 20 check-circle #3f7d58\n':'')+'X 56 '+(24+y)+' 168 14 L P5 9 #8a8077 1 0 - | LESSON '+(i+1)+'\nX 56 '+(38+y)+' 190 18 L P6 12 #141210 0 0 - | '+t[0]+'\n'+(i<5?'B 24 '+(64+y)+' 286 1 c=#e4dccb\n':'')+'B 246 '+(20+y)+' 64 36 c=#1a1a1a r=6\nV 266 '+(29+y)+' 14 16 play #ffffff\nX 250 '+(40+y)+' 56 15 R P4 10 #ffffff 0 0 - | '+t[1]+'\nH 0 '+(y+8)+' 334 48 lesson:'+(i+1)+'\n'});
+  return L.replace(/^(B|X|V|H) (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)/gm,function(m,k,x,y){if(m.indexOf('B 28 348')===0)return m;return k+' '+(+x+28)+' '+(+y+348)}).replace(/^H (\d+) (\d+)/gm,function(m,x,y){return 'H '+x+' '+y})+'E\n'}
+ var common='X 28 146 334 96 L OB 50 #141210 0 48 - | LEARN &\\nUNLOCK.\nX 28 258 334 42 L P4 14 #141210 0 21 - | Add lessons to the gift. Jamie completes each one before claiming.\nX 28 324 160 15 L P5 10 #141210 1.4 0 - | LESSONS\nX 202 324 160 15 R P5 10 #141210 1.4 0 - o=0.6 | 3 OF 6 SELECTED\nX 28 552 334 17 L P4 11 #141210 0 17 - o=0.6 | Your dashboard shows each lesson as Jamie completes it.\n';
+ FIGDATA.S03b={title:'SEND A GIFT',acts:{'Continue to review':'next','Set a claim date':'goid:S03c'},hits:[[197,612,163,44,'goid:S03c']],lines:'# S03b h=844\nhdr STEP 03 / 04\nP 28\nP 116\nP 204\nP 292 o\n'+common+rows()+'X 28 588 160 15 L P5 10 #141210 1.4 0 - | CLAIM DATE\nX 202 588 160 15 R P5 10 #141210 1.4 0 - o=0.6 | OPTIONAL\nB 28 612 334 44 c=#efe9dc r=22\nB 30 614 165 40 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1\nX 30 625 165 20 C P6 13 #141210 0 0 - | Open right away\nX 197 625 163 20 C P6 13 #8a8077 0 0 - | Set a claim date\nB 28 716 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1\nX 28 733 334 24 C P6 16 #fbf7ee 0 0 - | Continue to review'};
+ FIGDATA.S03c={title:'SEND A GIFT',acts:{'Continue to review':'next','Open right away':'goid:S03b'},hits:[[30,604,165,44,'goid:S03b']],lines:'# S03c h=950\nhdr STEP 03 / 04\nP 28\nP 116\nP 204\nP 292 o\n'+common+rows()+'X 28 580 160 15 L P5 10 #141210 1.4 0 - | CLAIM DATE\nX 202 580 160 15 R P5 10 #141210 1.4 0 - o=0.6 | OPTIONAL\nB 28 604 334 44 c=#efe9dc r=22\nB 197 606 163 40 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1\nX 30 617 165 20 C P6 13 #8a8077 0 0 - | Open right away\nX 197 617 163 20 C P6 13 #141210 0 0 - | Set a claim date\nB 28 702 334 44 c=#fbf7ee r=17 d=0,6,16,-2,#000000/0.1\nX 46 714 202 21 L P5 14 #141210 0 0 - | Claimable from Sep 24, 2027\nX 295 715 49 18 L P4 12 #6e6459 0 0 - | Change\nX 28 658 334 34 L P4 11 #141210 0 17 - o=0.6 | Your gift will be sealed until a maturation date you select. Jamie can watch it while it matures.\nX 28 758 334 17 L P4 11 #141210 0 17 - o=0.6 | Jamie has 90 days from funding to open it.\nB 28 822 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1\nX 28 839 334 24 C P6 16 #fbf7ee 0 0 - | Continue to review'};
+})();
 
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance';
@@ -1158,6 +1183,11 @@ FIGDATA.R05d=(function(){var c=FIGDATA.R05c,o={};for(var k in c)o[k]=c[k];o.line
   function curEnt(){var L=REG[state.flow],i;for(i=0;i<L.length;i++)if(L[i].id===state.id)return L[i];return L[0]}
   function findEnt(flow,id){var L=REG[flow],i;for(i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null}
   function nextBuilt(){var L=REG[state.flow],i=L.indexOf(curEnt());for(i=i+1;i<L.length;i++)if(L[i].fn)return L[i].id;return null}
+  var LES=[['What is bitcoin, really?','4:10','A short, plain explanation of what you are actually holding.'],['Why only 21 million exist','3:45','Why a fixed supply matters, in a few minutes.'],['Keys, not accounts','5:02','How holding bitcoin works, and how to keep it safe.'],['Placeholder title','4:20','Lesson to be added.'],['Placeholder title','3:30','Lesson to be added.'],['Placeholder title','5:10','Lesson to be added.']];
+  function closeLov(){var e=document.getElementById('lov');if(e)e.remove()}
+  function lessonOv(n){closeLov();var L=LES[n-1]||LES[0],st=document.querySelector('.stage')||document.body,e=document.createElement('div');e.id='lov';
+    e.innerHTML='<div class="lv-scrim" data-act="lclose"></div><div class="lv-card" role="dialog" aria-label="Lesson preview"><div class="lv-vid"><div class="lv-play"><svg viewBox="0 0 22 22" width="22" height="22"><path d="M6 3.5v15l13-7.5z" fill="#141210"/></svg></div><div class="lv-t">0:00 / '+L[1]+'</div><div class="lv-bar"><i></i></div></div><div class="lv-k">LESSON '+n+' · '+L[1]+' · PREVIEW</div><div class="lv-h">'+L[0]+'</div><p>'+L[2]+' This is what the recipient will see.</p><button class="lv-x" data-act="lclose">Close preview</button></div>';
+    e.addEventListener('click',function(ev){if(ev.target.closest('[data-act="lclose"]'))closeLov()});st.appendChild(e)}
   function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2200)}
   function applyBP(){if(isNarrow())state.bp='mobile';var b=BPS[state.bp]||BPS.mobile;K=b.K;CW=b.CW;SW=b.W/K;WIDE=b.W>390;B=(SW-CW)/2;FADE=Math.max(40,Math.min(120,B+28))}
   function fit(){var avail=stCol.clientWidth||390,b=BPS[state.bp]||BPS.mobile,f=isNarrow()?Math.min(1.6,avail/390):Math.min(1,avail/b.W);if(!f||f<.2)f=1;
@@ -1180,6 +1210,9 @@ FIGDATA.R05d=(function(){var c=FIGDATA.R05c,o={};for(var k in c)o[k]=c[k];o.line
     document.getElementById('cfl').textContent='Comment · '+state.id;
     buildList()}
   function render(){applyBP();if(menuOpen)setMenu(false);ledges=[];var ent=curEnt(),s=(ent.fn||ph(ent))();H=s.h;mode=ent.mode||'';CH=mode==='hero'?540:H;
+  var ACTW=/^(copy|edit|change|delete|resend|skip|later|choose|view|send|continue|open|share|done|cancel|add|set up|text|whatsapp|email|more|paste|scan|max|claim|re-gift|spend|stake|plan|learn|watch|try|stop|report|sign|get|see|yes|use|pay|top up|deposit|withdraw|review|mark|next|\d+[hdmy]\b|24h|7d|1m|1y|5y|opened|sealed|claimed|expired|needs action|all\b|sent|received|self sent|continue lessons)/i,ACTX=/^(send a gift|deposit|withdraw\.|back|learn & unlock|fund this gift|sent gift|gift states|bitcoin\.|your balance|mark as completed|deposit bitcoin|deposit fees|deposit address|sent · \d|opened sep|claimed sep|claimed aug|claimed\b.*\d)$/i;
+  function deadFix(){var scr=document.querySelector('.scr');if(!scr)return;scr.querySelectorAll('div').forEach(function(d){if(d.childElementCount||d.closest('[data-act]'))return;var t=(d.textContent||'').trim();if(!t||t.length>34||ACTX.test(t))return;var fs=parseFloat(getComputedStyle(d).fontSize)||0;if(fs>=30)return;var ul=getComputedStyle(d).textDecorationLine==='underline';if(!ACTW.test(t)&&!ul)return;d.setAttribute('data-act','toast');d.setAttribute('data-id',(t.length>24?t.slice(0,22)+'…':t)+' isn’t wired up in this prototype yet.')})}
+  var __r0=render;render=function(){__r0();deadFix()};
     cv.style.zIndex=(mode===''||mode==='full')?0:2;if(pile.height!==Math.round(CH*PS))sizePile();
     scr.style.height=H+'px';scr.innerHTML=s.html;var key=state.flow+state.id+state.bp;scr.classList.toggle('noani',key===lastKey);lastKey=key;
     var cap=ent.tag==='capture'||ent.nochrome,lx=K>1.28?92:32,ly=K>1.28?26:22;
@@ -1201,6 +1234,9 @@ FIGDATA.R05d=(function(){var c=FIGDATA.R05c,o={};for(var k in c)o[k]=c[k];o.line
     else if(k==='occ'){state.occName=a.dataset.v;var m={'Just because':'because','Birthday':'birthday','Graduation':'graduation','Wedding':'wedding','Holiday':'holiday','Christmas':'christmas'}[a.dataset.v];var cs=document.getElementById('cs'),sl=cs?cs.scrollLeft:0;render();var c2=document.getElementById('cs');if(c2){c2.style.scrollBehavior='auto';c2.scrollLeft=sl;c2.getBoundingClientRect();c2.style.scrollBehavior='smooth';var on=c2.querySelector('[data-v="'+a.dataset.v+'"]');if(on){var tgt=on.offsetLeft+on.offsetWidth/2-c2.clientWidth/2+(on.parentNode.offsetLeft||0);c2.scrollLeft=Math.max(0,tgt)}}setOcc(m,true)}
     else if(k==='toast')toast(a.dataset.id||'');
     else if(k==='goid')go(state.flow,a.dataset.id,1);
+    else if(k==='chk'){state.chk=state.chk||{g:1,n:0};var kk2=a.dataset.v;state.chk[kk2]=state.chk[kk2]?0:1;render()}
+    else if(k==='lesson')lessonOv(+a.dataset.id);
+    else if(k==='lclose')closeLov();
     else if(k==='toW')go('recv','W01',1);
     else if(k==='toR8')go('recv','R08',1);
     else if(k==='toS8')go('send','S08',1);

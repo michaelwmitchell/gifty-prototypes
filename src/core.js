@@ -125,6 +125,11 @@
   function curEnt(){var L=REG[state.flow],i;for(i=0;i<L.length;i++)if(L[i].id===state.id)return L[i];return L[0]}
   function findEnt(flow,id){var L=REG[flow],i;for(i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null}
   function nextBuilt(){var L=REG[state.flow],i=L.indexOf(curEnt());for(i=i+1;i<L.length;i++)if(L[i].fn)return L[i].id;return null}
+  var LES=[['What is bitcoin, really?','4:10','A short, plain explanation of what you are actually holding.'],['Why only 21 million exist','3:45','Why a fixed supply matters, in a few minutes.'],['Keys, not accounts','5:02','How holding bitcoin works, and how to keep it safe.'],['Placeholder title','4:20','Lesson to be added.'],['Placeholder title','3:30','Lesson to be added.'],['Placeholder title','5:10','Lesson to be added.']];
+  function closeLov(){var e=document.getElementById('lov');if(e)e.remove()}
+  function lessonOv(n){closeLov();var L=LES[n-1]||LES[0],st=document.querySelector('.stage')||document.body,e=document.createElement('div');e.id='lov';
+    e.innerHTML='<div class="lv-scrim" data-act="lclose"></div><div class="lv-card" role="dialog" aria-label="Lesson preview"><div class="lv-vid"><div class="lv-play"><svg viewBox="0 0 22 22" width="22" height="22"><path d="M6 3.5v15l13-7.5z" fill="#141210"/></svg></div><div class="lv-t">0:00 / '+L[1]+'</div><div class="lv-bar"><i></i></div></div><div class="lv-k">LESSON '+n+' · '+L[1]+' · PREVIEW</div><div class="lv-h">'+L[0]+'</div><p>'+L[2]+' This is what the recipient will see.</p><button class="lv-x" data-act="lclose">Close preview</button></div>';
+    e.addEventListener('click',function(ev){if(ev.target.closest('[data-act="lclose"]'))closeLov()});st.appendChild(e)}
   function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2200)}
   function applyBP(){if(isNarrow())state.bp='mobile';var b=BPS[state.bp]||BPS.mobile;K=b.K;CW=b.CW;SW=b.W/K;WIDE=b.W>390;B=(SW-CW)/2;FADE=Math.max(40,Math.min(120,B+28))}
   function fit(){var avail=stCol.clientWidth||390,b=BPS[state.bp]||BPS.mobile,f=isNarrow()?Math.min(1.6,avail/390):Math.min(1,avail/b.W);if(!f||f<.2)f=1;
@@ -147,6 +152,9 @@
     document.getElementById('cfl').textContent='Comment · '+state.id;
     buildList()}
   function render(){applyBP();if(menuOpen)setMenu(false);ledges=[];var ent=curEnt(),s=(ent.fn||ph(ent))();H=s.h;mode=ent.mode||'';CH=mode==='hero'?540:H;
+  var ACTW=/^(copy|edit|change|delete|resend|skip|later|choose|view|send|continue|open|share|done|cancel|add|set up|text|whatsapp|email|more|paste|scan|max|claim|re-gift|spend|stake|plan|learn|watch|try|stop|report|sign|get|see|yes|use|pay|top up|deposit|withdraw|review|mark|next|\d+[hdmy]\b|24h|7d|1m|1y|5y|opened|sealed|claimed|expired|needs action|all\b|sent|received|self sent|continue lessons)/i,ACTX=/^(send a gift|deposit|withdraw\.|back|learn & unlock|fund this gift|sent gift|gift states|bitcoin\.|your balance|mark as completed|deposit bitcoin|deposit fees|deposit address|sent · \d|opened sep|claimed sep|claimed aug|claimed\b.*\d)$/i;
+  function deadFix(){var scr=document.querySelector('.scr');if(!scr)return;scr.querySelectorAll('div').forEach(function(d){if(d.childElementCount||d.closest('[data-act]'))return;var t=(d.textContent||'').trim();if(!t||t.length>34||ACTX.test(t))return;var fs=parseFloat(getComputedStyle(d).fontSize)||0;if(fs>=30)return;var ul=getComputedStyle(d).textDecorationLine==='underline';if(!ACTW.test(t)&&!ul)return;d.setAttribute('data-act','toast');d.setAttribute('data-id',(t.length>24?t.slice(0,22)+'…':t)+' isn’t wired up in this prototype yet.')})}
+  var __r0=render;render=function(){__r0();deadFix()};
     cv.style.zIndex=(mode===''||mode==='full')?0:2;if(pile.height!==Math.round(CH*PS))sizePile();
     scr.style.height=H+'px';scr.innerHTML=s.html;var key=state.flow+state.id+state.bp;scr.classList.toggle('noani',key===lastKey);lastKey=key;
     var cap=ent.tag==='capture'||ent.nochrome,lx=K>1.28?92:32,ly=K>1.28?26:22;
@@ -168,6 +176,9 @@
     else if(k==='occ'){state.occName=a.dataset.v;var m={'Just because':'because','Birthday':'birthday','Graduation':'graduation','Wedding':'wedding','Holiday':'holiday','Christmas':'christmas'}[a.dataset.v];var cs=document.getElementById('cs'),sl=cs?cs.scrollLeft:0;render();var c2=document.getElementById('cs');if(c2){c2.style.scrollBehavior='auto';c2.scrollLeft=sl;c2.getBoundingClientRect();c2.style.scrollBehavior='smooth';var on=c2.querySelector('[data-v="'+a.dataset.v+'"]');if(on){var tgt=on.offsetLeft+on.offsetWidth/2-c2.clientWidth/2+(on.parentNode.offsetLeft||0);c2.scrollLeft=Math.max(0,tgt)}}setOcc(m,true)}
     else if(k==='toast')toast(a.dataset.id||'');
     else if(k==='goid')go(state.flow,a.dataset.id,1);
+    else if(k==='chk'){state.chk=state.chk||{g:1,n:0};var kk2=a.dataset.v;state.chk[kk2]=state.chk[kk2]?0:1;render()}
+    else if(k==='lesson')lessonOv(+a.dataset.id);
+    else if(k==='lclose')closeLov();
     else if(k==='toW')go('recv','W01',1);
     else if(k==='toR8')go('recv','R08',1);
     else if(k==='toS8')go('send','S08',1);
