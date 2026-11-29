@@ -205,7 +205,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       +tx(28,650,'Minimum $50  ·  Maximum $10,000',{s:11,op:.65,w:334})+cta(716,'Continue','next')+menu()}}
   function fieldBox(x,y,w,hc,txt,ph,okb){return box(x,y,w,46,{bg:FD,r:14,b:okb?'#3f7d58':null})+'<div class="t" contenteditable="true" spellcheck="false" style="left:'+(x+16)+'px;top:'+(y+11)+'px;width:'+(w-26)+'px;font-size:16px;color:'+IN+';white-space:nowrap;overflow:hidden">'+txt+'</div>'}
   function s02(){
-    return {h:1176,html:logo()+prog(2)+head('WHO IS THE','LUCKY PERSON?',48,330)+sub("They don't need a wallet, just an email.")+hrow(2)+strip()
+    return {h:1176,html:logo()+prog(2)+head('WHO IS THE','LUCKY PERSON?',48,330)+sub("They don't need a Bitcoin app, just an email.")+hrow(2)+strip()
       +box(28,400,334,198,{bg:CR,r:24,sh:SH1,led:1})
       +tx(52,426,'RECIPIENT NAME',{f:5,s:10,ls:1.2,c:MU,w:286})+fieldBox(52,446,286,0,'Jamie')
       +tx(52,508,'RECIPIENT EMAIL',{f:5,s:10,ls:1.2,c:MU,w:286})+fieldBox(52,528,286,0,'jamie.okafor@gmail.com',0,1)
@@ -255,7 +255,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     return {h:844,html:logo()+hrow(0,'FUND THIS GIFT','')+head('SEND YOUR','GIFT.',50,334).replace('top:146px','top:128px')
       +box(28,260,334,224,{bg:CR,r:24,sh:SH1,led:1})
       +item(288,'1','Create an Internet Identity',"Your device's passkey (Face ID, fingerprint or PIN) makes one in seconds. It's how you'll access your gift dashboard later.")
-      +item(388,'2','Pay from any bitcoin wallet',"We'll show an address and the exact amount. Send it from a wallet on this phone or scan from another device.")
+      +item(388,'2','Pay from any Bitcoin app',"We'll show an address and the exact amount. Send it from a Bitcoin app on this phone or scan from another device.")
       +cta(716,'Continue','next')+menu()}}
   function s06(){
     var row=function(y,l,v,vy){return tx(52,y,l,{f:5,s:10,ls:1.2,c:MU,w:160})+tx(338,vy,v,{f:6,s:13,w:160,a:'r'})};
@@ -295,7 +295,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       +'<div class="hl" style="left:28px;top:120px;width:334px;font-size:50px;line-height:.92;white-space:normal">WELCOME BACK, JAMIE.</div>'
       +tx(28,232,'Sign in with Apple, and tap Share My Email when asked. Hide My Email can’t open this gift.',{s:14,lh:20.3,w:320,wrap:1})
       +box(28,316,334,125,{bg:CR,r:26,sh:SH2,led:1})+tx(50,338,'LAST TIME YOU USED',{f:5,s:10,ls:1.4,c:MD})+tx(50,359,'Apple',{f:6,s:22})+tx(50,398,'Tap Share My Email when Apple asks',{s:14,c:MD})
-      +box(28,457,334,65,{bg:IN,r:20,led:1})+tx(46,471,'Signing in a different way creates a separate, empty wallet. Your gift won’t be there.',{s:12,c:CR,w:298,wrap:1})
+      +box(28,457,334,65,{bg:IN,r:20,led:1})+tx(46,471,'Signing in a different way creates a separate, empty account. Your gift won’t be there.',{s:12,c:CR,w:298,wrap:1})
       +cta(716,'Continue with Apple','next')
       +tx(195,784,'Not you, or used something else? Choose another way',{s:11,lh:15.4,c:MD,w:310,a:'c',wrap:1})}}
   function r08(){
