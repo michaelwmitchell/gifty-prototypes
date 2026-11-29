@@ -1,5 +1,5 @@
-function NOTETXT(t){var m=/^(Unlocks .*?)(, after.*|when you finish.*)?$/.exec(t);if(t.indexOf('yours')>0)return 'It\u2019s yours\\n{P4 12 #141210}Choose what to do with it.';if(t.indexOf('when you finish')>0)return 'Locked\\n{P4 12 #141210}Unlocks when you finish your 3 lessons';var a=t.split(', after');return a[0]+(a[1]?'\\n{P4 12 #141210}after'+a[1]:'')}
-function NOTEICON(y,t){return t.indexOf('yours')>0?'V 48 '+(y+8)+' 16 16 check #141210\n':'B 51 '+(y+14)+' 10 9 r=2 c=#141210\nB 52.5 '+(y+8)+' 7 8 r=3.5 l=#141210/1.4\n'}
+function NOTETXT(t){if(t.indexOf('Unlocked.')===0)return 'Unlocked\\n{P4 12 #141210}Choose what to do with it.';var m=/^(Unlocks .*?)(, after.*|when you finish.*)?$/.exec(t);if(t.indexOf('yours')>0)return 'It\u2019s yours\\n{P4 12 #141210}Choose what to do with it.';if(t.indexOf('when you finish')>0)return 'Locked\\n{P4 12 #141210}Unlocks when you finish your 3 lessons';var a=t.split(', after');return a[0]+(a[1]?'\\n{P4 12 #141210}after'+a[1]:'')}
+function NOTEICON(y,t){return (t.indexOf('yours')>0||t.indexOf('Unlocked.')===0)?'V 48 '+(y+8)+' 16 16 check #141210\n':'B 51 '+(y+14)+' 10 9 r=2 c=#141210\nB 52.5 '+(y+8)+' 7 8 r=3.5 l=#141210/1.4\n'}
 FIGDATA.S02b={title:'SEND A GIFT',acts:{},hits:[[44,848,260,30,'chk:g'],[44,876,260,30,'chk:n']],lines:`# S02b h=1128
 hdr STEP 02 / 04
 P 28
