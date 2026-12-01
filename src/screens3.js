@@ -34,3 +34,30 @@ X 49 629 292 24 C P6 16 #141210 0 0 - | Save my email
 X 28 703 334 54 L P4 12 #141210 0 18 - | Used only for updates about your gifts. Verify it with Internet Identity to also get warnings before a gift closes.
 B 28 773 334 58 c=#141210 r=29
 X 28 790 334 24 C P6 16 #fbf7ee 0 0 - | View your gifts`};
+/* bounced / can't be delivered / lesson check / empty received */
+FIGDATA.S08x={title:'SENT GIFT',acts:FIGDATA.S08b.acts,hits:FIGDATA.S08b.hits,lines:FIGDATA.S08b.lines.replace('# S08b','# S08x').replace('| DELIVERED','| DELIVERY').replace('By email, Sep 29','Bounced · Sep 29')};
+FIGDATA.S08y={title:'SENT GIFT',acts:{},lines:`# S08y h=852
+hdr
+X 28 112 334 100 L OB 50 #141210 0 48 - | CAN’T BE\\nDELIVERED.
+X 28 228 334 42 L P4 15 #141210 0 21 - | This gift can’t be delivered, so it can’t be opened.
+X 28 282 334 22 L P4 15 #6e6459 0 0 - | You can take back what’s in it after {date}.
+B 28 332 334 126 c=#fbf7ee r=26 d=0,6,16,-2,#000000/0.1
+X 50 356 100 15 L P5 10 #6e6459 1.4 0 - | SENT
+X 240 353 100 21 R P6 14 #141210 0 0 - | Sep 29
+X 50 389 100 15 L P5 10 #6e6459 1.4 0 - | AMOUNT
+X 190 386 150 21 R P6 14 #141210 0 0 - | 120,500 sat
+X 50 422 140 15 L P5 10 #6e6459 1.4 0 - | TAKE BACK AFTER
+X 240 419 100 21 R P6 14 #141210 0 0 - | {date}`};
+FIGDATA.L01=SIMP({bg:'#e4eaf8',eb:'LESSON 1 · CHECK',t:'Quick check',p:['Question 1 of 3: [question text from the lesson catalogue]','(a) [answer]   (b) [answer]   (c) [answer]'],b:['Mark as completed'],acts:{'Mark as completed':'back'}});
+FIGDATA.R08b={title:' ',acts:{},hits:[[47,199,148,34,'toS8'],[28,716,334,56,'tosend']],lines:`# R08b h=844
+X 28 96 334 48 L OB 50 #141210 0 48 - | YOUR GIFTS.
+X 28 152 334 15 L P5 10 #141210 1.4 0 - | 0 RECEIVED
+B 28 180 334 440 c=#f1ebdf r=24 d=0,10,28,0,#000000/0.14
+B 44 196 302 40 c=#efe9dc r=20
+B 195 199 148 34 c=#141210 r=17
+X 47 207 148 18 C P5 12 #8a8077 0 0 - | Sent · 4
+X 195 207 148 18 C P6 12 #fbf7ee 0 0 - | Received · 0
+X 52 296 286 24 L P5 17 #141210 0 0 - | No gifts received yet.
+X 52 325 286 42 L P4 15 #141210 0 21 - | When someone sends you a gift and you open it, it shows up here.
+B 28 716 334 56 c=#141210 r=28 d=0,8,9,0,#14120f/0.22
+X 28 732 334 24 C P6 16 #fbf7ee 0 0 - | Send another gift`};

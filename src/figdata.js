@@ -192,7 +192,7 @@ V 52 658 20 20 warning-circle #141210
 X 84 652 254 34 L P4 11 #8a8077 0 17 - | Bitcoin only, exact amount. A send below the minimum shown here never converts.
 B 28 716 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
 X 28 733 334 23 C P6 15 #fbf7ee 0 0 - | Pay with a Bitcoin app`};
-FIGDATA.S06c={acts:{'Text':'toast:Opens your Text app with the gift image and link.','WhatsApp':'toast:Opens WhatsApp with the gift image and link.','Email':'toast:Opens your email app with the gift image and link.','More':'toast:Opens your phone share sheet.','Copy link':'toast:Link copied. Nothing was sent in this prototype.'},lines:`# S06c h=980
+FIGDATA.S06c={acts:{'Text':'goid:S07e','WhatsApp':'goid:S07e','Email':'goid:S07e','More':'toast:Opens your phone share sheet.','Copy link':'toast:Link copied. Nothing was sent in this prototype.'},lines:`# S06c h=980
 X 28 96 334 48 L OB 50 #141210 0 48 - | IT’S FUNDED.
 X 28 156 334 42 L P4 14 #141210 0 21 - | Now it’s yours to deliver. Choose how to send it to Jamie.
 B 28 232 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
@@ -215,7 +215,7 @@ X 48 706 294 15 L P5 10 #141210 0 0 - | HOW THIS WORKS
 X 48 731 294 80 L P4 13 #141210 0 0 - | 1. Tap Text, WhatsApp or Email. That app opens with the gift image and link already in a new message. More opens your phone’s own share sheet.
 X 48 821 294 20 L P4 13 #141210 0 0 - | 2. You choose who it goes to, and you send it.
 X 48 851 294 100 L P6 13 #141210 0 0 - | 3. Gifty hasn’t emailed Jamie and won’t send reminders, unless you switch to Gifty before it’s opened. We’ll email you when it’s funded and opened. Following up with Jamie is up to you.`};
-FIGDATA.S06d={acts:{'Send via email':'toast:Opens your email app.','Send via text':'toast:Opens your Text app.','Send via WhatsApp':'toast:Opens WhatsApp.'},lines:`# S06d h=978
+FIGDATA.S06d={acts:{'Send via email':'goid:S07e','Send via text':'goid:S07e','Send via WhatsApp':'goid:S07e'},lines:`# S06d h=978
 X 28 76 334 48 L OB 50 #141210 0 48 - | IT’S FUNDED.
 X 28 130 334 34 L P4 11 #8a8077 0 0 - | Here’s what Jamie will see. The gift image and link are copied into your message.
 B 20 204 350 714 c=#ffd000 r=24 d=0,6,16,-2,#000000/0.1
@@ -457,7 +457,7 @@ B 203 744 159 120 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
 B 258.5 764 48 48 c=#ffd000 r=24
 X 203 824 159 24 C P6 16 #141210 0 0 - | Withdraw
 X 28 880 334 51 C P4 11 #141210 0 0 - | Deposits arrive after a few network confirmations. Withdrawals go to any bitcoin address, above the network’s minimum.`};
-FIGDATA.R07b={title:' ',acts:{'Review withdrawal':'toast:Withdrawals are reviewed and sent in the real app.'},hits:[[286,200,52,26,'toast:Set_to_your_full_available_balance.'],[238,432,46,28,'toast:Pasted_a_sample_address.'],[288,432,42,28,'toast:Scanning_opens_the_camera_in_the_real_app.'],[298,292,40,24,'toast:Switched_between_dollars_and_bitcoin.']],lines:`# R07b h=884
+FIGDATA.R07b={title:' ',acts:{'Review withdrawal':'goid:R08'},hits:[[286,200,52,26,'toast:Set_to_your_full_available_balance.'],[238,432,46,28,'toast:Pasted_a_sample_address.'],[288,432,42,28,'toast:Scanning_opens_the_camera_in_the_real_app.'],[298,292,40,24,'toast:Switched_between_dollars_and_bitcoin.']],lines:`# R07b h=884
 hdr
 X 28 96 260 48 L OB 50 #141210 0 48 - | WITHDRAW.
 X 28 152 300 15 L P5 10 #141210 1.4 0 - | AVAILABLE · 0.01245 BTC · $1,033.50
@@ -488,7 +488,7 @@ X 168 598 170 18 R P6 12 #141210 0 0 - | ≈ 0.00300 BTC · $249.00
 B 28 716 334 56 c=#141210 r=28 d=0,8,18,-4,#14120f/0.2
 X 28 732 334 24 C P6 16 #fbf7ee 0 0 - | Review withdrawal
 X 28 788 334 51 C P4 11 #141210 0 0 - | The minimum is read live from the network (50,000 sat today). It moves with Bitcoin fees, and the fee comes off what you send. A smaller balance can still go out as ckBTC.`};
-FIGDATA.R07c={title:'DEPOSIT',acts:{'COPY ADDRESS':'toast:Address copied. Nothing was sent in this prototype.','Open a Bitcoin app on this phone':'toast:Opens your Bitcoin app in the real thing.','Email me when it arrives':'toast:Done. You would get an email when it arrives.'},hits:[],lines:`# R07c h=844
+FIGDATA.R07c={title:'DEPOSIT',acts:{'COPY ADDRESS':'toast:Address copied. Nothing was sent in this prototype.','Open a Bitcoin app on this phone':'toast:Opens your Bitcoin app in the real thing.','Email me when it arrives':'goid:R08'},hits:[],lines:`# R07c h=844
 hdr
 X 28 128 334 15 L P5 10 #141210 1.4 0 - | ADD BITCOIN TO YOUR BALANCE
 X 28 148 334 46 L P6 38 #141210 0 46 - | Deposit Bitcoin

@@ -864,7 +864,7 @@ V 52 658 20 20 warning-circle #141210
 X 84 652 254 34 L P4 11 #8a8077 0 17 - | Bitcoin only, exact amount. A send below the minimum shown here never converts.
 B 28 716 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
 X 28 733 334 23 C P6 15 #fbf7ee 0 0 - | Pay with a Bitcoin app`};
-FIGDATA.S06c={acts:{'Text':'toast:Opens your Text app with the gift image and link.','WhatsApp':'toast:Opens WhatsApp with the gift image and link.','Email':'toast:Opens your email app with the gift image and link.','More':'toast:Opens your phone share sheet.','Copy link':'toast:Link copied. Nothing was sent in this prototype.'},lines:`# S06c h=980
+FIGDATA.S06c={acts:{'Text':'goid:S07e','WhatsApp':'goid:S07e','Email':'goid:S07e','More':'toast:Opens your phone share sheet.','Copy link':'toast:Link copied. Nothing was sent in this prototype.'},lines:`# S06c h=980
 X 28 96 334 48 L OB 50 #141210 0 48 - | IT’S FUNDED.
 X 28 156 334 42 L P4 14 #141210 0 21 - | Now it’s yours to deliver. Choose how to send it to Jamie.
 B 28 232 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
@@ -887,7 +887,7 @@ X 48 706 294 15 L P5 10 #141210 0 0 - | HOW THIS WORKS
 X 48 731 294 80 L P4 13 #141210 0 0 - | 1. Tap Text, WhatsApp or Email. That app opens with the gift image and link already in a new message. More opens your phone’s own share sheet.
 X 48 821 294 20 L P4 13 #141210 0 0 - | 2. You choose who it goes to, and you send it.
 X 48 851 294 100 L P6 13 #141210 0 0 - | 3. Gifty hasn’t emailed Jamie and won’t send reminders, unless you switch to Gifty before it’s opened. We’ll email you when it’s funded and opened. Following up with Jamie is up to you.`};
-FIGDATA.S06d={acts:{'Send via email':'toast:Opens your email app.','Send via text':'toast:Opens your Text app.','Send via WhatsApp':'toast:Opens WhatsApp.'},lines:`# S06d h=978
+FIGDATA.S06d={acts:{'Send via email':'goid:S07e','Send via text':'goid:S07e','Send via WhatsApp':'goid:S07e'},lines:`# S06d h=978
 X 28 76 334 48 L OB 50 #141210 0 48 - | IT’S FUNDED.
 X 28 130 334 34 L P4 11 #8a8077 0 0 - | Here’s what Jamie will see. The gift image and link are copied into your message.
 B 20 204 350 714 c=#ffd000 r=24 d=0,6,16,-2,#000000/0.1
@@ -1129,7 +1129,7 @@ B 203 744 159 120 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
 B 258.5 764 48 48 c=#ffd000 r=24
 X 203 824 159 24 C P6 16 #141210 0 0 - | Withdraw
 X 28 880 334 51 C P4 11 #141210 0 0 - | Deposits arrive after a few network confirmations. Withdrawals go to any bitcoin address, above the network’s minimum.`};
-FIGDATA.R07b={title:' ',acts:{'Review withdrawal':'toast:Withdrawals are reviewed and sent in the real app.'},hits:[[286,200,52,26,'toast:Set_to_your_full_available_balance.'],[238,432,46,28,'toast:Pasted_a_sample_address.'],[288,432,42,28,'toast:Scanning_opens_the_camera_in_the_real_app.'],[298,292,40,24,'toast:Switched_between_dollars_and_bitcoin.']],lines:`# R07b h=884
+FIGDATA.R07b={title:' ',acts:{'Review withdrawal':'goid:R08'},hits:[[286,200,52,26,'toast:Set_to_your_full_available_balance.'],[238,432,46,28,'toast:Pasted_a_sample_address.'],[288,432,42,28,'toast:Scanning_opens_the_camera_in_the_real_app.'],[298,292,40,24,'toast:Switched_between_dollars_and_bitcoin.']],lines:`# R07b h=884
 hdr
 X 28 96 260 48 L OB 50 #141210 0 48 - | WITHDRAW.
 X 28 152 300 15 L P5 10 #141210 1.4 0 - | AVAILABLE · 0.01245 BTC · $1,033.50
@@ -1160,7 +1160,7 @@ X 168 598 170 18 R P6 12 #141210 0 0 - | ≈ 0.00300 BTC · $249.00
 B 28 716 334 56 c=#141210 r=28 d=0,8,18,-4,#14120f/0.2
 X 28 732 334 24 C P6 16 #fbf7ee 0 0 - | Review withdrawal
 X 28 788 334 51 C P4 11 #141210 0 0 - | The minimum is read live from the network (50,000 sat today). It moves with Bitcoin fees, and the fee comes off what you send. A smaller balance can still go out as ckBTC.`};
-FIGDATA.R07c={title:'DEPOSIT',acts:{'COPY ADDRESS':'toast:Address copied. Nothing was sent in this prototype.','Open a Bitcoin app on this phone':'toast:Opens your Bitcoin app in the real thing.','Email me when it arrives':'toast:Done. You would get an email when it arrives.'},hits:[],lines:`# R07c h=844
+FIGDATA.R07c={title:'DEPOSIT',acts:{'COPY ADDRESS':'toast:Address copied. Nothing was sent in this prototype.','Open a Bitcoin app on this phone':'toast:Opens your Bitcoin app in the real thing.','Email me when it arrives':'goid:R08'},hits:[],lines:`# R07c h=844
 hdr
 X 28 128 334 15 L P5 10 #141210 1.4 0 - | ADD BITCOIN TO YOUR BALANCE
 X 28 148 334 46 L P6 38 #141210 0 46 - | Deposit Bitcoin
@@ -1391,6 +1391,33 @@ X 49 629 292 24 C P6 16 #141210 0 0 - | Save my email
 X 28 703 334 54 L P4 12 #141210 0 18 - | Used only for updates about your gifts. Verify it with Internet Identity to also get warnings before a gift closes.
 B 28 773 334 58 c=#141210 r=29
 X 28 790 334 24 C P6 16 #fbf7ee 0 0 - | View your gifts`};
+/* bounced / can't be delivered / lesson check / empty received */
+FIGDATA.S08x={title:'SENT GIFT',acts:FIGDATA.S08b.acts,hits:FIGDATA.S08b.hits,lines:FIGDATA.S08b.lines.replace('# S08b','# S08x').replace('| DELIVERED','| DELIVERY').replace('By email, Sep 29','Bounced · Sep 29')};
+FIGDATA.S08y={title:'SENT GIFT',acts:{},lines:`# S08y h=852
+hdr
+X 28 112 334 100 L OB 50 #141210 0 48 - | CAN’T BE\\nDELIVERED.
+X 28 228 334 42 L P4 15 #141210 0 21 - | This gift can’t be delivered, so it can’t be opened.
+X 28 282 334 22 L P4 15 #6e6459 0 0 - | You can take back what’s in it after {date}.
+B 28 332 334 126 c=#fbf7ee r=26 d=0,6,16,-2,#000000/0.1
+X 50 356 100 15 L P5 10 #6e6459 1.4 0 - | SENT
+X 240 353 100 21 R P6 14 #141210 0 0 - | Sep 29
+X 50 389 100 15 L P5 10 #6e6459 1.4 0 - | AMOUNT
+X 190 386 150 21 R P6 14 #141210 0 0 - | 120,500 sat
+X 50 422 140 15 L P5 10 #6e6459 1.4 0 - | TAKE BACK AFTER
+X 240 419 100 21 R P6 14 #141210 0 0 - | {date}`};
+FIGDATA.L01=SIMP({bg:'#e4eaf8',eb:'LESSON 1 · CHECK',t:'Quick check',p:['Question 1 of 3: [question text from the lesson catalogue]','(a) [answer]   (b) [answer]   (c) [answer]'],b:['Mark as completed'],acts:{'Mark as completed':'back'}});
+FIGDATA.R08b={title:' ',acts:{},hits:[[47,199,148,34,'toS8'],[28,716,334,56,'tosend']],lines:`# R08b h=844
+X 28 96 334 48 L OB 50 #141210 0 48 - | YOUR GIFTS.
+X 28 152 334 15 L P5 10 #141210 1.4 0 - | 0 RECEIVED
+B 28 180 334 440 c=#f1ebdf r=24 d=0,10,28,0,#000000/0.14
+B 44 196 302 40 c=#efe9dc r=20
+B 195 199 148 34 c=#141210 r=17
+X 47 207 148 18 C P5 12 #8a8077 0 0 - | Sent · 4
+X 195 207 148 18 C P6 12 #fbf7ee 0 0 - | Received · 0
+X 52 296 286 24 L P5 17 #141210 0 0 - | No gifts received yet.
+X 52 325 286 42 L P4 15 #141210 0 21 - | When someone sends you a gift and you open it, it shows up here.
+B 28 716 334 56 c=#141210 r=28 d=0,8,9,0,#14120f/0.22
+X 28 732 334 24 C P6 16 #fbf7ee 0 0 - | Send another gift`};
 
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)';
@@ -1422,6 +1449,9 @@ X 28 790 334 24 C P6 16 #fbf7ee 0 0 - | View your gifts`};
     {id:'T05',name:'Stop Gifty emails',fn:figScreen('T05'),group:SEND,node:'1646:3976'},
     {id:'S08',name:'Your gifts · Sent',fn:function(){FIGDATA.S08=buildS08(state.s8f||'All');return figScreen('S08')()},group:SEND,node:'1646:1037'},
     {id:'S08b',name:'Sent gift detail',fn:figScreen('S08b'),group:SEND,node:'1646:1122'},
+    {id:'S08x',name:'Sent gift detail · bounced',fn:figScreen('S08x'),group:SEND,node:'1749:971'},
+    {id:'S08y',name:'Can’t be delivered',fn:figScreen('S08y'),group:SEND,node:'2282:706'},
+    {id:'L01',name:'Lesson · quick check',fn:figScreen('L01'),group:SEND,node:'1646:3986'},
     {id:'D01',name:'Delete my details · confirmation (sent gift)',fn:figScreen('D01'),group:SEND,node:'1646:1632'},
     {id:'S09b',name:'Every state a gift can be',fn:figScreen('S09b'),group:SEND,node:'1646:636'},
     {id:'S05B',name:'Send your gift · Path B',fn:figScreen('S05B'),next:'S06B',group:PB,node:'1646:1215'},
@@ -1458,6 +1488,7 @@ X 28 790 334 24 C P6 16 #fbf7ee 0 0 - | View your gifts`};
     {id:'E12',name:'On hold · sender delete details',fn:EMAILFN['E12'],nochrome:1,group:EM_G,node:'1652:468'},
     {id:'E13',name:'On hold · recipient delete details',fn:EMAILFN['E13'],nochrome:1,group:EM_G,node:'1652:482'},
     {id:'E14',name:'Deposit arrived',fn:EMAILFN['E14'],nochrome:1,group:EM_G,node:'1748:1016'},
+    {id:'R08b',name:'Your gifts · Received · empty',fn:figScreen('R08b'),group:RECV,node:'1840:832'},
     {id:'D02',name:'Delete my details · confirmation (received gift)',fn:figScreen('D02'),group:RECV,node:'1646:3964'},
     {id:'R06',name:'Claimed · gift-page style',fn:figScreen('R06'),group:BAL,node:'1646:3707'},
     {id:'R06d',name:'Protect your gift',fn:figScreen('R06d'),group:BAL,node:'1646:3275'},
