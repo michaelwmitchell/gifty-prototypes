@@ -120,3 +120,60 @@ X 48 463 220 21 L P6 15 #141210 0 0 - | Email me about my gifts
 X 48 495 260 18 L P4 12 #6e6459 0 0 - | Funded, opened and reminder emails.
 B 292 461 44 26 c=#141210 r=13
 B 312 464 20 20 c=#fbf7ee r=10`};
+function AA(o){var e=o.err?40:0,L='# A h='+(844+e+(o.h||0))+'\nX 28 88 334 17 L P5 11 #141210 1.2 0 - | YOUR BALANCE\nX 28 118 334 150 L OB 50 #141210 0 48 - | SEND TO\\nANOTHER\\nACCOUNT.\nX 28 278 334 '+(o.intro.length>80?63:42)+' L P4 15 #141210 0 21 - | '+o.intro+'\n';
+ var y=o.intro.length>80?361:332;
+ L+='B 28 '+y+' 334 '+(110+e)+' c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1\nX 48 '+(y+19)+' 294 17 L P5 11 #6e6459 1.2 0 - | ACCOUNT\nB 48 '+(y+44)+' 294 49 c=#ffffff r=14 l=#d9d2bf/1\nX 63 '+(y+57)+' 264 23 L P4 15 '+(o.val?'#6e6459':'#a09888')+' 0 0 - | '+(o.val||'Paste an account')+'\n';
+ if(o.err)L+='X 48 '+(y+104)+' 294 36 L P4 13 #b3261e 0 18 - | '+o.err+'\n';
+ y+=126+e;L+='B 28 '+y+' 334 112 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1\nX 48 '+(y+19)+' 294 17 L P5 11 #6e6459 1.2 0 - | AMOUNT\nX 48 '+(y+46)+' 294 24 L P6 18 #141210 0 0 - | '+o.amt+'\nX 48 '+(y+80)+' 294 18 L P4 13 #6e6459 0 0 - | '+o.sub+'\n';
+ y+=128;L+='B 28 '+y+' 334 94 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1\nX 48 '+(y+22)+' 150 15 L P5 10 #6e6459 1.2 0 - | FEE\nX 190 '+(y+18)+' 150 21 R P6 14 #141210 0 0 - | 10 sat\nB 48 '+(y+47)+' 294 1 c=#e3dccb\nX 48 '+(y+60)+' 150 15 L P5 10 #6e6459 1.2 0 - | '+o.l2+'\nX 190 '+(y+56)+' 150 21 R P6 14 #141210 0 0 - | '+o.v2+'\n';
+ y+=110;L+='B 28 '+y+' 334 58 c='+(o.dis?'#a8830a':'#141210')+' r=29\nX 28 '+(y+17)+' 334 24 C P6 17 '+(o.dis?'#ffd000':'#fbf7ee')+' 0 0 - | Send\nX 28 '+(y+72)+' 334 54 L P4 13 #141210 0 18 - | No minimum. It stays ckBTC and doesn’t go to a Bitcoin address. Check the account: sends can’t be reversed.';
+ return {acts:o.acts||{},lines:L}}
+FIGDATA.A02=AA({intro:'Send your balance as ckBTC to another Internet Computer account, such as Oisy.',val:'not-an-account',err:'That isn’t a valid account. Check it and try again.',amt:'All of it · 255,390 sat',sub:'$112.00',l2:'TOTAL TAKEN',v2:'255,400 sat',dis:1});
+FIGDATA.A03=AA({intro:'Your balance is the same as or less than the fee, so there’s nothing to send. Add more Bitcoin to your balance first.',amt:'Nothing to send',sub:'Your balance is 8 sat',l2:'BALANCE',v2:'8 sat',dis:1});
+FIGDATA.A01.acts={'Send':'goid:A04'};
+FIGDATA.A04={acts:{},hits:[[0,0,390,844,'goid:A05']],lines:`# A04 h=844
+X 28 88 334 17 L P5 11 #141210 1.2 0 - | YOUR BALANCE
+X 28 118 334 52 L OB 50 #141210 0 48 - | SENDING.
+X 28 180 334 42 L P4 15 #141210 0 21 - | Sending 255,390 sat to the account. This takes a few seconds. Please keep this page open.`};
+FIGDATA.A05={acts:{'Back to your balance':'goid:R08'},lines:`# A05 h=844
+X 28 88 334 17 L P5 11 #141210 1.2 0 - | YOUR BALANCE
+X 28 118 334 52 L OB 50 #141210 0 48 - | SENT.
+X 28 180 334 42 L P4 15 #141210 0 21 - | 255,390 sat is on its way to the account. Fee 10 sat. Total taken 255,400 sat.
+B 28 241 334 58 c=#141210 r=29
+X 28 258 334 24 C P6 16 #fbf7ee 0 0 - | Back to your balance`};
+FIGDATA.S02v={title:'SEND A GIFT',acts:{'Sign in with Internet Identity':'goid:S03','Continue':'goid:S03'},lines:`# S02v h=844
+hdr STEP 02 / 04
+P 28
+P 116
+P 204 o
+P 292 o
+X 28 146 334 100 L OB 50 #141210 0 48 - | WANT UPDATES\\nON THIS GIFT?
+X 28 256 334 42 L P4 15 #141210 0 21 - | Optional. We’ll email you when it’s funded and opened.
+B 28 314 334 143 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1
+X 48 332 294 15 L P5 10 #6e6459 1.2 0 - | FROM INTERNET IDENTITY
+X 48 355 294 24 L P6 16 #141210 0 0 - | Sign in to use your email
+B 48 391 294 58 c=#141210 r=29
+X 48 408 294 24 C P6 16 #fbf7ee 0 0 - | Sign in with Internet Identity
+X 28 480 334 20 C P4 12 #6e6459 0 0 - | or type one
+B 28 512 334 118 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1
+X 48 530 294 15 L P5 10 #6e6459 1.2 0 - | YOUR EMAIL
+B 48 554 294 49 c=#ffffff r=14 l=#d9d2bf/1
+X 63 567 264 23 L P4 15 #a09888 0 0 - | you@example.com
+B 28 646 334 58 c=#141210 r=29
+X 28 663 334 24 C P6 17 #fbf7ee 0 0 - | Continue`};
+FIGDATA.S06n={nochrome:1,acts:{'Pay from your balance':'goid:S07'},hits:[[24,510,342,89,'goid:S07'],[24,785,342,26,'goid:S06']],lines:`# S06n h=844
+B 0 0 390 844 c=#14120f o=0.55
+B 0 410 390 440 c=#fbf7ee r=28
+B 173 422 44 5 c=#d9d2bf r=3
+X 24 447 342 30 L P6 22 #141210 0 0 - | Pay your gift
+X 24 491 342 63 L P4 14 #6e6459 0 20 - | This gift is about to close. A Bitcoin deposit could take too long to confirm, so only {P6 14 #141210}your balance{P4 14 #6e6459} is offered. It settles in seconds.
+B 24 568 342 89 c=#141210 r=22
+X 42 582 287 23 L P6 15 #fbf7ee 0 0 - | Pay from your balance
+X 42 607 270 36 L P4 12 #fbf7ee 0 17 - o=0.85 | 126,520 sat plus a 10 sat transfer fee. Settles in seconds.
+X 335 594 20 30 C P6 22 #fbf7ee 0 0 - | ›
+X 24 787 342 21 C P5 15 #6e6459 0 0 - | Cancel`};
+FIGDATA.S06n.hits=[[24,568,342,89,'goid:S07'],[24,785,342,26,'goid:S06']];
+FIGDATA.L02=SIMP({bg:'#e4eaf8',eb:'LESSON 1 · CHECK',t:'Quick check',p:['Question 1 of 3: [question text from the lesson catalogue]','(a) [answer]   (b) [answer]   (c) [answer]'],b:['Try again'],acts:{'Try again':'goid:L01'}});
+FIGDATA.L02.lines+='X 24 335 342 42 L P4 15 #141210 0 21 - | Not quite. Have another look at the lesson, then try again.\n';
+FIGDATA.S08z={title:'SENT GIFT',acts:{'Take back what’s in the gift':'toast:Your bitcoin is back in your balance.'},lines:FIGDATA.S08y.lines.replace('# S08y','# S08z').replace('You can take back what’s in it after {date}.\n','').replace(/X 28 282 334 22 L P4 15 #6e6459 0 0 - \| .*\n/,'').replace('{date}','Available now')+'\nB 28 440 334 58 c=#141210 r=29\nX 28 457 334 24 C P6 16 #fbf7ee 0 0 - | Take back what’s in the gift'};
+FIGDATA.S08z.lines=FIGDATA.S08z.lines.replace('| TAKE BACK AFTER','| TAKE BACK').replace('| {date}','| Available now');
