@@ -39,15 +39,16 @@
     x=cx;for(d=-1;d>-16&&x>lo;d--){s=size(d);items.push({d:d,x:x-G-s,s:s});x=x-G-s}
     var out='';
     items.sort(function(a,b){return Math.abs(a.d)-Math.abs(b.d)});var ord=0;
-    items.forEach(function(p){var a=ORDER[((p.d%6)+6)%6],s=p.s,q=s/96,y0=(124-s)/2,x0=p.x+B;
-      if(p.d===0){
+    items.forEach(function(p){var off=selected?0:(state.dock||0),a=ORDER[(((p.d+off)%6)+6)%6],s=p.s,q=s/96,y0=(124-s)/2,x0=p.x+B;
+      if(p.d===0&&a.k!=='btc'){out+=box(x0,y0,s,s,{bg:CR,r:28.8,sh:'0 8px 20px -3px rgba(0,0,0,.14)',clip:1,in:box(6.3,7.7,s,s,{in:aIcon(a.k,1)})+tx(19.9,66.4,a.n,{f:6,s:16.6,c:IN})+soonPill(19.9,92,73,22,10),attr:'data-act="soon" data-n="'+a.n+'"'})}
+      else if(p.d===0){
         if(selected)out+=box(x0,y0,s,s,{bg:IN,r:28.8,clip:1,in:box(19.9,18.8,44.3,44.3,{in:BTC})+tx(19.9,66.4,'Bitcoin',{f:6,s:16.6,c:CR})+box(19.9,90.8,73,24.4,{bg:CR,r:12.2,in:tx(0,4.5,'Selected',{f:6,s:10,w:73,a:'c'})}),attr:'data-act="pick" data-n="Bitcoin"'});
         else out+=box(x0,y0,s,s,{bg:CR,r:28.8,sh:'0 8px 20px -3px rgba(0,0,0,.14)',clip:1,in:box(19.9,18.8,44.3,44.3,{in:BTC})+tx(19.9,66.4,'Bitcoin',{f:6,s:16.6,c:IN}),attr:'data-act="pick" data-n="Bitcoin"'});
       }else if(a.k==='btc'){
         out+=box(x0,y0,s,s,{bg:CR,r:s*.232,sh:'0 5px 14px -2px rgba(0,0,0,.1)',clip:1,in:aIcon('btc',q)+tx(13.7*q,57.4*q,'Bitcoin',{f:6,s:11.1*q,c:MD}),attr:'data-act="pick" data-n="Bitcoin"'});
       }else out+=box(x0,y0,s,s,{bg:CR,r:s*.232,sh:'0 5px 14px -2px rgba(0,0,0,.1)',clip:1,in:aIcon(a.k,q)+tx(13.7*q,57.4*q,a.n,{f:6,s:11.1*q,c:MD})+soonPill(13.7*q,73.7*q,44.6*q,18.9*q,7.7*q),attr:'data-act="soon" data-n="'+a.n+'"'})});
     var m=WIDE?fadeMask(FADE):'';
-    return '<div style="left:'+(-B)+'px;top:'+y+'px;width:'+SW+'px;height:124px;overflow:hidden;'+(WIDE?'-webkit-mask-image:'+m+';mask-image:'+m+';':'')+'">'+stagDock(out)+'</div>'+glass(-B,y,SW,124)}
+    return '<div data-dock="1" style="left:'+(-B)+'px;top:'+y+'px;width:'+SW+'px;height:124px;overflow:hidden;touch-action:pan-y;'+(WIDE?'-webkit-mask-image:'+m+';mask-image:'+m+';':'')+'">'+stagDock(out)+'</div>'+glass(-B,y,SW,124)}
   /* Occasion chips: scrolls from the very edge of the screen; first chip still lines up with the 28px margin */
   function stagDock(h){var i=0,lv=0;return h.replace(/<div style="left:/g,function(){return '<div class="cc dk" style="--d:'+Math.min(i++*35,420)+'ms;left:'})}
   function stagChips(h){var seen=[];return h.replace(/<div (class="t" )?style="left:([\d.]+)px/g,function(m,c,l){var i=seen.indexOf(l);if(i<0){seen.push(l);i=seen.length-1}return '<div class="'+(c?'t ':'')+'cc" style="--d:'+(i*55)+'ms;left:'+l+'px'})}
@@ -74,13 +75,13 @@
     {id:'S02',name:'Who is the lucky person?',fn:s02,group:SEND,node:'1646:426',next:'S02c'},
     {id:'S02b',name:'That address cannot open a gift',fn:figScreen('S02b'),group:SEND,node:'1646:467'},
     {id:'S02c',name:'Confirm this address',fn:figScreen('S02c'),next:'S03',group:SEND,node:'1646:507'},
-    {id:'S03',name:'Personalize your gift',fn:s03,mode:'full',group:SEND,node:'1646:681'},
+    {id:'S03',name:'Personalize your gift',fn:s03,mode:'full',group:SEND,node:'1646:681',next:'S03b'},
     {id:'P03a',name:'Preview · lessons only',fn:figScreen('P03a'),nochrome:1,group:SEND,node:'2420:810',next:'S03'},
     {id:'P03b',name:'Preview · sealed + lessons',fn:figScreen('P03b'),nochrome:1,group:SEND,node:'2420:1006',next:'S03'},
     {id:'P03c',name:'Preview · no lessons, claimable',fn:figScreen('P03c'),nochrome:1,group:SEND,node:'2420:1216',next:'S03'},
     {id:'P03d',name:'Preview · sealed, lessons optional',fn:figScreen('P03d'),nochrome:1,group:SEND,node:'2420:1386',next:'S03'},
-    {id:'S03b',name:'Learn & Unlock · open right away',fn:figScreen('S03b'),next:'S04',group:SEND,node:'1646:757'},
-    {id:'S03c',name:'Learn & Unlock · claim date set',fn:figScreen('S03c'),next:'S04',group:SEND,node:'1646:961'},
+    {id:'S03b',name:'Learn & Unlock · open right away',fn:function(){FIGDATA.S03b=FIGDATA.__S03b();return figScreen('S03b')()},next:'S04',group:SEND,node:'1646:757'},
+    {id:'S03c',name:'Learn & Unlock · claim date set',fn:function(){FIGDATA.S03c=FIGDATA.__S03c();return figScreen('S03c')()},next:'S04',group:SEND,node:'1646:961'},
     {id:'S04',name:'Review your gift',fn:s04,group:SEND,node:'1646:715'},
     {id:'S05',name:'Send your gift',fn:s05,group:SEND,node:'1646:534'},
     {id:'S06',name:'Deposit on phone',fn:s06,group:SEND,node:'1646:553'},
@@ -147,7 +148,7 @@
   function closeLov(){var e=document.getElementById('lov');if(e)e.remove()}
   function lessonOv(n){closeLov();var L=LES[n-1]||LES[0],st=document.querySelector('.stage')||document.body,e=document.createElement('div');e.id='lov';
     e.innerHTML='<div class="lv-scrim" data-act="lclose"></div><div class="lv-card" role="dialog" aria-label="Lesson preview"><div class="lv-vid"><div class="lv-play"><svg viewBox="0 0 22 22" width="22" height="22"><path d="M6 3.5v15l13-7.5z" fill="#141210"/></svg></div><div class="lv-t">0:00 / '+L[1]+'</div><div class="lv-bar"><i></i></div></div><div class="lv-k">LESSON '+n+' · '+L[1]+' · PREVIEW</div><div class="lv-h">'+L[0]+'</div><p>'+L[2]+' This is what the recipient will see.</p><button class="lv-x" data-act="lclose">Close preview</button></div>';
-    e.addEventListener('click',function(ev){if(ev.target.closest('[data-act="lclose"]'))closeLov()});st.appendChild(e)}
+    e.addEventListener('click',function(ev){if(ev.target.closest('[data-act="lclose"]'))closeLov()});st.appendChild(e);var r=st.getBoundingClientRect(),t0=Math.max(0,-r.top),vh=Math.min(r.height-t0,window.innerHeight-Math.max(r.top,0));e.style.top=t0+'px';e.style.height=Math.max(300,vh)+'px'}
   function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2200)}
   function applyBP(){if(isNarrow())state.bp='mobile';var b=BPS[state.bp]||BPS.mobile;K=b.K;CW=b.CW;SW=b.W/K;WIDE=b.W>390;B=(SW-CW)/2;FADE=Math.max(40,Math.min(120,B+28))}
   function fit(){var avail=stCol.clientWidth||390,b=BPS[state.bp]||BPS.mobile,f=isNarrow()?Math.min(1.6,avail/390):Math.min(1,avail/b.W);if(!f||f<.2)f=1;
@@ -187,7 +188,7 @@
   scr.addEventListener('click',function(e){var a=e.target.closest('[data-act]');if(!a)return;var k=a.dataset.act;
     if(k==='next')goNext();
     else if(k==='back')goBack();
-    else if(k==='pick'){state.id='S01b';render()}
+    else if(k==='pick'){state.dock=0;state.id='S01b';render()}
     else if(k==='soon')toast((a.dataset.n||'That asset')+' is coming soon. Bitcoin only for now.');
     else if(k==='need')toast('Choose a gift first.');
     else if(k==='amt'){state.amt=+a.dataset.v;render()}
@@ -199,6 +200,7 @@
     else if(k==='r8f'){state.r8f=a.dataset.id.replace(/_/g,' ');render()}
     else if(k==='s8f'){state.s8f=a.dataset.id.replace(/_/g,' ');render()}
     else if(k==='lesson')lessonOv(+a.dataset.id);
+    else if(k==='lsel'){var le=state.les=state.les||[1,1,1,0,0,0];le[+a.dataset.id]=le[+a.dataset.id]?0:1;var yl=window.scrollY;render();window.scrollTo(0,yl)}
     else if(k==='lclose')closeLov();
     else if(k==='toW')go('recv','W01',1);
     else if(k==='toR8')go('recv','R08',1);

@@ -37,3 +37,10 @@
   document.getElementById('cexp').addEventListener('click',function(){var t=csvAll();
     function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();toast('Comments copied as CSV.')}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Comments copied as CSV.')},fb);else fb()});
+
+  /* asset dock: swipe or drag sideways to move through the assets */
+  (function(){var st=document.getElementById('stage'),x0=null,moved=0,dk=null;
+    st.addEventListener('pointerdown',function(e){dk=e.target.closest('[data-dock]');if(dk){x0=e.clientX;moved=0}});
+    window.addEventListener('pointermove',function(e){if(dk&&x0!=null)moved=e.clientX-x0});
+    window.addEventListener('pointerup',function(){if(dk&&x0!=null&&Math.abs(moved)>24){var n=Math.max(1,Math.round(Math.abs(moved)/(60*SC)));state.dock=((state.dock||0)+(moved<0?n:-n)+60)%6;state._dd=Date.now();var ys=window.scrollY;render();window.scrollTo(0,ys)}dk=null;x0=null});
+    st.addEventListener('click',function(e){if(Date.now()-(state._dd||0)<350&&e.target.closest('[data-dock]')){e.stopPropagation();e.preventDefault()}},true)})();
