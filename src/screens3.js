@@ -61,3 +61,62 @@ X 52 296 286 24 L P5 17 #141210 0 0 - | No gifts received yet.
 X 52 325 286 42 L P4 15 #141210 0 21 - | When someone sends you a gift and you open it, it shows up here.
 B 28 716 334 56 c=#141210 r=28 d=0,8,9,0,#14120f/0.22
 X 28 732 334 24 C P6 16 #fbf7ee 0 0 - | Send another gift`};
+/* send to another account, unavailable, report issue, settings email */
+FIGDATA.A01={acts:{'Send':'toast:Sent. Nothing moves in this prototype.'},lines:`# A01 h=844
+X 28 88 334 17 L P5 11 #141210 1.2 0 - | YOUR BALANCE
+X 28 118 334 150 L OB 50 #141210 0 48 - | SEND TO\\nANOTHER\\nACCOUNT.
+X 28 278 334 42 L P4 15 #141210 0 21 - | Send your balance as ckBTC to another Internet Computer account, such as Oisy.
+B 28 332 334 110 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1
+X 48 351 294 17 L P5 11 #6e6459 1.2 0 - | ACCOUNT
+B 48 376 294 49 c=#ffffff r=14 l=#d9d2bf/1
+X 63 389 264 23 L P4 15 #a09888 0 0 - | Paste an account
+B 28 458 334 112 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1
+X 48 477 294 17 L P5 11 #6e6459 1.2 0 - | AMOUNT
+X 48 504 294 24 L P6 18 #141210 0 0 - | All of it · 255,390 sat
+X 48 538 294 18 L P4 13 #6e6459 0 0 - | $112.00
+B 28 586 334 94 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1
+X 48 608 150 15 L P5 10 #6e6459 1.2 0 - | FEE
+X 190 604 150 21 R P6 14 #141210 0 0 - | 10 sat
+B 48 633 294 1 c=#e3dccb
+X 48 646 150 15 L P5 10 #6e6459 1.2 0 - | TOTAL TAKEN
+X 190 642 150 21 R P6 14 #141210 0 0 - | 255,400 sat
+B 28 696 334 58 c=#141210 r=29
+X 28 713 334 24 C P6 17 #fbf7ee 0 0 - | Send
+X 28 768 334 54 L P4 13 #141210 0 18 - | No minimum. It stays ckBTC and doesn’t go to a Bitcoin address. Check the account: sends can’t be reversed.`};
+FIGDATA.U01={acts:{'Try again':'goid:S01a','Need help? Report an issue':'gomenu:M04n'},hits:[[28,326,334,26,'gomenu:M04n']],lines:`# U01 h=844
+X 28 88 334 100 L OB 50 #141210 0 48 - | GIFTY IS\\nUNAVAILABLE.
+X 28 205 334 63 L P4 15 #141210 0 21 - | Gifty isn’t responding right now. Please try again in a few minutes. If it keeps happening, report an issue.
+B 28 283 334 58 r=29 l=#141210/1.5
+X 28 300 334 24 C P6 16 #141210 0 0 - | Try again
+X 28 360 334 20 C P4 13 #141210 0 0 - | Need help? Report an issue
+H 28 283 334 58 goid:S01a`};
+FIGDATA.U01.hits=[[28,283,334,58,'goid:S01a'],[28,355,334,30,'gomenu:M04n']];
+FIGDATA.M04n={acts:{'Email support@giftylabs.io':'toast:Opens your email app.','Copy address':'toast:Address copied.'},lines:`# M04n h=844
+X 28 88 334 100 L OB 50 #141210 0 48 - | REPORT AN\\nISSUE.
+X 28 205 334 63 L P4 15 #141210 0 21 - | Tell us what went wrong and we’ll look into it. We’ll never ask for a recovery phrase or passcode, so don’t send one.
+B 28 283 334 150 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1
+X 48 300 294 15 L P5 10 #6e6459 1.2 0 - | WE’LL ADD, SO WE CAN FIND IT
+X 48 326 294 20 L P4 13 #141210 0 0 - | Gift reference · {{gift_id}}
+X 48 353 294 20 L P4 13 #141210 0 0 - | Screen · {{screen_name}}
+X 48 380 294 20 L P4 13 #141210 0 0 - | Time · {{time}}
+X 48 407 294 20 L P4 13 #141210 0 0 - | App version · {{app_version}}
+B 28 458 334 58 c=#141210 r=29
+X 28 475 334 24 C P6 16 #fbf7ee 0 0 - | Email support@giftylabs.io
+B 28 532 334 58 r=29 l=#141210/1.5
+X 28 549 334 24 C P6 16 #141210 0 0 - | Copy address`};
+FIGDATA.M01e={acts:{'Verify with Internet Identity':'toast:Verified. Warnings before a gift closes are on.'},lines:`# M01e h=844
+X 28 88 334 17 L P5 11 #141210 1.2 0 - | YOUR GIFTS · SETTINGS
+X 28 118 334 52 L OB 50 #141210 0 48 - | YOUR EMAIL.
+B 28 183 334 170 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1
+X 48 200 294 17 L P5 11 #6e6459 1.2 0 - | EMAIL FOR GIFT UPDATES
+X 48 224 294 24 L P6 17 #141210 0 0 - | michael@michaelwmitchell.com
+B 48 258 80 24 c=#efe0c4 r=12
+X 48 262 80 15 C P6 11 #6b4b1f 0 0 - | Not verified
+X 48 292 294 42 L P4 13 #6e6459 0 18 - | Warnings before a gift closes or when it’s short of the full amount only go to a verified address.
+B 28 368 334 58 c=#141210 r=29
+X 28 385 334 24 C P6 16 #fbf7ee 0 0 - | Verify with Internet Identity
+B 28 442 334 83 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1
+X 48 463 220 21 L P6 15 #141210 0 0 - | Email me about my gifts
+X 48 495 260 18 L P4 12 #6e6459 0 0 - | Funded, opened and reminder emails.
+B 292 461 44 26 c=#141210 r=13
+B 312 464 20 20 c=#fbf7ee r=10`};

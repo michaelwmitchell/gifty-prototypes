@@ -100,6 +100,7 @@
     {id:'S08x',name:'Sent gift detail · bounced',fn:figScreen('S08x'),group:SEND,node:'1749:971'},
     {id:'S08y',name:'Can’t be delivered',fn:figScreen('S08y'),group:SEND,node:'2282:706'},
     {id:'L01',name:'Lesson · quick check',fn:figScreen('L01'),group:SEND,node:'1646:3986'},
+    {id:'U01',name:'Gifty is unavailable',fn:figScreen('U01'),group:SEND,node:'1657:396'},
     {id:'D01',name:'Delete my details · confirmation (sent gift)',fn:figScreen('D01'),group:SEND,node:'1646:1632'},
     {id:'S09b',name:'Every state a gift can be',fn:figScreen('S09b'),group:SEND,node:'1646:636'},
     {id:'S05B',name:'Send your gift · Path B',fn:figScreen('S05B'),next:'S06B',group:PB,node:'1646:1215'},
@@ -140,6 +141,7 @@
     {id:'D02',name:'Delete my details · confirmation (received gift)',fn:figScreen('D02'),group:RECV,node:'1646:3964'},
     {id:'R06',name:'Claimed · gift-page style',fn:figScreen('R06'),group:BAL,node:'1646:3707'},
     {id:'R06d',name:'Protect your gift',fn:figScreen('R06d'),group:BAL,node:'1646:3275'},
+    {id:'A01',name:'Send to another account',fn:figScreen('A01'),group:BAL,node:'1657:366'},
     {id:'W01',name:'Your Balance · home',group:BAL,node:'1646:3728'},
     {id:'R07',name:'Bitcoin · asset screen',fn:figScreen('R07'),group:BAL,node:'1646:3306'},
     {id:'R07b',name:'Bitcoin · Withdraw',fn:figScreen('R07b'),group:BAL,node:'1646:3357'},
@@ -147,7 +149,7 @@
     {id:'R08',name:'Your gifts · Received',fn:function(){FIGDATA.R08=buildR08(state.r8f||'All');return figScreen('R08')()},group:BAL,node:'1646:3393'}]};
   REG.menu=[
     {id:'M01',name:'Settings',fn:m01,group:MENU,node:''},{id:'M02',name:'Privacy',fn:m02,group:MENU,node:''},{id:'M03',name:'Terms of service',fn:m03,group:MENU,node:''},
-    {id:'M04',name:'Report an issue',fn:m04,group:MENU,node:'',next:'M04b'},{id:'M04b',name:'Report sent',fn:m04b,group:MENU,node:''},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:''}];
+    {id:'M04',name:'Report an issue',fn:m04,group:MENU,node:'',next:'M04b'},{id:'M04b',name:'Report sent',fn:m04b,group:MENU,node:''},{id:'M04n',name:'Report an issue · new',fn:figScreen('M04n'),group:MENU,node:'1657:416'},{id:'M01e',name:'Settings · Your email',fn:figScreen('M01e'),group:MENU,node:'1657:277'},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:''}];
   REG.recv.forEach(function(e){if(e.id==='W01')e.fn=figScreen('W01')});
   REG.send.concat(REG.recv,REG.menu).forEach(function(e){if(!e.fn)e.tag='to build'});
   var state_defaults={amt:100,occ:'because',occName:'Just because'};
