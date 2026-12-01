@@ -1534,6 +1534,25 @@ FIGDATA.L02=SIMP({bg:'#e4eaf8',eb:'LESSON 1 · CHECK',t:'Quick check',p:['Questi
 FIGDATA.L02.lines+='X 24 335 342 42 L P4 15 #141210 0 21 - | Not quite. Have another look at the lesson, then try again.\n';
 FIGDATA.S08z={title:'SENT GIFT',acts:{'Take back what’s in the gift':'toast:Your bitcoin is back in your balance.'},lines:FIGDATA.S08y.lines.replace('# S08y','# S08z').replace('You can take back what’s in it after {date}.\n','').replace(/X 28 282 334 22 L P4 15 #6e6459 0 0 - \| .*\n/,'').replace('{date}','Available now')+'\nB 28 440 334 58 c=#141210 r=29\nX 28 457 334 24 C P6 16 #fbf7ee 0 0 - | Take back what’s in the gift'};
 FIGDATA.S08z.lines=FIGDATA.S08z.lines.replace('| TAKE BACK AFTER','| TAKE BACK').replace('| {date}','| Available now');
+FIGDATA.S06cs={nochrome:1,acts:{'Copy link':'toast:Link copied. Nothing was sent in this prototype.','Text':'goid:S07e','WhatsApp':'goid:S07e','Email':'goid:S07e'},hits:[[24,590,342,60,'toast:Link copied. Nothing was sent in this prototype.'],[40,500,80,80,'goid:S07e'],[155,500,80,80,'goid:S07e'],[270,500,80,80,'goid:S07e'],[0,0,390,300,'back']],lines:`# S06cs h=844
+B 0 0 390 980 c=#14120f o=0.55
+B 0 487 390 493 c=#fbf7ee r=28
+B 173 499 44 5 c=#d9d2bf r=3
+X 24 524 342 30 L P6 20 #141210 0 0 - | Send it to Jamie
+X 24 566 342 42 L P4 14 #6e6459 0 20 - | Pick an app. The gift image and link are already in your message.
+B 48 634 56 56 c=#141210 r=28
+X 48 646 56 30 C P6 18 #ffd000 0 0 - | T
+X 28 696 96 20 C P5 14 #141210 0 0 - | Text
+B 167 634 56 56 c=#141210 r=28
+X 167 646 56 30 C P6 18 #ffd000 0 0 - | W
+X 147 696 96 20 C P5 14 #141210 0 0 - | WhatsApp
+B 286 634 56 56 c=#141210 r=28
+X 286 646 56 30 C P6 18 #ffd000 0 0 - | @
+X 266 696 96 20 C P5 14 #141210 0 0 - | Email
+B 24 728 342 58 r=29 l=#141210/1.5
+X 24 745 342 24 C P6 16 #141210 0 0 - | Copy link
+X 24 800 342 20 C P4 12 #6e6459 0 0 - | Gifty hasn’t emailed Jamie. You choose who gets it.`};
+FIGDATA.S06cs.hits=[[24,728,342,58,'toast:Link copied. Nothing was sent in this prototype.'],[48,634,56,80,'goid:S07e'],[167,634,56,80,'goid:S07e'],[286,634,56,80,'goid:S07e']];
 
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)';
@@ -1578,6 +1597,7 @@ FIGDATA.S08z.lines=FIGDATA.S08z.lines.replace('| TAKE BACK AFTER','| TAKE BACK')
     {id:'S05B',name:'Send your gift · Path B',fn:figScreen('S05B'),next:'S06B',group:PB,node:'1646:1215'},
     {id:'S06B',name:'Fund your gift · Path B',fn:figScreen('S06B'),next:'S06c',group:PB,node:'1646:1234'},
     {id:'S06c',name:'Your gift is funded · send it yourself',fn:figScreen('S06c'),next:'S06d',group:PB,node:'1646:1270'},
+    {id:'S06cs',name:'Share sheet · Send it to Jamie',fn:function(){var b=figScreen('S06c')(),sh=figScreen('S06cs')();return {h:b.h,html:b.html+sh.html}},group:PB,node:'1651:293'},
     {id:'S06d',name:'Variant · funded gift preview',fn:figScreen('S06d'),group:PB,node:'1646:1354'},
     {id:'S08B',name:'Your gifts · Self sent filter',fn:figScreen('S08B'),group:PB,node:'1646:1290'}],
   recv:[
