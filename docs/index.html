@@ -783,7 +783,7 @@ X 28 658 334 34 L P4 11 #141210 0 17 - o=0.6 | Your gift will be sealed until a 
 X 28 758 334 17 L P4 11 #141210 0 17 - o=0.6 | Jamie has 90 days from funding to open it.
 B 28 822 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
 X 28 839 334 24 C P6 16 #fbf7ee 0 0 - | Continue to review`};
-FIGDATA.S08b={title:'SENT GIFT',acts:{'Resend email':'toast:Resent. This is a prototype, nothing was sent.','Delete my details':'gomenu:M06'},lines:`# S08b h=852
+FIGDATA.S08b={title:'SENT GIFT',acts:{'Resend email':'toast:Resent. This is a prototype, nothing was sent.','Delete my details':'goid:D01'},lines:`# S08b h=852
 hdr
 B 28 700 334 56 r=28 l=#141210/1.5
 X 28 716 334 24 C P6 16 #141210 0 0 - | Resend email
@@ -1024,10 +1024,10 @@ FIGDATA.R04b={title:'LEARN & UNLOCK',hits:[],acts:{'Mark as completed':'next'},l
  cards.forEach(function(c){var x=28+c[2]*171,y=b+180+c[3]*166;L+='B '+x+' '+y+' 163 154 c=#fbf7ee r=22 d=0,6,16,-2,#000000/0.1'+(c[4]?' o=0.6':'')+'\nB '+(x+16)+' '+(y+16)+' 40 40 c=#ffd000 r=12\nX '+(x+16)+' '+(y+70)+' 131 '+(c[0].length>14?36:18)+' L P6 14 #141210 0 0 - | '+c[0]+'\nX '+(x+16)+' '+(y+(c[0].length>14?112:94))+' 131 30 L P4 11 #6e6459 0 0 - | '+c[1]+'\n'+(c[4]?'B '+(x+106)+' '+(y+18)+' 43 20 c=#efe9dc r=10\nX '+(x+114)+' '+(y+22)+' 30 12 L P6 8 #6e6459 1 0 - | SOON\n':'')});
  var f=b+180+3*166+10;
  L+='X 28 '+f+' 334 34 C P7 12 #141210 0 0 - | New to this? The Gifty welcome video covers it in two minutes.\nX 28 '+(f+48)+' 334 17 C P4 11 #6e6459 0 0 - | Chip via Gifty  ·  app.giftylabs.io\nX 28 '+(f+93)+' 334 21 C P6 14 #141210 0 0 - | Delete my details\n';
- FIGDATA['R05'+v]={nochrome:1,acts:{'Claim your $100':'next','View all lessons':'toast:All lessons open in the real app.','Delete my details':'gomenu:M06'},hits:[[28,b+180+166,163,154,'next'],[28,b+180,163,154,'tosend'],[199,b+180+166,163,154,'toast:Spending at partner stores is coming soon.'],[28,b+180+332,163,154,'toast:Staking is coming soon.'],[199,b+180+332,163,154,'toast:Planning is coming soon.'],[199,b+180,163,154,'toast:Transfers to an exchange are coming soon.'],[28,cy,820,290,'goid:R04'],[28,482,190,36,'toast:The welcome video plays in the real app.'],[28,f+93,334,21,'gomenu:M06']],lines:L}}
+ FIGDATA['R05'+v]={nochrome:1,acts:{'Claim your $100':'next','View all lessons':'toast:All lessons open in the real app.','Delete my details':'goid:D02'},hits:[[28,b+180+166,163,154,'next'],[28,b+180,163,154,'tosend'],[199,b+180+166,163,154,'toast:Spending at partner stores is coming soon.'],[28,b+180+332,163,154,'toast:Staking is coming soon.'],[199,b+180+332,163,154,'toast:Planning is coming soon.'],[199,b+180,163,154,'toast:Transfers to an exchange are coming soon.'],[28,cy,820,290,'goid:R04'],[28,482,190,36,'toast:The welcome video plays in the real app.'],[28,f+93,334,21,'goid:D02']],lines:L}}
  build('a');build('b');build('c');
  FIGDATA.R05=FIGDATA.R05a;})();
-FIGDATA.R06={nochrome:1,acts:{'Go to your balance':'toW','Re-gift':'toast:Re-gifting opens the Send flow in the real app.','Delete my details':'gomenu:M06'},hits:[[28,880,334,21,'gomenu:M06']],lines:`# R06 h=929
+FIGDATA.R06={nochrome:1,acts:{'Go to your balance':'toW','Re-gift':'toast:Re-gifting opens the Send flow in the real app.','Delete my details':'goid:D02'},hits:[[28,880,334,21,'goid:D02']],lines:`# R06 h=929
 B 0 0 390 540 c=#5b4a3a
 B 0 0 390 540 g=#14120f/0@0,#14120f/0.55@0.4,#14120f/0.95@1
 X 28 262 300 15 L P5 10 #fbf7ee 1.4 0 - | FOR YOUR BIRTHDAY  ·  FROM CHIP
@@ -1232,7 +1232,7 @@ function common(){return 'X 28 146 334 96 L OB 50 #141210 0 48 - | LEARN &\\nUNL
   if(les)hits.push([28,cy+316,334,56,live?'goid:R04':'lesson:1']);
   if(claim)hits.push([28,764,334,56,live?'next':'toast:Claiming is disabled in a preview.']);
   var h=f+93+49;
-  var out={nochrome:1,acts:{'Delete my details':'gomenu:M06','View all lessons':'toast:All lessons open in the real app.'},hits:hits,lines:'# '+(live?'R03':'P03')+v+' h='+h+'\n'+L};
+  var out={nochrome:1,acts:{'Delete my details':'goid:D02','View all lessons':'toast:All lessons open in the real app.'},hits:hits,lines:'# '+(live?'R03':'P03')+v+' h='+h+'\n'+L};
   return out}
  ['a','b','c','d'].forEach(function(v){FIGDATA['P03'+v]=P(v);FIGDATA['R03'+v]=P(v,1)});FIGDATA.__P=P;
 })();
@@ -1294,6 +1294,67 @@ function buildR08(f){
  var by=Math.max(716,180+ch+24);
  L+='B 28 '+by+' 334 56 c=#141210 r=28 d=0,8,9,0,#14120f/0.22\nX 28 '+(by+16)+' 334 24 C P6 16 #fbf7ee 0 0 - | Send another gift\nH 28 '+by+' 334 56 tosend\n';
  return {nochrome:0,acts:{},hits:hits,lines:L}}
+/* ===== screens added from the Nov 30 design lock page ===== */
+function S06X(d,note){
+  var row=function(y,l,v,vy){return tx(52,y+d,l,{f:5,s:10,ls:1.2,c:MU,w:160})+tx(338,vy+d,v,{f:6,s:13,w:160,a:'r'})};
+  var pill=function(x,w,label){return box(x,500+d,w,44,{bg:CR,r:22,sh:SH2,led:1,attr:'data-act="copy"'})+tx(x+w/2,515+d,label,{f:6,s:10,ls:1.2,w:w,a:'c',np:1})};
+  var nc=note?box(28,244,334,131,{bg:CR,r:26,sh:SH1,led:1})+tx(52,268,'YOUR NOTE',{f:5,s:10,ls:1.2,c:MU,w:160})+tx(52,291,'Your message is on the device where you made this gift. Use <b>Continue on your phone</b> there to bring it here.',{s:15,lh:20,w:286,wrap:1}):'';
+  var capY=note?794:640+(d?0:7),capH=58;
+  return {h:844+d,html:logo()+hrow(0,'FUND THIS GIFT','')
+   +tx(28,128,'WAITING FOR YOUR BITCOIN',{f:5,s:10,ls:1.4,w:334})+tx(28,148,'126,620 sat',{f:6,s:38,lh:46,w:334})
+   +tx(28,200,'Send exactly this: 0.00126620 BTC. Bitcoin only.',{s:12,w:334,wrap:1})
+   +tx(28,222,'A short send holds the gift email until you top up.',{s:11,lh:17,op:.65,w:334,wrap:1})+nc
+   +box(28,244+d,334,116,{bg:CR,r:24,sh:SH1,led:1})+row(268,'GIFT TO JAMIE','120,500 sat',264)+box(52,288+d,286,1,{bg:DV})
+   +row(302,'PROCESSING FEE','6,000 sat',298)+box(52,322+d,286,1,{bg:DV})+row(336,'DEPOSIT FEES','120 sat',332)
+   +box(28,376+d,334,104,{bg:CR,r:24,sh:SH1,led:1})+tx(52,400+d,'DEPOSIT ADDRESS',{f:5,s:10,ls:1.2,c:MU,w:286})
+   +mono(52,422+d,286,['bc1q 8f2k 9x0v 4mzp 7wq3','h5rt e2ly n6cu d8sa jk4t'])
+   +pill(28,135,'COPY ADDRESS')+pill(173,135,'COPY AMOUNT')
+   +box(318,500+d,44,44,{bg:CR,r:22,sh:SH2,led:1})+box(330,512+d,20,20,{in:IC.qr})
+   +box(28,556+d,334,64,{bg:'#efe9dc',r:24,led:1,attr:'data-act="goid" data-id="S07"'})+tx(52,574+d,'Pay from your balance',{f:6,s:13,w:254,np:1})+tx(52,592+d,'126,520 sat + 10 sat fee. Settles in seconds.',{s:11,c:MU,w:254,np:1})+box(318,578+d,20,20,{in:IC.arr})
+   +box(28,capY-(d?0:0),334,capH,{bg:'#efe9dc',r:22,clip:1,led:1,in:box(24,19,20,20,{in:IC.warn})+tx(56,12,'Bitcoin only, exact amount. A send below the minimum shown here never converts.',{s:11,lh:17,c:MU,w:254,wrap:1})})
+   +cta(716+d,'Pay with a Bitcoin app','goid" data-id="S06s').replace('font-size:16px','font-size:15px')+menu()}}
+FIGDATA.S06s={nochrome:1,acts:{},hits:[[24,510,342,89,'goid:S07'],[24,613,342,73,'goid:S07'],[24,700,342,73,'goid:S06'],[24,785,342,26,'goid:S06']],lines:`# S06s h=844
+B 0 0 390 844 c=#14120f o=0.55
+B 0 375 390 520 c=#fbf7ee r=28
+B 173 387 44 5 c=#d9d2bf r=3
+X 24 412 342 30 L P6 22 #141210 0 0 - | Pay with a Bitcoin app
+X 24 456 342 40 L P4 14 #6e6459 0 20 - | Pick how you want to pay the exact amount. Your Gifty balance leads when it covers the gift.
+B 24 510 342 89 c=#141210 r=22
+X 42 524 287 23 L P6 15 #fbf7ee 0 0 - | Pay from your balance
+X 42 549 270 36 L P4 12 #fbf7ee 0 17 - o=0.85 | 126,520 sat plus a 10 sat transfer fee. Settles in seconds.
+X 335 536 20 30 C P6 22 #fbf7ee 0 0 - | ›
+B 24 613 342 73 c=#fbf7ee r=22 l=#d9d2bf/1
+X 43 628 285 23 L P6 15 #141210 0 0 - | Open a Bitcoin app on this phone
+X 43 653 285 18 L P4 12 #6e6459 0 0 - | Opens with the amount filled in. Phones only.
+X 335 633 20 30 C P6 22 #141210 0 0 - | ›
+B 24 700 342 73 c=#fbf7ee r=22 l=#d9d2bf/1
+X 43 715 285 23 L P6 15 #141210 0 0 - | Copy address or show QR
+X 43 740 285 18 L P4 12 #6e6459 0 0 - | For any Bitcoin app or an exchange.
+X 335 720 20 30 C P6 22 #141210 0 0 - | ›
+X 24 787 342 21 C P5 15 #6e6459 0 0 - | Cancel`};
+FIGDATA.S06v={title:'FUND THIS GIFT',acts:{'Use it':'goid:S06','No thanks':'goid:S06'},lines:`# S06v h=844
+hdr
+X 28 128 334 100 L OB 50 #141210 0 48 - | WAITING FOR\\nYOUR BITCOIN
+B 28 244 334 193 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1
+X 48 260 294 17 L P5 11 #6e6459 1.2 0 - | UPDATES ON THIS GIFT?
+X 48 285 294 42 L P4 15 #141210 0 21 - | Use michael@michaelwmitchell.com, verified by Internet Identity.
+B 48 335 294 58 c=#141210 r=29
+X 48 352 294 24 C P6 17 #fbf7ee 0 0 - | Use it
+X 48 401 294 20 C P5 14 #141210 0 0 - | No thanks
+B 28 453 334 116 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1
+X 48 469 294 17 L P5 11 #6e6459 1.2 0 - | SEND EXACTLY
+X 48 494 294 33 L P6 24 #141210 0 0 - | 126,620 sat
+X 48 535 294 18 L P4 13 #6e6459 0 0 - | Deposit address and QR below, as on S06.`};
+function DELS(who,who2){return {nochrome:1,acts:{'Delete my details':'goid:'+(who==='SENT'?'S08':'R08'),'Keep':'back'},lines:`# D h=844
+B 0 0 390 844 c=#fbefd2 r=28
+X 24 72 342 17 L P5 11 #6e6459 1.2 0 - | `+who+` GIFT
+X 24 102 342 36 L P6 24 #141210 0 0 - | Delete my details?
+X 24 157 342 63 L P4 15 #141210 0 21 - | This removes your name and your note from this gift. `+who2+` won't see the note any more either. The gift and its bitcoin aren't affected.
+B 24 236 342 55 c=#000000 r=28
+X 24 252 342 23 C P6 16 #ffffff 0 0 - | Delete my details
+B 24 307 342 58 r=29 l=#000000/1.5
+X 24 324 342 23 C P6 16 #000000 0 0 - | Keep`}}
+FIGDATA.D01=DELS('SENT','Jamie');FIGDATA.D02=DELS('RECEIVED','Chip');
 
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)';
@@ -1311,11 +1372,15 @@ function buildR08(f){
     {id:'S03b',name:'Learn & Unlock · open right away',fn:function(){FIGDATA.S03b=FIGDATA.__S03b();return figScreen('S03b')()},next:'S04',group:SEND,node:'1646:757'},
     {id:'S03c',name:'Learn & Unlock · claim date set',fn:function(){FIGDATA.S03c=FIGDATA.__S03c();return figScreen('S03c')()},next:'S04',group:SEND,node:'1646:961'},
     {id:'S04',name:'Review your gift',fn:s04,group:SEND,node:'1646:715'},
-    {id:'S05',name:'Send your gift',fn:s05,group:SEND,node:'1646:534'},
-    {id:'S06',name:'Deposit on phone',fn:s06,group:SEND,node:'1646:553'},
+    {id:'S05',name:'Send your gift',fn:s05,group:SEND,node:'1646:534',next:'S06v'},
+    {id:'S06v',name:'Deposit · one-click verified address',fn:figScreen('S06v'),next:'S06',group:SEND,node:'1657:341'},
+    {id:'S06',name:'Deposit on phone',fn:function(){return S06X(0)},group:SEND,node:'1646:553'},
+    {id:'S06s',name:'Pay sheet · Pay with a Bitcoin app',fn:function(){var b=S06X(0),sh=figScreen('S06s')();return {h:844,html:b.html+sh.html}},group:SEND,node:'1651:230'},
+    {id:'S06h',name:'Deposit on phone · after handoff',fn:function(){return S06X(147,1)},group:SEND,node:'2409:706'},
     {id:'S07',name:'On its way',fn:s07,group:SEND,node:'1646:590'},
     {id:'S08',name:'Your gifts · Sent',fn:function(){FIGDATA.S08=buildS08(state.s8f||'All');return figScreen('S08')()},group:SEND,node:'1646:1037'},
     {id:'S08b',name:'Sent gift detail',fn:figScreen('S08b'),group:SEND,node:'1646:1122'},
+    {id:'D01',name:'Delete my details · confirmation (sent gift)',fn:figScreen('D01'),group:SEND,node:'1646:1632'},
     {id:'S09b',name:'Every state a gift can be',fn:figScreen('S09b'),group:SEND,node:'1646:636'},
     {id:'S05B',name:'Send your gift · Path B',fn:figScreen('S05B'),next:'S06B',group:PB,node:'1646:1215'},
     {id:'S06B',name:'Fund your gift · Path B',fn:figScreen('S06B'),next:'S06c',group:PB,node:'1646:1234'},
@@ -1351,6 +1416,7 @@ function buildR08(f){
     {id:'E12',name:'On hold · sender delete details',fn:EMAILFN['E12'],nochrome:1,group:EM_G,node:'1652:468'},
     {id:'E13',name:'On hold · recipient delete details',fn:EMAILFN['E13'],nochrome:1,group:EM_G,node:'1652:482'},
     {id:'E14',name:'Deposit arrived',fn:EMAILFN['E14'],nochrome:1,group:EM_G,node:'1748:1016'},
+    {id:'D02',name:'Delete my details · confirmation (received gift)',fn:figScreen('D02'),group:RECV,node:'1646:3964'},
     {id:'R06',name:'Claimed · gift-page style',fn:figScreen('R06'),group:BAL,node:'1646:3707'},
     {id:'R06d',name:'Protect your gift',fn:figScreen('R06d'),group:BAL,node:'1646:3275'},
     {id:'W01',name:'Your Balance · home',group:BAL,node:'1646:3728'},
