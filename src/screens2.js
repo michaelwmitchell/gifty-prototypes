@@ -50,7 +50,7 @@ X 48 469 294 17 L P5 11 #6e6459 1.2 0 - | SEND EXACTLY
 X 48 494 294 33 L P6 24 #141210 0 0 - | 126,620 sat
 X 48 535 294 18 L P4 13 #6e6459 0 0 - | Deposit address and QR below, as on S06.`};
 function DELS(who,who2){return {nochrome:1,acts:{'Delete my details':'goid:'+(who==='SENT'?'S08':'R08'),'Keep':'back'},lines:`# D h=844
-B 0 0 390 844 c=#fbefd2 r=28
+B 0 0 390 844 c=`+(who==='SENT'?'#fbefd2':'#e4eaf8')+` r=28
 X 24 72 342 17 L P5 11 #6e6459 1.2 0 - | `+who+` GIFT
 X 24 102 342 36 L P6 24 #141210 0 0 - | Delete my details?
 X 24 157 342 63 L P4 15 #141210 0 21 - | This removes your name and your note from this gift. `+who2+` won't see the note any more either. The gift and its bitcoin aren't affected.

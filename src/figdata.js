@@ -216,6 +216,7 @@ X 48 731 294 80 L P4 13 #141210 0 0 - | 1. Tap Text, WhatsApp or Email. That app
 X 48 821 294 20 L P4 13 #141210 0 0 - | 2. You choose who it goes to, and you send it.
 X 48 851 294 100 L P6 13 #141210 0 0 - | 3. Gifty hasn’t emailed Jamie and won’t send reminders, unless you switch to Gifty before it’s opened. We’ll email you when it’s funded and opened. Following up with Jamie is up to you.`};
 FIGDATA.S06d={acts:{'Send via email':'goid:S07e','Send via text':'goid:S07e','Send via WhatsApp':'goid:S07e'},lines:`# S06d h=978
+B 0 0 390 978 c=#efece6
 X 28 76 334 48 L OB 50 #141210 0 48 - | IT’S FUNDED.
 X 28 130 334 34 L P4 11 #8a8077 0 0 - | Here’s what Jamie will see. The gift image and link are copied into your message.
 B 20 204 350 714 c=#ffd000 r=24 d=0,6,16,-2,#000000/0.1
@@ -259,6 +260,7 @@ V 71 345 26 26 BTC #f7931a
 X 130 330 120 21 L P6 14 #141210 0 0 - | Jamie · $100
 X 130 350 150 17 L P4 11 #8a8077 0 0 - | Birthday · opened Sep 10
 B 271 330 61 22 c=#141210 r=11
+V 241 330 22 22 arrne #141210
 X 281 334 41 14 L P6 9 #fbf7ee 1 0 - | OPENED
 B 130 382 46 6 c=#3f7d58 r=3
 B 182 382 46 6 c=#3f7d58 r=3
@@ -270,6 +272,7 @@ V 71 435 26 26 BTC #f7931a
 X 130 420 120 21 L P6 14 #141210 0 0 - | Mom · $75
 X 130 440 170 17 L P4 11 #8a8077 0 0 - | Just because · claimed Aug 2
 B 264 420 68 22 c=#fbf7ee r=11 l=#3f7d58/1
+V 234 420 22 22 arrne #141210
 X 275 424 46 14 L P6 9 #3f7d58 1 0 - | CLAIMED
 B 130 472 46 6 c=#3f7d58 r=3
 B 182 472 46 6 c=#3f7d58 r=3
@@ -300,6 +303,7 @@ X 44 542 302 34 L P4 11 #141210 0 17 - o=0.7 | See your gift right away. You onl
 X 44 584 302 34 L P4 11 #141210 0 17 - o=0.7 | Not sure this is from Michael Mitchell? Check with them before you open it.
 X 20 668 350 51 C P4 11 #8a8077 0 0 - | You received this email because Michael Mitchell used Gifty to send a gift to this address. Looking at your gift doesn't open it or create an account.  ·  Stop reminders and future gift emails`};
 FIGDATA.R02b={nochrome:1,acts:{'Continue to Gifty':'next'},lines:`# R02b h=844
+B 0 0 390 844 c=#f5f5f7
 X 28 28 334 28 C P5 9 #6e6459 1.2 0 - | REFERENCE ONLY · THIS SCREEN BELONGS TO INTERNET IDENTITY
 X 28 60 334 20 C P5 13 #6e6459 0 0 - | id.ai
 B 151 196 88 88 c=#ffd000 r=22
@@ -447,14 +451,16 @@ X 66 548 100 17 L P5 11 #6b665e 0 0 - | Low  $1,001
 B 220 552 8 8 c=#1c7d4d r=4
 X 234 548 100 17 L P5 11 #6b665e 0 0 - | High  $1,058
 V 52 584 300 90.9 Chart_·_area #000
-V 52 584 300 62.9 Chart_·_line #000
+V 52 584 300 62.9 Chart_·_lineD #000
 X 52 692 120 18 L P6 12 #141210 0 0 - | 1 BTC = $83,012
 X 160 695 178 14 R P5 9 #6b665e 0 0 - | Sat · Sun · Mon · Tue · Wed · Thu · Fri
 B 28 744 159 120 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
 B 83.5 764 48 48 c=#141210 r=24
+V 95.5 776 24 24 arrdn #ffffff
 X 28 824 159 24 C P6 16 #141210 0 0 - | Deposit
 B 203 744 159 120 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
 B 258.5 764 48 48 c=#ffd000 r=24
+V 270.5 776 24 24 arrup #141210
 X 203 824 159 24 C P6 16 #141210 0 0 - | Withdraw
 X 28 880 334 51 C P4 11 #141210 0 0 - | Deposits arrive after a few network confirmations. Withdrawals go to any bitcoin address, above the network’s minimum.`};
 FIGDATA.R07b={title:' ',acts:{'Review withdrawal':'goid:R08'},hits:[[286,200,52,26,'toast:Set_to_your_full_available_balance.'],[238,432,46,28,'toast:Pasted_a_sample_address.'],[288,432,42,28,'toast:Scanning_opens_the_camera_in_the_real_app.'],[298,292,40,24,'toast:Switched_between_dollars_and_bitcoin.']],lines:`# R07b h=884
