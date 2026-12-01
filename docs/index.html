@@ -441,13 +441,14 @@ window.GIFTY_PROTOTYPES={"commentsUrl": "https://script.google.com/macros/s/AKfy
       +box(28,286,334,150,{bg:CR,r:24,sh:SH1,in:tx(24,24,'This screen isn’t in the prototype yet. Use the screen list to jump to one that is, or keep going.',{s:13,c:MD,w:286,wrap:1,lh:20})})+cta(716,'Next screen','next')}}}
   /* ================= menu popover + menu pages (new screens, built here) ================= */
   var MENUITEMS=[{t:'Your gifts',f:'recv',id:'R08'},{t:'Your balance',f:'recv',id:'W01'},{t:'Send a gift',f:'send',id:'S01a',div:1},
-    {t:'Settings',f:'menu',id:'M01',div:1},{t:'Privacy',f:'menu',id:'M02'},{t:'Terms of service',f:'menu',id:'M03'},{t:'Report an issue',f:'menu',id:'M04',div:1},{t:'Sign in',f:'menu',id:'M05'}];
+    {t:'Settings',f:'menu',id:'M01',div:1},{t:'Privacy',f:'menu',id:'M02'},{t:'Terms of service',f:'menu',id:'M03'},{t:'Report an issue',f:'menu',id:'M04',div:1},{t:'Sign out',f:'menu',id:'M05'}];
   var menuOpen=false;
   function menuHTML(){return MENUITEMS.map(function(m){return '<button type="button" class="mi" data-mf="'+m.f+'" data-mid="'+m.id+'">'+m.t+'</button>'+(m.div?'<i class="md"></i>':'')}).join('')}
   function placeMenu(){var el=document.getElementById('mpop');if(!el)return;var ent=curEnt(),cap=ent.tag==='capture',lx=K>1.28?92:32,mr;
     if(WIDE&&!cap)mr=SW-lx;else mr=B+(WIDE?(CW-390)/2:0)+362;
     el.style.transform='scale('+SC+')';el.style.top=(70*SC)+'px';el.style.right=(SW*SC-mr*SC)+'px'}
-  function setMenu(on){menuOpen=!!on;var el=document.getElementById('mpop');if(!el)return;el.hidden=!menuOpen;if(menuOpen){el.innerHTML=menuHTML();placeMenu()}}
+  function menuIcon(){var X='<svg viewBox="0 0 40 40" width="100%" height="100%" style="position:absolute;left:0;top:0"><path d="M14 14l12 12M26 14L14 26" stroke="#141210" stroke-width="2" stroke-linecap="round"/></svg>';document.querySelectorAll('[data-act="menu"]').forEach(function(h){if(h.dataset.orig===undefined)h.dataset.orig=h.innerHTML;h.innerHTML=menuOpen?X:h.dataset.orig})}
+  function setMenu(on){menuOpen=!!on;try{menuIcon()}catch(e){}var el=document.getElementById('mpop');if(!el)return;el.hidden=!menuOpen;if(menuOpen){el.innerHTML=menuHTML();placeMenu()}}
   document.getElementById('stage').addEventListener('click',function(e){
     var b=e.target.closest('.mi');if(b){setMenu(false);hist.push({flow:state.flow,id:state.id});go(b.dataset.mf,b.dataset.mid,0);return}
     var h=e.target.closest('[data-act="menu"]');if(h){setMenu(!menuOpen);e.stopPropagation();return}
@@ -551,8 +552,8 @@ window.GIFTY_PROTOTYPES={"commentsUrl": "https://script.google.com/macros/s/AKfy
   function m05(){var b=function(y,t,dark){return box(28,y,CW-56,56,{bg:dark?IN:CR,r:28,sh:SH2,attr:'data-act="signin"'})+tx(CW/2,y+17,t,{f:6,s:16,c:dark?CR:IN,w:CW-56,a:'c',np:1})};
     return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:146px;width:'+(CW-56)+'px;font-size:50px">SIGN IN<br>TO GIFTY</div>'
     +para(28,262,CW-56,'Use the same way you signed in when you opened your first gift.',{s:14})
-    +b(330,'Continue with Google',1)+b(398,'Continue with Apple')+b(466,'Continue with Internet Identity')
-    +para(28,548,CW-56,'New to Gifty? You’ll get one when someone sends you a gift, or you can send one yourself.',{s:12,c:MU,lh:18})
+    +b(330,'Continue with Google',1)+b(398,'Continue with Internet Identity')
+    +para(28,478,CW-56,'New to Gifty? You’ll get one when someone sends you a gift, or you can send one yourself.',{s:12,c:MU,lh:18})
     +tx(CW/2,716,'Don’t have an account? Send a gift',{f:6,s:13,w:CW-56,a:'c',attr:'data-act="tosend"'})}}
   function w01(){var row=function(y,n,sub,amt,act){return box(28,y,CW-56,76,{bg:CR,r:20,sh:SH2,attr:act})+box(44,y+16,44,44,{in:BTC})+tx(100,y+16,n,{f:6,s:15,np:1})+tx(100,y+40,sub,{s:11,c:MU,np:1})+tx(CW-44,y+22,amt,{f:6,s:15,w:140,a:'r',np:1})};
     return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:120px;width:'+(CW-56)+'px;font-size:50px;line-height:52px">YOUR<br>BALANCE</div>'
