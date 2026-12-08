@@ -12,9 +12,12 @@
     [].forEach.call(document.querySelectorAll('#bgv button[data-bgv]'),function(b){b.setAttribute('aria-pressed',b.dataset.bgv===(state.bgv||'main'))});
     var d=document.getElementById('bgd');if(d)d.setAttribute('aria-pressed',!!state.bgd);
     var f=BGF[state.bgf],h=document.getElementById('bgh'),ok=state.bgd?'default':state.occ;
+    if(h&&bgBad&&f){h.innerHTML='These pictures can\'t load inside this preview window. Open the prototype at <a href="https://michaelwmitchell.github.io/gifty-prototypes/" target="_blank" rel="noopener" style="color:#ffd000">michaelwmitchell.github.io/gifty-prototypes</a> to see them.';return}
     if(h)h.textContent=f?(f.label+': '+f.note+'. '+(BGN[state.bgf]?BGN[state.bgf]+' ':'')+(state.bgv==='alt'&&!f.alt[ok]?'No alternate for this occasion, showing the main picture. ':'')+(BGW[ok]||'')):'Off shows the flat placeholder the design has now. Pick a family to see the picture in place on the gift page, with the animation running over it.';
   }
-  function bgGo(){var e=curEnt();if(!(e&&/^(R03|P03)/.test(e.id)))go(state.flow==='send'?'send':'recv',state.flow==='send'?'P03a':'R03',0);else render();bgSync()}
+  var bgBad=false,bgProbed={};
+  function bgProbe(u){if(!u||bgProbed[u])return;bgProbed[u]=1;var i=new Image();i.onerror=function(){bgBad=true;bgSync()};i.onload=function(){if(bgBad){bgBad=false;bgSync()}};i.src=u}
+  function bgGo(){bgProbe(heroBG());var e=curEnt();if(!(e&&/^(R03|P03)/.test(e.id)))go(state.flow==='send'?'send':'recv',state.flow==='send'?'P03a':'R03',0);else render();bgSync()}
   function bgApply(fk,alt,dflt){state.bgf=fk;state.bgv=alt?'alt':'main';state.bgd=!!dflt;bgSync()}
   var bgPicks={};try{bgPicks=JSON.parse(localStorage.getItem('gp_bgpicks')||'{}')}catch(e){}
   function bgSavePicks(){try{localStorage.setItem('gp_bgpicks',JSON.stringify(bgPicks))}catch(e){}}
