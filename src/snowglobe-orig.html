@@ -467,7 +467,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   function buildZones(){zones=[];var f=reduce?.7:1,n=intensity*130*perf*f,o=state.occ,full=Math.round(n*wsum(o)*1.3);
     if(mode==='cards'){var nm=FL[state.flow][state.step][0],ct=Math.round(f*perf*(14+intensity*22));
       CARDS[nm].forEach(function(c,i){zones.push(mkZone({x:c.x,y:c.y,w:c.w,h:c.h,occ:c.o,sc:.55,T:c.o==='because'?Math.round(ct*.6):ct,dur:3,delay:i*.18,clip:1,r:16,fl:c.y+c.h-3,maxH:9}))})}
-    else if(mode==='hero')zones.push(mkZone({x:0,y:0,w:390,h:540,occ:o,sc:1,T:full,dur:7,clip:1,fl:540,maxH:38}));
+    else if(mode==='hero')zones.push(mkZone({x:0,y:0,w:CW,h:540,occ:o,sc:1,T:full,dur:7,clip:1,fl:540,maxH:38}));
     else zones.push(mkZone({x:0,y:0,w:390,h:H,occ:o,sc:1,T:full,dur:7,clip:0,fl:H,maxH:46}))}
   function stopFx(){running=false;P=[];pops=[];zones=[];fx.t=0;whirl=0;clock=0;sizePile();ctx.clearRect(0,0,390,CH)}
   function startLoop(){if(!running){running=true;clock=0;last=performance.now();acc=0;requestAnimationFrame(step)}}
