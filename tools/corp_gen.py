@@ -11,6 +11,8 @@ def card(L,x,y,w,h,c='#ffffff',r=16,warn=False):
 def pill(L,x,y,w,h,t,dark=False):
     L.append('B %d %d %d %d c=%s r=999'%(x,y,w,h,INK if dark else '#e0dbd0'))
     L.append('X %d %d %d 18 C P6 12 %s 0 0 - | %s'%(x,y+(h-18)/2,w,'#fbf7ee' if dark else '#4d463e',t))
+    PACT={'Connect':'next','Fix':'toast:Fixing_people_is_not_designed_yet_(concept)','Top up':'goid:T01','Set up':'toast:Accounting_export_setup_(concept)'}
+    if dark and t in PACT:L.append('H %d %d %d %d %s'%(x,y,w,h,PACT[t]))
 def row(L,y,h,t,s,sh=17,pl=None,pw=0,dark=False,warn=False,w=334,tw=None):
     card(L,28,y,w,h,warn=warn)
     L.append('X 44 %d %d 18 L P6 14 %s 0 17.5 - | %s'%(y+(16 if h>60 else 12),tw or 230,INK,t))

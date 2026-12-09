@@ -28,3 +28,6 @@ Single self-contained HTML (`dist/index.html`) built by `python3 build.py` from 
 - `W01c` (corporate branded message) is derived from the generated W01 in `src/hitfix.js`.
 - Icon names the renderer knows are in `src/fig.js` (`BTC`, `chevd`, `arrne`, `caret-left`, `play`, `tick`, ...). Add new ones there.
 - Test: `node scan.js` style Playwright scan across screens and breakpoints should print `[]`.
+
+## Corporate tablet/desktop (Dec 9)
+C01–C06 and W01c are drawn from the Figma wide frames: `figma-export/w_tablet.txt` and `w_desktop.txt` (keys `C01T`…`W01cD`, generated into FIGGEN by gen.py). `src/wide.js` (`corpFn`) renders them 1:1 inside the K-scaled shell and derives tap targets from the dark buttons/pills (`wideHits`). Registry entries carry `wnc:1` so the shell hides its own logo/menu in wide mode. Tablet CW is 672 and desktop CW 702 so the generic layouts hit Figma's 32/220 margins. M05, M05b and M04b have explicit wide branches in `src/menu.js`. R01 uses `emailInbox()` in `src/email.js`. Oswald: `npm i @fontsource/oswald`, convert the 700 woff2 to ttf with fonttools into `~/.fonts`, run `fc-cache -f` (otherwise screenshots use a wider fallback font).

@@ -92,7 +92,16 @@
     o+=CARD(y,r.ctx?212:104,tx(52,y+20,'WHAT WE SEND WITH IT',{f:5,s:12,ls:1.1,c:MU})+tx(52,y+50,'Include technical details',{f:5,s:14})+toggle(CW-96,y+46,r.ctx,'ctx')+(r.ctx?para(52,y+84,CW-104,'The gift reference, the time, the app version, your device and browser, and the screen you were on. Never your gift link, your message or your sign-in details.',{s:12,lh:16.8})+box(52,y+164,CW-104,1,{bg:DV})+tx(52,y+175,'Reply to jamie.okafor@gmail.com',{s:12,c:MU,w:CW-104}):''));y+=(r.ctx?212:104)+16;
     o+=cta(y,'Send report','sendrpt');
     return {h:y+56+60,html:mhead('REPORT AN<br>ISSUE')+o}}
-  function m04b(){var d=WIDE?-46:0;return {h:853,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:124px;width:'+(CW-56)+'px;font-size:50px;line-height:.92;white-space:normal">THANKS. WE GOT IT.</div>'
+  function m04b(){var d=0;
+    if(WIDE){var k=K,X=wg(32,220),W=wg(770,840),h=wg(70,73),P=32,G=function(t,y,fs,o){o=o||{};o.s=fs/k;o.lh=(o.lh||fs*1.4)/k;o.w=(W-2*P)/k;o.wrap=1;return tx((X+P)/k-B,y/k,t,o)};
+      var c1y=wg(272,286),c1h=wg(190,184),c2y=wg(482,490),c2h=wg(122,127);
+      var card=function(y,hh,inner){return box(X/k-B,y/k,W/k,hh/k,{bg:CR,r:24/k,sh:SH1})+inner};
+      return {h:853,html:logo()+menu()+hrow(0,' ',' ').replace('left:28px;top:78px','left:'+(X/k-B)+'px;top:78px')+whl(X,wg(151,163),W,wg(62.5,65),'THANKS. WE GOT IT.')
+      +para(X/k-B,wg(229,243)/k,W/k,'Your report is with the Gifty team. We’ll reply by email, usually within one business day.',{s:16/k,c:IN,lh:23/k})
+      +card(c1y,c1h,G('YOUR REPORT',wg(296,310),wg(14,16),{f:5,ls:1.1,c:MU})+G('GFT-R-20418',wg(325,342),wg(27.5,28.6),{f:6,lh:wg(41,43)})+G('Gift problem · Jamie · ≈$100',wg(376,395),wg(18,14),{c:MU})+G('Keep this number if you write to support@giftylabs.io.',wg(412,426),wg(18,14),{c:MU}))
+      +card(c2y,c2h,G('WHAT HAPPENS NEXT',wg(506,514),wg(14,16),{f:5,ls:1.1,c:MU})+G('We look at it, reply by email, and you can follow it under settings, your reports. Add more detail by replying to our email.',wg(535,546),wg(20,14),{c:MU}))
+      +wbtn(X,W,wg(624,637),h,'Back to your gifts',1,'data-act="toR8"')}}
+    d=0;return {h:853,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:124px;width:'+(CW-56)+'px;font-size:50px;line-height:.92;white-space:normal">THANKS. WE GOT IT.</div>'
     +para(28,232+d,CW-56,'Your report is with the Gifty team. We’ll reply by email, usually within one business day.',{s:14,c:IN,lh:20.3})
     +CARD(288+d,166,tx(52,308+d,'YOUR REPORT',{f:5,s:12,ls:1.1,c:MU})+tx(52,334+d,'GFT-R-20418',{f:6,s:22})+tx(52,375+d,'Gift problem · Jamie · ≈$100',{s:12,c:MU})+para(52,400+d,CW-104,'Keep this number if you write to support@giftylabs.io.',{s:12,c:MU,lh:16.8}))
     +CARD(470+d,120,tx(52,490+d,'WHAT HAPPENS NEXT',{f:5,s:12,ls:1.1,c:MU})+para(52,516+d,CW-104,'We look at it, reply by email, and you can follow it under settings, your reports. Add more detail by replying to our email.',{s:12,c:MU,lh:16.8}))
@@ -107,16 +116,31 @@
   function m06b(){return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:118px;width:'+(CW-56)+'px;font-size:50px;line-height:52px">DONE.<br>YOUR DETAILS<br>ARE GONE.</div>'
     +para(28,278,CW-56,'We’ve removed your name, your email for gift updates and your report history. You’ll get a confirmation email at jamie.okafor@gmail.com, the last one we send.',{s:14})
     +cta(378,'Back to Gifty','tosend')}}
-  function m05(){var d=WIDE?-72:0;var b=function(y,t,dark){return box(28,y,CW-56,56,{bg:dark?IN:CR,r:28,attr:'data-act="signin"'})+tx(CW/2,y+16,t,{f:6,s:16,c:dark?CR:IN,w:CW-56,a:'c',np:1})};
+  function wg(t,d){return K>1.27?d:t}
+  function wbtn(X,W,y,h,t,dark,act){var k=K;X=X-B*k;return box(X/k,y/k,W/k,h/k,{bg:dark?IN:CR,r:h/k/2,attr:act})+tx((X+W/2)/k,y/k+(h/k-24)/2,t,{f:6,s:16,c:dark?CR:IN,w:W/k,a:'c',np:1})}
+  function whl(X,Y,W,fs,t){return '<div class="hl" style="left:'+(X/K-B)+'px;top:'+Y/K+'px;width:'+W/K+'px;font-size:'+fs/K+'px;line-height:.92;white-space:normal">'+t+'</div>'}
+  function m05(){var act1='data-act="signin"';
+    if(WIDE){var X=wg(32,220),W=wg(770,840),k=K,h=wg(70,73);
+      return {h:844,html:logo()+menu()+hrow(0,' ',' ').replace('left:28px;top:78px','left:'+(X/k-B)+'px;top:78px')+whl(X,wg(151,163),W,wg(62.5,65),'SIGN IN TO GIFTY')
+      +para(X/k-B,wg(229,243)/k,W/k,'Use the same way you signed in when you opened your first gift.',{s:16/k,c:IN,lh:22/k})
+      +wbtn(X,W,wg(272,286),h,'Continue with Google',1,act1)+wbtn(X,W,wg(362,379),h,'Continue with Internet Identity',0,act1)
+      +tx((X+W/2)/k-B,wg(452,472)/k,'New to Gifty? You’ll get one when someone sends you a gift, or you can send one yourself.',{s:14/k,lh:20/k,c:IN,w:W/k,a:'c',wrap:1})
+      +tx((X+W/2)/k-B,wg(492,515)/k,'Don’t have an account? Send a gift',{f:6,s:16/k,w:W/k,a:'c',attr:'data-act="tosend"',np:1})}}
+    var b=function(y,t,dark){return box(28,y,CW-56,56,{bg:dark?IN:CR,r:28,attr:act1})+tx(CW/2,y+16,t,{f:6,s:16,c:dark?CR:IN,w:CW-56,a:'c',np:1})};
     return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:124px;width:'+(CW-56)+'px;font-size:50px;line-height:.92;white-space:normal">SIGN IN TO GIFTY</div>'
-    +para(28,232+(WIDE?-8:0),CW-56,'Use the same way you signed in when you opened your first gift.',{s:14,c:IN,lh:20.3})
-    +b(288+d,'Continue with Google',1)+b(360+d,'Continue with Internet Identity')
-    +tx(CW/2,432+d,'New to Gifty? You’ll get one when someone sends you a gift, or you can send one yourself.',{s:12,lh:16.8,c:IN,w:CW-56,a:'c',wrap:1})
-    +tx(CW/2,482+d,'Don’t have an account? Send a gift',{f:6,s:14,w:CW-56,a:'c',attr:'data-act="tosend"',np:1})}}
-  function m05b(){var d=WIDE?-72:0;var b=function(y,t,dark,act){return box(28,y,CW-56,56,{bg:dark?IN:CR,r:28,attr:act})+tx(CW/2,y+16,t,{f:6,s:16,c:dark?CR:IN,w:CW-56,a:'c',np:1})};
+    +para(28,232,CW-56,'Use the same way you signed in when you opened your first gift.',{s:14,c:IN,lh:20.3})
+    +b(288,'Continue with Google',1)+b(360,'Continue with Internet Identity')
+    +tx(CW/2,432,'New to Gifty? You’ll get one when someone sends you a gift, or you can send one yourself.',{s:12,lh:16.8,c:IN,w:CW-56,a:'c',wrap:1})
+    +tx(CW/2,482,'Don’t have an account? Send a gift',{f:6,s:14,w:CW-56,a:'c',attr:'data-act="tosend"',np:1})}}
+  function m05b(){var A1='data-act="gomenu" data-id="M05"',A2='data-act="tosend"',T='You’ve been signed out on this device. Your gifts and balance are still here when you sign back in.';
+    if(WIDE){var X=wg(32,220),W=wg(770,840),k=K,h=wg(70,73);
+      return {h:844,html:logo()+menu()+whl(X,wg(151,163),W,wg(62.5,65),'YOU’RE SIGNED OUT.')
+      +para(X/k-B,wg(229,243)/k,W/k,T,{s:16/k,c:IN,lh:23/k})
+      +wbtn(X,W,wg(295,286),h,'Sign in',1,A1)+wbtn(X,W,wg(385,379),h,'Send a gift',0,A2)}}
+    var b=function(y,t,dark,act){return box(28,y,CW-56,56,{bg:dark?IN:CR,r:28,attr:act})+tx(CW/2,y+16,t,{f:6,s:16,c:dark?CR:IN,w:CW-56,a:'c',np:1})};
     return {h:844,html:logo()+menu()+'<div class="hl" style="left:28px;top:124px;width:'+(CW-56)+'px;font-size:50px;line-height:.92;white-space:normal">YOU’RE SIGNED OUT.</div>'
-    +para(28,232+(WIDE?-8:0),CW-56,'You’ve been signed out on this device. Your gifts and balance are still here when you sign back in.',{s:14,c:IN,lh:20.3})
-    +b(308+d,'Sign in',1,'data-act="gomenu" data-id="M05"')+b(380+d,'Send a gift',0,'data-act="tosend"')}}
+    +para(28,232,CW-56,T,{s:14,c:IN,lh:20.3})
+    +b(308,'Sign in',1,A1)+b(380,'Send a gift',0,A2)}}
   function w01(){var row=function(y,n,sub,amt,act){return box(28,y,CW-56,76,{bg:CR,r:20,sh:SH2,attr:act})+box(44,y+16,44,44,{in:BTC})+tx(100,y+16,n,{f:6,s:15,np:1})+tx(100,y+40,sub,{s:11,c:MU,np:1})+tx(CW-44,y+22,amt,{f:6,s:15,w:140,a:'r',np:1})};
     return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:120px;width:'+(CW-56)+'px;font-size:50px;line-height:52px">YOUR<br>BALANCE</div>'
     +box(28,246,CW-56,150,{bg:CR,r:26,sh:SH1})+tx(52,268,'TOTAL',{f:5,s:10,ls:1.2,c:MU})+tx(52,288,'$'+(state.bal||100).toFixed(2),{f:6,s:40,lh:48})+tx(52,346,'0.00120 BTC · 120,000 sat',{s:12,c:MU})

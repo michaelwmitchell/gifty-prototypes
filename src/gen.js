@@ -727,3 +727,453 @@ X 52 304 191 27 L P5 18 #141210 0 0 - | No gifts received yet.
 X 52 336 286 36 L P5 14 #141210 0 17.5 - | When someone sends you a gift and you open it, it shows up here.
 B 28 720 334 56 c=#141210 r=999 d=0,8,18,-4,#14120f/0.2
 X 28 736 334 24 C P6 16 #fbf7ee 0 0 - | Send another gift`;
+FIGGEN['C01D']=`# h=1112
+X 256.4 32 74 45 L P7 30 #141210 0 0 - | gifty
+V 253.8 103.4 31.2 31.2 caret-left #141210
+X 290.2 108.6 51 24 L P5 16 #141210 1.4 0 - | BACK
+X 534.7 108.6 208 24 C P7 16 #141210 1.4 0 - | MULTIPLE GIFTS
+X 815.6 108.6 208 24 R P5 16 #141210 1.4 0 - | STEP 1 / 5
+X 256.4 163.8 767.2 60 L OB 65 #141210 0 59.8 - | WHO’S GETTING A GIFT?
+X 256.4 238.8 767.2 46 L P4 16 #141210 0 23.2 - | Add your team once. Each person gets their own gift. You choose later whether Gifty emails them or you share the links.
+B 256.4 320.8 767.2 84 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 340.8 647.2 20 L P6 16 #141210 0 20 - | Connect your HR or payroll system
+X 276.4 364.8 647.2 20 L P4 14 #141210 0 19.6 - | Pull in names, titles and emails automatically
+B 935.6 347.6 68 30.4 c=#ffd000 r=999
+X 951.6 352.8 38 20 L P6 16 #141210 0 20 - | Best
+B 256.4 416.8 767.2 84 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 436.8 727.2 20 L P6 16 #141210 0 20 - | Upload a spreadsheet
+X 276.4 460.8 727.2 20 L P4 14 #141210 0 19.6 - | CSV with name, email and title. Template provided
+B 256.4 512.8 767.2 84 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 532.8 727.2 20 L P6 16 #141210 0 20 - | Add people one by one
+X 276.4 556.8 727.2 20 L P4 14 #141210 0 19.6 - | Good for a handful of gifts
+B 256.4 864.8 767.2 72.8 c=#141210 r=36.4
+X 593 886.2 96 30 L P6 20 #ffffff 0 0 - | Continue`;
+FIGGEN['C02D']=`# h=1092
+X 256.4 32 74 45 L P7 30 #141210 0 0 - | gifty
+V 253.8 103.4 31.2 31.2 caret-left #141210
+X 290.2 108.6 51 24 L P5 16 #141210 1.4 0 - | BACK
+X 534.7 108.6 208 24 C P7 16 #141210 1.4 0 - | MULTIPLE GIFTS
+X 815.6 108.6 208 24 R P5 16 #141210 1.4 0 - | STEP 2 / 5
+X 256.4 163.8 767.2 120 L OB 65 #141210 0 59.8 - | CONNECT YOUR PEOPLE SYSTEM.
+X 256.4 300.8 767.2 23 L P4 16 #141210 0 23.2 - | Sign in to your provider. We read only what we need to send gifts.
+B 256.4 355.8 767.2 60 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 375.8 621.2 20 L P6 16 #141210 0 20 - | Rippling
+B 909.6 371.8 94 28 c=#141210 r=15.2
+X 921.6 375.8 72 20 L P6 16 #ffffff 0 20 - | Connect
+B 256.4 427.8 767.2 60 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 447.8 621.2 20 L P6 16 #141210 0 20 - | Gusto
+B 909.6 443.8 94 28 c=#141210 r=15.2
+X 921.6 447.8 72 20 L P6 16 #ffffff 0 20 - | Connect
+B 256.4 499.8 767.2 60 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 519.8 621.2 20 L P6 16 #141210 0 20 - | ADP
+B 909.6 515.8 94 28 c=#141210 r=15.2
+X 921.6 519.8 72 20 L P6 16 #ffffff 0 20 - | Connect
+B 256.4 571.8 767.2 60 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 591.8 621.2 20 L P6 16 #141210 0 20 - | BambooHR
+B 909.6 587.8 94 28 c=#141210 r=15.2
+X 921.6 591.8 72 20 L P6 16 #ffffff 0 20 - | Connect
+B 256.4 643.8 767.2 60 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 663.8 621.2 20 L P6 16 #141210 0 20 - | Workday
+B 909.6 659.8 94 28 c=#141210 r=15.2
+X 921.6 663.8 72 20 L P6 16 #ffffff 0 20 - | Connect
+X 256.4 715.8 767.2 69 L P4 16 #141210 0 23.2 - | We read name, title, department and email. Never salary or bank details. Gifty keeps a person’s email only until their gift is opened, expires or closes. Don’t see yours? Upload a spreadsheet instead.`;
+FIGGEN['C03D']=`# h=1162
+X 256.4 32 74 45 L P7 30 #141210 0 0 - | gifty
+V 253.8 103.4 31.2 31.2 caret-left #141210
+X 290.2 108.6 51 24 L P5 16 #141210 1.4 0 - | BACK
+X 534.7 108.6 208 24 C P7 16 #141210 1.4 0 - | MULTIPLE GIFTS
+X 815.6 108.6 208 24 R P5 16 #141210 1.4 0 - | STEP 3 / 5
+X 256.4 163.8 767.2 120 L OB 65 #141210 0 59.8 - | YOUR TEAM. \\n48 PEOPLE.
+X 256.4 300.8 767.2 46 L P4 16 #141210 0 23.2 - | Check the list. Untick anyone who shouldn’t get a gift. Names stay until a person asks to delete their details.
+B 256.4 382.8 767.2 76 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 398.8 593.2 20 L P6 16 #141210 0 20 - | Priya Shah
+X 276.4 422.8 593.2 20 L P4 14 #141210 0 19.6 - | VP Engineering · priya.shah@…
+B 881.6 405.6 122 30.4 c=#e0dbd0 r=999
+X 897.6 410.8 92 20 L P6 16 #62594f 0 20 - | Leadership
+B 256.4 470.8 767.2 76 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 486.8 609.2 20 L P6 16 #141210 0 20 - | Marco Ruiz
+X 276.4 510.8 609.2 20 L P4 14 #141210 0 19.6 - | Engineering Manager · marco@…
+B 897.6 493.6 106 30.4 c=#e0dbd0 r=999
+X 913.6 498.8 76 20 L P6 16 #62594f 0 20 - | Manager
+B 256.4 558.8 767.2 76 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 574.8 636.2 20 L P6 16 #141210 0 20 - | Dana Lee
+X 276.4 598.8 636.2 20 L P4 14 #141210 0 19.6 - | Designer · dana.lee@…
+B 924.6 581.6 79 30.4 c=#e0dbd0 r=999
+X 940.6 586.8 49 20 L P6 16 #62594f 0 20 - | Team
+B 256.4 646.8 767.2 76 c=#ffedcc r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 662.8 669.2 20 L P6 16 #141210 0 20 - | 3 people can’t get a gift yet
+X 276.4 686.8 669.2 20 L P4 14 #141210 0 19.6 - | Missing email, a work address Internet Identity can’t verify, or opted out of Gifty email
+B 957.6 670.8 46 28 c=#141210 r=15.2
+X 969.6 674.8 24 20 L P6 16 #ffffff 0 20 - | Fix
+B 256.4 914.8 767.2 72.8 c=#141210 r=36.4
+X 593 936.2 96 30 L P6 20 #ffffff 0 0 - | Continue`;
+FIGGEN['C04D']=`# h=1121
+X 256.4 32 74 45 L P7 30 #141210 0 0 - | gifty
+V 253.8 103.4 31.2 31.2 caret-left #141210
+X 290.2 108.6 51 24 L P5 16 #141210 1.4 0 - | BACK
+X 534.7 108.6 208 24 C P7 16 #141210 1.4 0 - | MULTIPLE GIFTS
+X 815.6 108.6 208 24 R P5 16 #141210 1.4 0 - | STEP 4 / 5
+X 256.4 163.8 767.2 60 L OB 65 #141210 0 59.8 - | SET GIFT LEVELS.
+X 256.4 238.8 767.2 23 L P4 16 #141210 0 23.2 - | Match job titles to a gift amount. Change anyone individually later.
+B 256.4 293.8 767.2 84 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 313.8 650.2 20 L P6 16 #141210 0 20 - | Leadership
+X 276.4 337.8 650.2 20 L P4 14 #141210 0 19.6 - | VP, Director, C-level · 6 people
+B 938.6 321.8 65 28 c=#141210 r=15.2
+X 950.6 325.8 43 20 L P6 16 #ffffff 0 20 - | $250
+B 256.4 389.8 767.2 84 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 409.8 654.2 20 L P6 16 #141210 0 20 - | Managers
+X 276.4 433.8 654.2 20 L P4 14 #141210 0 19.6 - | Manager, Lead · 12 people
+B 942.6 417.8 61 28 c=#141210 r=15.2
+X 954.6 421.8 39 20 L P6 16 #ffffff 0 20 - | $150
+B 256.4 485.8 767.2 84 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 505.8 654.2 20 L P6 16 #141210 0 20 - | Everyone else
+X 276.4 529.8 654.2 20 L P4 14 #141210 0 19.6 - | 30 people
+B 942.6 513.8 61 28 c=#141210 r=15.2
+X 954.6 517.8 39 20 L P6 16 #ffffff 0 20 - | $100
+B 256.4 581.8 767.2 52 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 597.8 727.2 20 L P6 16 #141210 0 20 - | + Add a level
+X 256.4 645.8 767.2 40 L P4 14 #141210 0 19.6 - | One occasion for everyone. Each level can have its own message, encrypted in your browser, and an optional claim date.
+B 256.4 873.8 767.2 72.8 c=#141210 r=36.4
+X 593 895.2 96 30 L P6 20 #ffffff 0 0 - | Continue`;
+FIGGEN['C05D']=`# h=1123
+X 256.4 32 74 45 L P7 30 #141210 0 0 - | gifty
+V 253.8 103.4 31.2 31.2 caret-left #141210
+X 290.2 108.6 51 24 L P5 16 #141210 1.4 0 - | BACK
+X 534.7 108.6 208 24 C P7 16 #141210 1.4 0 - | MULTIPLE GIFTS
+X 815.6 108.6 208 24 R P5 16 #141210 1.4 0 - | STEP 5 / 5
+X 256.4 163.8 767.2 120 L OB 65 #141210 0 59.8 - | REVIEW \\n48 GIFTS.
+X 256.4 300.8 767.2 23 L P4 16 #141210 0 23.2 - | Each gift opens only once it is fully funded. Nobody sees or is emailed about a gift before then.
+B 256.4 379.8 767.2 84 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 399.8 727.2 20 L P6 16 #141210 0 20 - | 48 gifts · $6,300 in Bitcoin
+X 276.4 423.8 727.2 20 L P4 14 #141210 0 19.6 - | From “Acme, Inc.” · Holidays
+B 256.4 475.8 767.2 84 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 495.8 651.2 20 L P6 16 #141210 0 20 - | Fees
+X 276.4 519.8 651.2 20 L P4 14 #141210 0 19.6 - | Shown live from the canister at funding
+B 939.6 502.6 64 30.4 c=#ffd000 r=999
+X 955.6 507.8 34 20 L P6 16 #141210 0 20 - | Live
+B 256.4 571.8 767.2 76 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 587.8 639.2 20 L P6 16 #141210 0 20 - | Accounting export
+X 276.4 611.8 639.2 20 L P4 14 #141210 0 19.6 - | CSV, QuickBooks or Xero · Per-person value at funding
+B 927.6 595.8 76 28 c=#141210 r=15.2
+X 939.6 599.8 54 20 L P6 16 #ffffff 0 20 - | Set up
+X 256.4 659.8 767.2 40 L P4 14 #141210 0 19.6 - | Gifts to employees are usually treated as taxable pay. Your payroll team reports them; Gifty gives you a per-person export.
+B 256.4 875.8 767.2 72.8 c=#141210 r=36.4
+X 537.5 897.2 207 30 L P6 20 #ffffff 0 0 - | Choose how to send`;
+FIGGEN['C05bD']=`# h=1105
+X 256.4 32 74 45 L P7 30 #141210 0 0 - | gifty
+V 253.8 103.4 31.2 31.2 caret-left #141210
+X 290.2 108.6 51 24 L P5 16 #141210 1.4 0 - | BACK
+X 534.7 108.6 208 24 C P7 16 #141210 1.4 0 - | MULTIPLE GIFTS
+X 815.6 108.6 208 24 R P5 16 #141210 1.4 0 - | STEP 1 / 5
+X 256.4 163.8 767.2 60 L OB 65 #141210 0 59.8 - | HOW SHOULD THEY ARRIVE?
+X 256.4 302.8 767.2 23 L P4 16 #141210 0 23.2 - | Pick before you pay. You can change from sharing yourself to Gifty later, until a gift is opened.
+B 256.4 381.8 767.2 84 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 401.8 637.2 20 L P6 16 #141210 0 20 - | Send these gifts through Gifty
+X 276.4 425.8 637.2 20 L P4 14 #141210 0 19.6 - | Gifty emails each person. Skips anyone who opted out.
+B 925.6 408.6 78 30.4 c=#ffd000 r=999
+X 941.6 413.8 48 20 L P6 16 #141210 0 20 - | Email
+B 256.4 477.8 767.2 84 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 497.8 727.2 20 L P6 16 #141210 0 20 - | Share the links yourself
+X 276.4 521.8 727.2 20 L P4 14 #141210 0 19.6 - | Get a list of links. Gifty sends no email and no reminders.
+B 256.4 573.8 767.2 84 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 593.8 727.2 20 L P6 16 #141210 0 20 - | I ask Gifty to email these gift links, including my messages, to each person on my behalf.
+X 276.4 617.8 727.2 20 L P4 14 #141210 0 19.6 - | Tick to confirm. Needed for the Gifty route.
+B 256.4 857.8 767.2 72.8 c=#141210 r=36.4
+X 574.5 879.2 133 30 L P6 20 #ffffff 0 0 - | Fund 48 gifts`;
+FIGGEN['C06D']=`# h=1053
+X 256.4 32 74 45 L P7 30 #141210 0 0 - | gifty
+V 253.8 103.4 31.2 31.2 caret-left #141210
+X 290.2 108.6 51 24 L P5 16 #141210 1.4 0 - | BACK
+X 534.7 108.6 208 24 C P7 16 #141210 1.4 0 - | MULTIPLE GIFTS
+X 815.6 108.6 208 24 R P5 16 #141210 1.4 0 - | STEP 3 / 5
+X 256.4 163.8 767.2 60 L OB 65 #141210 0 59.8 - | YOUR BATCH. 48 GIFTS.
+X 256.4 238.8 767.2 23 L P4 16 #141210 0 23.2 - | Names and status. Each updates as people act.
+B 256.4 293.8 767.2 76 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 309.8 618.2 20 L P6 16 #141210 0 20 - | Priya
+X 276.4 333.8 618.2 20 L P4 14 #141210 0 19.6 - | Holidays · Opened
+B 906.6 316.6 97 30.4 c=#e0dbd0 r=999
+X 922.6 321.8 67 20 L P6 16 #6e6459 0 20 - | Opened
+B 256.4 381.8 767.2 76 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 397.8 561.2 20 L P6 16 #141210 0 20 - | Marco
+X 276.4 421.8 561.2 20 L P4 14 #141210 0 19.6 - | Holidays · Not shared yet
+B 849.6 403.1 154 33.4 r=999 l=#b9b0a2/1.5
+X 867.1 409.8 121 20 L P6 16 #6e6459 0 20 - | Not shared yet
+B 256.4 469.8 767.2 76 c=#ffffff r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 485.8 619.2 20 L P6 16 #141210 0 20 - | Dana
+X 276.4 509.8 619.2 20 L P4 14 #141210 0 19.6 - | Holidays · Waiting for funding
+B 907.6 492.6 96 30.4 c=#ede0c7 r=999
+X 923.6 497.8 66 20 L P6 16 #734d1a 0 20 - | Waiting
+B 256.4 557.8 767.2 76 c=#ffedcc r=16 d=0,1.3,2.6,0,#14120f/0.1
+X 276.4 573.8 635.2 20 L P6 16 #141210 0 20 - | 2 gifts need a top-up
+X 276.4 597.8 635.2 20 L P4 14 #141210 0 19.6 - | Short by 0.00060 BTC in total. Top up by Jan 15 or they go back to you.
+B 923.6 581.8 80 28 c=#141210 r=15.2
+X 935.6 585.8 58 20 L P6 16 #ffffff 0 20 - | Top up
+B 256.4 805.8 767.2 72.8 c=#141210 r=36.4
+X 511 827.2 260 30 L P6 20 #ffffff 0 0 - | Export per-person values`;
+FIGGEN['W01cD']=`# h=1337
+X 296.4 124.8 422 63 L OB 65 #141210 0 62.4 - | YOUR BALANCE.
+X 296.4 197.6 347 24 L P5 16 #141210 1.4 0 - | TOTAL $1,033.50 · UPDATED JUST NOW
+B 296.4 413 687.2 88.4 c=#141210 r=20
+X 319.8 431.2 132 20 L P6 16 #fbf7ee 0 20 - | Protect your gift
+X 319.8 459.8 203 20 L P4 14 #fbf7ee 0 19.6 - | Add a backup way to sign in.
+B 813.2 436.4 140 41.6 c=#ffd000 r=999
+X 832.2 447.2 102 20 C P6 16 #141210 0 20 - | Add backup
+B 296.4 532.6 687.2 391.6 c=#e0d9c7 r=24 d=0,13,36.4,0,#000000/0.1
+X 316.4 552.6 67 24 L P5 16 #62594f 1.4 0 - | ASSETS
+B 316.4 588.6 647.2 97.2 c=#ffffff r=20.8 d=0,1.3,2.6,0,#14120f/0.1
+B 336.4 608.6 57.2 57.2 c=#f1ebdf r=15.6
+V 349.4 621.6 31.2 31.2 BTC #f7931a
+X 409.6 614.7 58 20 L P6 16 #141210 0 20 - | Bitcoin
+X 409.6 638.7 84 21 L P4 14 #62594f 0 0 - | 0.01245 BTC
+X 844.6 627.2 77 20 L P6 16 #141210 0 20 - | $1,033.50
+X 935.6 617.7 10 39 L P4 26 #62594f 0 0 - | ›
+B 316.4 697.8 647.2 97.2 c=#ffffff r=20.8 d=0,1.3,2.6,0,#14120f/0.1 o=0.7
+B 336.4 717.8 57.2 57.2 c=#f1ebdf r=15.6
+V 349.4 730.8 31.2 31.2 ETH #141210
+X 409.6 724.4 81 20 L P6 16 #141210 0 20 - | Ethereum
+X 409.6 748.4 120 20 L P4 14 #8a8077 0 19.6 - | Not available yet
+B 895 731.6 55 26 c=#e0dbd0 r=999
+X 907 735.6 33 18 L P4 12 #4d463e 0 0 - | Soon
+B 316.4 807 647.2 97.2 c=#ffffff r=20.8 d=0,1.3,2.6,0,#14120f/0.1 o=0.7
+B 336.4 827 57.2 57.2 c=#f1ebdf r=15.6
+V 349.4 840 31.2 31.2 SOL #141210
+X 409.6 833.6 59 20 L P6 16 #141210 0 20 - | Solana
+X 409.6 857.6 120 20 L P4 14 #8a8077 0 19.6 - | Not available yet
+B 895 840.8 55 26 c=#e0dbd0 r=999
+X 907 844.8 33 18 L P4 12 #4d463e 0 0 - | Soon
+X 296.4 940.5 687.2 20 C P4 14 #141210 0 19.6 - | Shows Bitcoin from gifts you’ve claimed. More assets later, Bitcoin only for now.
+B 296.4 239.2 687.2 107.6 c=#141210 r=20
+X 320.4 268 551.6 23 L P4 16 #d9d1c2 0 23.2 - | A GIFT FROM {{COMPANY_NAME}}
+X 320.4 295 551.6 23 L P6 18 #fbf7ee 0 23.4 - | Thank you for a great year, {{first_name}}.
+B 892 259.2 67.6 67.6 c=#ffd000 r=33.8
+X 908.8 282.5 36 21 L P6 14 #141210 0 0 - | Logo
+X 120 36 59 36 L P7 24 #141210 0 0 - | gifty
+B 1120 34 40 40 c=#fbf7ee r=9999 d=0,6,16,-2,#000000/0.1
+B 1132 48 16 2 c=#141210 r=999
+B 1132 53 16 2 c=#141210 r=999
+B 1132 58 16 2 c=#141210 r=999`;
+FIGGEN['C01T']=`# h=1053
+X 67 30 74 45 L P7 30 #141210 0 0 - | gifty
+V 64.5 100 30 30 caret-left #141210
+X 99.5 105 45 21 L P5 14 #141210 1.3 0 - | BACK
+X 317.8 105 200 21 C P7 14 #141210 1.3 0 - | MULTIPLE GIFTS
+X 571 105 200 21 R P5 14 #141210 1.3 0 - | STEP 1 / 5
+X 67 159 700 58 L OB 62.5 #141210 0 57.5 - | WHO’S GETTING A GIFT?
+X 67 231 700 46 L P4 16 #141210 0 23.2 - | Add your team once. Each person gets their own gift. You choose later whether Gifty emails them or you share the links.
+B 67 309 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 325 593 20 L P6 16 #141210 0 20 - | Connect your HR or payroll system
+X 87 349 593 20 L P4 14 #141210 0 19.6 - | Pull in names, titles and emails automatically
+B 692 332.5 55 29 c=#ffd000 r=999
+X 704 336.5 33 21 L P6 14 #141210 0 0 - | Best
+B 67 397 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 413 660 20 L P6 16 #141210 0 20 - | Upload a spreadsheet
+X 87 437 660 20 L P4 14 #141210 0 19.6 - | CSV with name, email and title. Template provided
+B 67 485 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 501 660 20 L P6 16 #141210 0 20 - | Add people one by one
+X 87 525 660 20 L P4 14 #141210 0 19.6 - | Good for a handful of gifts
+B 67 813 700 70 c=#141210 r=35
+X 370 833 96 30 L P6 20 #ffffff 0 0 - | Continue`;
+FIGGEN['C02T']=`# h=1082
+X 67 30 74 45 L P7 30 #141210 0 0 - | gifty
+V 64.5 100 30 30 caret-left #141210
+X 99.5 105 45 21 L P5 14 #141210 1.3 0 - | BACK
+X 317.8 105 200 21 C P7 14 #141210 1.3 0 - | MULTIPLE GIFTS
+X 571 105 200 21 R P5 14 #141210 1.3 0 - | STEP 2 / 5
+X 67 159 700 116 L OB 62.5 #141210 0 57.5 - | CONNECT YOUR PEOPLE SYSTEM.
+X 67 291 700 23 L P4 16 #141210 0 23.2 - | Sign in to your provider. We read only what we need to send gifts.
+B 67 342 700 61 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 362.5 563 20 L P6 16 #141210 0 20 - | Rippling
+B 662 358 85 29 c=#141210 r=14.5
+X 674 362 63 21 L P6 14 #ffffff 0 0 - | Connect
+B 67 415 700 61 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 435.5 563 20 L P6 16 #141210 0 20 - | Gusto
+B 662 431 85 29 c=#141210 r=14.5
+X 674 435 63 21 L P6 14 #ffffff 0 0 - | Connect
+B 67 488 700 61 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 508.5 563 20 L P6 16 #141210 0 20 - | ADP
+B 662 504 85 29 c=#141210 r=14.5
+X 674 508 63 21 L P6 14 #ffffff 0 0 - | Connect
+B 67 561 700 61 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 581.5 563 20 L P6 16 #141210 0 20 - | BambooHR
+B 662 577 85 29 c=#141210 r=14.5
+X 674 581 63 21 L P6 14 #ffffff 0 0 - | Connect
+B 67 634 700 61 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 654.5 563 20 L P6 16 #141210 0 20 - | Workday
+B 662 650 85 29 c=#141210 r=14.5
+X 674 654 63 21 L P6 14 #ffffff 0 0 - | Connect
+X 67 707 700 60 L P4 14 #141210 0 19.6 - | We read name, title, department and email. Never salary or bank details. Gifty keeps a person’s email only until their gift is opened, expires or closes. Don’t see yours? Upload a spreadsheet instead.`;
+FIGGEN['C03T']=`# h=1125
+X 67 30 74 45 L P7 30 #141210 0 0 - | gifty
+V 64.5 100 30 30 caret-left #141210
+X 99.5 105 45 21 L P5 14 #141210 1.3 0 - | BACK
+X 317.8 105 200 21 C P7 14 #141210 1.3 0 - | MULTIPLE GIFTS
+X 571 105 200 21 R P5 14 #141210 1.3 0 - | STEP 3 / 5
+X 67 159 700 116 L OB 62.5 #141210 0 57.5 - | YOUR TEAM. \\n48 PEOPLE.
+X 67 291 700 46 L P4 16 #141210 0 23.2 - | Check the list. Untick anyone who shouldn’t get a gift. Names stay until a person asks to delete their details.
+B 67 369 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 385 545 20 L P6 16 #141210 0 20 - | Priya Shah
+X 87 409 545 20 L P4 14 #141210 0 19.6 - | VP Engineering · priya.shah@…
+B 644 392.5 103 29 c=#e0dbd0 r=999
+X 656 396.5 81 21 L P6 14 #62594f 0 0 - | Leadership
+B 67 457 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 473 559 20 L P6 16 #141210 0 20 - | Marco Ruiz
+X 87 497 559 20 L P4 14 #141210 0 19.6 - | Engineering Manager · marco@…
+B 658 480.5 89 29 c=#e0dbd0 r=999
+X 670 484.5 67 21 L P6 14 #62594f 0 0 - | Manager
+B 67 545 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 561 583 20 L P6 16 #141210 0 20 - | Dana Lee
+X 87 585 583 20 L P4 14 #141210 0 19.6 - | Designer · dana.lee@…
+B 682 568.5 65 29 c=#e0dbd0 r=999
+X 694 572.5 43 21 L P6 14 #62594f 0 0 - | Team
+B 67 633 700 76 c=#ffedcc r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 649 605 20 L P6 16 #141210 0 20 - | 3 people can’t get a gift yet
+X 87 673 605 20 L P4 14 #141210 0 19.6 - | Missing email, a work address Internet Identity can’t verify, or opted out of Gifty email
+B 704 656.5 43 29 c=#141210 r=14.5
+X 716 660.5 21 21 L P6 14 #ffffff 0 0 - | Fix
+B 67 885 700 70 c=#141210 r=35
+X 370 905 96 30 L P6 20 #ffffff 0 0 - | Continue`;
+FIGGEN['C04T']=`# h=1062
+X 67 30 74 45 L P7 30 #141210 0 0 - | gifty
+V 64.5 100 30 30 caret-left #141210
+X 99.5 105 45 21 L P5 14 #141210 1.3 0 - | BACK
+X 317.8 105 200 21 C P7 14 #141210 1.3 0 - | MULTIPLE GIFTS
+X 571 105 200 21 R P5 14 #141210 1.3 0 - | STEP 4 / 5
+X 67 159 700 58 L OB 62.5 #141210 0 57.5 - | SET GIFT LEVELS.
+X 67 231 700 23 L P4 16 #141210 0 23.2 - | Match job titles to a gift amount. Change anyone individually later.
+B 67 282 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 298 588 20 L P6 16 #141210 0 20 - | Leadership
+X 87 322 588 20 L P4 14 #141210 0 19.6 - | VP, Director, C-level · 6 people
+B 687 305.5 60 29 c=#141210 r=14.5
+X 699 309.5 38 21 L P6 14 #ffffff 0 0 - | $250
+B 67 370 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 386 591 20 L P6 16 #141210 0 20 - | Managers
+X 87 410 591 20 L P4 14 #141210 0 19.6 - | Manager, Lead · 12 people
+B 690 393.5 57 29 c=#141210 r=14.5
+X 702 397.5 35 21 L P6 14 #ffffff 0 0 - | $150
+B 67 458 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 474 591 20 L P6 16 #141210 0 20 - | Everyone else
+X 87 498 591 20 L P4 14 #141210 0 19.6 - | 30 people
+B 690 481.5 57 29 c=#141210 r=14.5
+X 702 485.5 35 21 L P6 14 #ffffff 0 0 - | $100
+B 67 546 700 52 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 562 660 20 L P6 16 #141210 0 20 - | + Add a level
+X 67 610 700 40 L P4 14 #141210 0 19.6 - | One occasion for everyone. Each level can have its own message, encrypted in your browser, and an optional claim date.
+B 67 822 700 70 c=#141210 r=35
+X 370 842 96 30 L P6 20 #ffffff 0 0 - | Continue`;
+FIGGEN['C05T']=`# h=1073
+X 67 30 74 45 L P7 30 #141210 0 0 - | gifty
+V 64.5 100 30 30 caret-left #141210
+X 99.5 105 45 21 L P5 14 #141210 1.3 0 - | BACK
+X 317.8 105 200 21 C P7 14 #141210 1.3 0 - | MULTIPLE GIFTS
+X 571 105 200 21 R P5 14 #141210 1.3 0 - | STEP 5 / 5
+X 67 159 700 116 L OB 62.5 #141210 0 57.5 - | REVIEW \\n48 GIFTS.
+X 67 291 700 46 L P4 16 #141210 0 23.2 - | Each gift opens only once it is fully funded. Nobody sees or is emailed about a gift before then.
+B 67 369 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 385 660 20 L P6 16 #141210 0 20 - | 48 gifts · $6,300 in Bitcoin
+X 87 409 660 20 L P4 14 #141210 0 19.6 - | From “Acme, Inc.” · Holidays
+B 67 457 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 473 596 20 L P6 16 #141210 0 20 - | Fees
+X 87 497 596 20 L P4 14 #141210 0 19.6 - | Shown live from the canister at funding
+B 695 480.5 52 29 c=#ffd000 r=999
+X 707 484.5 30 21 L P6 14 #141210 0 0 - | Live
+B 67 545 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 561 579 20 L P6 16 #141210 0 20 - | Accounting export
+X 87 585 579 20 L P4 14 #141210 0 19.6 - | CSV, QuickBooks or Xero · Per-person value at funding
+B 678 568.5 69 29 c=#141210 r=14.5
+X 690 572.5 47 21 L P6 14 #ffffff 0 0 - | Set up
+X 67 633 700 40 L P4 14 #141210 0 19.6 - | Gifts to employees are usually treated as taxable pay. Your payroll team reports them; Gifty gives you a per-person export.
+B 67 833 700 70 c=#141210 r=35
+X 314.5 853 207 30 L P6 20 #ffffff 0 0 - | Choose how to send`;
+FIGGEN['C05bT']=`# h=1041
+X 67 30 74 45 L P7 30 #141210 0 0 - | gifty
+V 64.5 100 30 30 caret-left #141210
+X 99.5 105 45 21 L P5 14 #141210 1.3 0 - | BACK
+X 317.8 105 200 21 C P7 14 #141210 1.3 0 - | MULTIPLE GIFTS
+X 571 105 200 21 R P5 14 #141210 1.3 0 - | STEP 1 / 5
+X 67 159 700 116 L OB 62.5 #141210 0 57.5 - | HOW SHOULD THEY ARRIVE?
+X 67 347 700 46 L P4 16 #141210 0 23.2 - | Pick before you pay. You can change from sharing yourself to Gifty later, until a gift is opened.
+B 67 425 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 441 584 20 L P6 16 #141210 0 20 - | Send these gifts through Gifty
+X 87 465 584 20 L P4 14 #141210 0 19.6 - | Gifty emails each person. Skips anyone who opted out.
+B 683 448.5 64 29 c=#ffd000 r=999
+X 695 452.5 42 21 L P6 14 #141210 0 0 - | Email
+B 67 513 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 529 660 20 L P6 16 #141210 0 20 - | Share the links yourself
+X 87 553 660 20 L P4 14 #141210 0 19.6 - | Get a list of links. Gifty sends no email and no reminders.
+B 67 601 700 96 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 617 660 40 L P6 16 #141210 0 20 - | I ask Gifty to email these gift links, including my messages, to each person on my behalf.
+X 87 661 660 20 L P4 14 #141210 0 19.6 - | Tick to confirm. Needed for the Gifty route.
+B 67 857 700 70 c=#141210 r=35
+X 351.5 877 133 30 L P6 20 #ffffff 0 0 - | Fund 48 gifts`;
+FIGGEN['C06T']=`# h=1018
+X 67 30 74 45 L P7 30 #141210 0 0 - | gifty
+V 64.5 100 30 30 caret-left #141210
+X 99.5 105 45 21 L P5 14 #141210 1.3 0 - | BACK
+X 317.8 105 200 21 C P7 14 #141210 1.3 0 - | MULTIPLE GIFTS
+X 571 105 200 21 R P5 14 #141210 1.3 0 - | STEP 3 / 5
+X 67 159 700 58 L OB 62.5 #141210 0 57.5 - | YOUR BATCH. 48 GIFTS.
+X 67 231 700 23 L P4 16 #141210 0 23.2 - | Names and status. Each updates as people act.
+B 67 282 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 298 567 20 L P6 16 #141210 0 20 - | Priya
+X 87 322 567 20 L P4 14 #141210 0 19.6 - | Holidays · Opened
+B 666 305.5 81 29 c=#e0dbd0 r=999
+X 678 309.5 59 21 L P6 14 #6e6459 0 0 - | Opened
+B 67 370 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 386 516 20 L P6 16 #141210 0 20 - | Marco
+X 87 410 516 20 L P4 14 #141210 0 19.6 - | Holidays · Not shared yet
+B 615 392 132 32 r=999 l=#b9b0a2/1.5
+X 628.5 397.5 107 21 L P6 14 #6e6459 0 0 - | Not shared yet
+B 67 458 700 76 c=#ffffff r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 474 568 20 L P6 16 #141210 0 20 - | Dana
+X 87 498 568 20 L P4 14 #141210 0 19.6 - | Holidays · Waiting for funding
+B 667 481.5 80 29 c=#ede0c7 r=999
+X 679 485.5 58 21 L P6 14 #734d1a 0 0 - | Waiting
+B 67 546 700 76 c=#ffedcc r=16 d=0,1.25,2.5,0,#14120f/0.1
+X 87 562 575 20 L P6 16 #141210 0 20 - | 2 gifts need a top-up
+X 87 586 575 20 L P4 14 #141210 0 19.6 - | Short by 0.00060 BTC in total. Top up by Jan 15 or they go back to you.
+B 674 569.5 73 29 c=#141210 r=14.5
+X 686 573.5 51 21 L P6 14 #ffffff 0 0 - | Top up
+B 67 778 700 70 c=#141210 r=35
+X 288 798 260 30 L P6 20 #ffffff 0 0 - | Export per-person values`;
+FIGGEN['W01cT']=`# h=1276
+X 92 120 406 60 L OB 62.5 #141210 0 60 - | YOUR BALANCE.
+X 92 192 304 21 L P5 14 #141210 1.3 0 - | TOTAL $1,033.50 · UPDATED JUST NOW
+B 92 402 650 85 c=#141210 r=20
+X 114.5 419.5 132 20 L P6 16 #fbf7ee 0 20 - | Protect your gift
+X 114.5 447 203 20 L P4 14 #fbf7ee 0 19.6 - | Add a backup way to sign in.
+B 578.5 424.5 140 40 c=#ffd000 r=999
+X 597.5 434.5 102 20 C P6 16 #141210 0 20 - | Add backup
+B 92 519 650 358 c=#e0d9c7 r=24 d=0,12.5,35,0,#000000/0.1
+X 112 539 59 21 L P5 14 #62594f 1.3 0 - | ASSETS
+B 112 572 610 87 c=#ffffff r=20 d=0,1.25,2.5,0,#14120f/0.1
+B 128 588 55 55 c=#f1ebdf r=15
+V 140.5 600.5 30 30 BTC #f7931a
+X 199 593 58 20 L P6 16 #141210 0 20 - | Bitcoin
+X 199 617 84 21 L P4 14 #62594f 0 0 - | 0.01245 BTC
+X 607 605.5 77 20 L P6 16 #141210 0 20 - | $1,033.50
+X 698 596.5 10 38 L P4 25 #62594f 0 0 - | ›
+B 112 671 610 87 c=#ffffff r=20 d=0,1.25,2.5,0,#14120f/0.1 o=0.7
+B 128 687 55 55 c=#f1ebdf r=15
+V 140.5 699.5 30 30 ETH #141210
+X 199 692.5 81 20 L P6 16 #141210 0 20 - | Ethereum
+X 199 716.5 120 20 L P4 14 #8a8077 0 19.6 - | Not available yet
+B 655 703 55 26 c=#e0dbd0 r=999
+X 667 707 33 18 L P4 12 #4d463e 0 0 - | Soon
+B 112 770 610 87 c=#ffffff r=20 d=0,1.25,2.5,0,#14120f/0.1 o=0.7
+B 128 786 55 55 c=#f1ebdf r=15
+V 140.5 798.5 30 30 SOL #141210
+X 199 791.5 59 20 L P6 16 #141210 0 20 - | Solana
+X 199 815.5 120 20 L P4 14 #8a8077 0 19.6 - | Not available yet
+B 655 802 55 26 c=#e0dbd0 r=999
+X 667 806 33 18 L P4 12 #4d463e 0 0 - | Soon
+X 92 893 650 20 C P4 14 #141210 0 19.6 - | Shows Bitcoin from gifts you’ve claimed. More assets later, Bitcoin only for now.
+B 92 233 650 105 c=#141210 r=20
+X 116 258 521 21 L P5 14 #d9d1c2 1.3 0 - | A GIFT FROM {{COMPANY_NAME}}
+X 116 283 521 30 L P6 20 #fbf7ee 0 0 - | Thank you for a great year, {{first_name}}.
+B 653 253 65 65 c=#ffd000 r=32.5
+X 661 270.5 51 30 L P6 20 #141210 0 0 - | Logo
+X 40 28 59 36 L P7 24 #141210 0 0 - | gifty
+B 754 26 40 40 c=#fbf7ee r=9999 d=0,6,16,-2,#000000/0.1
+B 766 40 16 2 c=#141210 r=999
+B 766 45 16 2 c=#141210 r=999
+B 766 50 16 2 c=#141210 r=999`;
