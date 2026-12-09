@@ -68,7 +68,7 @@
 /*__MENU__*/
 /*__FIG__*/
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
-  var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)';
+  var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)',CORP='Corporate gifting · concept, outside MVP (switch in drawer)';
   var REG={send:[
     {id:'S01a',name:'Choose your gift · on load',fn:s01a,group:SEND,node:'1646:817',next:'S01b'},
     {id:'S01b',name:'How much Bitcoin? · asset selected',fn:s01b,group:SEND,node:'1646:345'},
@@ -107,6 +107,13 @@
     {id:'S08z',name:'Can’t be delivered · take back',fn:figScreen('S08z'),group:SEND,node:'2282:728'},
     {id:'L02',name:'Lesson · wrong answer',fn:figScreen('L02'),group:SEND,node:'1840:714'},
     {id:'D01',name:'Delete my details · confirmation (sent gift)',fn:figScreen('D01'),group:SEND,node:'1646:1632'},
+    {id:'C01',name:'Who’s getting a gift?',fn:figScreen('C01'),group:CORP,node:'1646:3998',next:'C02'},
+    {id:'C02',name:'Connect your HR or payroll',fn:figScreen('C02'),group:CORP,node:'1646:4020',next:'C03'},
+    {id:'C03',name:'Review your team',fn:figScreen('C03'),group:CORP,node:'1646:4052',next:'C04'},
+    {id:'C04',name:'Set gift levels by title',fn:figScreen('C04'),group:CORP,node:'1646:4084',next:'C05'},
+    {id:'C05',name:'Review and fund the batch',fn:figScreen('C05'),group:CORP,node:'1646:4114',next:'C05b'},
+    {id:'C05b',name:'How should they arrive?',fn:figScreen('C05b'),group:CORP,node:'1646:4139',next:'C06'},
+    {id:'C06',name:'Batch status',fn:figScreen('C06'),group:CORP,node:'1646:4161'},
     {id:'S09b',name:'Every state a gift can be',fn:figScreen('S09b'),group:SEND,node:'1646:636'},
     {id:'S05B',name:'Send your gift · Path B',fn:figScreen('S05B'),next:'S06B',group:PB,node:'1646:1215'},
     {id:'S06B',name:'Fund your gift · Path B',fn:figScreen('S06B'),next:'S06c',group:PB,node:'1646:1234'},

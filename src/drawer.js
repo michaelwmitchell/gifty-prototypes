@@ -137,3 +137,15 @@ var STICKY_HDR=true;
   var __r3=render;render=function(){__r3();clear();setTimeout(setup,80)};
   window.__stickySetup=setup;
 })();
+
+/* corporate flow switch: "Send multiple gifts" -> C01 only when on (default off) */
+(function(){
+  try{state.corp=localStorage.getItem('gp_corp')==='1'?1:0}catch(e){state.corp=0}
+  var cb=document.getElementById('corp');
+  function sync(){if(!cb)return;[].forEach.call(cb.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',(+b.dataset.corp)===state.corp)})}
+  if(cb)cb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.corp=+b.dataset.corp;try{localStorage.setItem('gp_corp',state.corp?'1':'0')}catch(x){}sync()});
+  sync();
+  document.querySelector('.scr')&&0;
+  scr.addEventListener('click',function(e){var a=e.target.closest('[data-act="toast"]');if(!a||!state.corp)return;
+    if((a.dataset.id||'').indexOf('Sending to a team')===0){e.stopImmediatePropagation();go('send','C01',1)}},true);
+})();
