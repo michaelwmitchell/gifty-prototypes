@@ -1,0 +1,59 @@
+@@S09b
+# h=1143 nohdr
+X 28 78 334 88 L OB 44 #141210 0 44 - | EVERY STATE\nA GIFT CAN BE.
+X 28 178 334 21 L P4 14 #141210 0 0 - o=0.6 | Each one needs a card on the dashboard.
+B 28 223 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 237 150 18 L P6 12 #141210 0 0 - | Funding pending
+X 52 257 240 30 L P4 12 #62594f 0 15 - | Deposit resumes on load. Your dashboard shows the same progress.
+B 222 236 128 26 c=#ede0c7 r=999
+X 234 240 106 18 L P6 12 #734d1a 0 0 - | Funding pending
+B 28 305 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 317 150 18 L P6 12 #141210 0 0 - | Claiming
+X 52 339 240 30 L P4 12 #62594f 0 15 - | Recipient started the claim; balance not settled yet. Nothing for you to do.
+B 269 318 81 26 c=#ede0c7 r=999
+X 281 322 59 18 L P6 12 #734d1a 0 0 - | Claiming
+B 28 387 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 397 150 18 L P6 12 #141210 0 0 - | Abandoned
+X 52 421 240 30 L P4 12 #62594f 0 15 - | Signed in, never funded. Closes at 30 days if it stays unfunded.
+B 253 400 97 26 c=#e0dbd0 r=999
+X 265 404 75 18 L P6 12 #6e6459 0 0 - | Abandoned
+B 28 469 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 477 150 18 L P6 12 #141210 0 0 - | Dust
+X 52 503 240 30 L P4 12 #62594f 0 15 - | Below the minter’s 100 sat check fee. Never converts, cannot be recovered.
+B 298 482 52 26 c=#e0dbd0 r=999
+X 310 486 30 18 L P6 12 #6e6459 0 0 - | Dust
+B 28 551 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 557 150 18 L P6 12 #141210 0 0 - | Under-declared
+X 52 583 240 30 L P4 12 #62594f 0 15 - | Gift email is held until you top up. Claiming waits for the top-up.
+B 227 564 123 26 c=#ede0c7 r=999
+X 239 568 101 18 L P6 12 #734d1a 0 0 - | Under-declared
+B 28 633 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 637 150 18 L P6 12 #141210 0 0 - | Residual
+X 52 665 240 30 L P4 12 #62594f 0 15 - | Extra funds arrived beyond the declared amount. Recover them.
+B 273 646 77 26 c=#ede0c7 r=999
+X 285 650 55 18 L P6 12 #734d1a 0 0 - | Residual
+B 28 715 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 717 150 18 L P6 12 #141210 0 0 - | Recovered
+X 52 747 240 30 L P4 12 #62594f 0 15 - | Your gift has been recovered. Your funds are back in your own account.
+B 261 728 89 26 c=#d9efd6 r=999
+X 273 732 67 18 L P6 12 #1f5d2b 0 0 - | Recovered
+B 28 797 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 797 150 18 L P6 12 #141210 0 0 - | Self sent
+X 52 829 240 30 L P4 12 #62594f 0 15 - | Shared from your phone. No Gifty emails or reminders to Jamie.
+B 274 810 76 26 c=#e0dbd0 r=999
+X 286 814 54 18 L P6 12 #6e6459 0 0 - | Self sent
+B 28 879 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 877 150 18 L P6 12 #141210 0 0 - | Not shared yet
+X 52 911 240 30 L P4 12 #62594f 0 15 - | Funded, link not sent yet. Share it from the gift detail.
+B 257 892 93 28 r=999 l=#b9b0a2/1
+X 270 897 69 18 L P6 12 #6e6459 0 0 - | Not shared
+B 28 963 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 957 150 18 L P6 12 #141210 0 0 - | Delivered
+X 52 995 240 30 L P4 12 #62594f 0 15 - | Delivered to Jamie’s address. This shows here only; no email is sent.
+B 268 976 82 26 c=#e0dbd0 r=999
+X 280 980 60 18 L P6 12 #6e6459 0 0 - | Delivered
+B 28 1045 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 1037 150 18 L P6 12 #141210 0 0 - | Bounced
+X 52 1079 240 30 L P4 12 #62594f 0 15 - | Gifty’s email didn’t reach Jamie. The gift is unchanged. You get one email about it.
+B 272 1058 78 26 c=#f6d9d4 r=999
+X 284 1062 56 18 L P6 12 #a3331e 0 0 - | Bounced

@@ -33,7 +33,7 @@
     L=L.replace(/X 148 ([\d.]+) 154 17 L P4 12 #62594f 0 16\.8 - \| (0\.\d+ BTC · )/,function(m,y,t){return 'X '+(50+Math.ceil(RNG[cur].length*7.2)+14)+' '+y+' 200 17 L P4 12 #62594f 0 16.8 - | '+t});
     return {l:L,h:hits}}
   function genMerge(key){var D=FIGDATA[key],G=FIGGEN[key];if(!G||!D)return D;var old=(D.lines||'').split('\n'),hd=[],i=0;for(;i<old.length;i++){if(old[i].charAt(0)==='#'||old[i].indexOf('hdr')===0||/^P \d/.test(old[i]))hd.push(old[i]);else break}
-    var g=G.split('\n'),h=g[0],o=Object.assign({},D);var t=hd.length&&hd[0].charAt(0)==='#'?hd[0].replace(/ h=\d+/,'')+' '+h.slice(2):'# '+key+' '+h.slice(2);o.lines=[t].concat(hd.slice(1),g.slice(1)).join('\n');return o}
+    var g=G.split('\n'),h=g[0],o=Object.assign({},D);if(/nohdr/.test(h)){hd=hd.filter(function(q){return q.charAt(0)==='#'});h=h.replace(' nohdr','')}var t=hd.length&&hd[0].charAt(0)==='#'?hd[0].replace(/ h=\d+/,'')+' '+h.slice(2):'# '+key+' '+h.slice(2);o.lines=[t].concat(hd.slice(1),g.slice(1)).join('\n');return o}
   function figScreen(key){return function(){var D0=genMerge(key),rf=rngFix(D0.lines),D=Object.assign({},D0,{lines:rf.l,hits:(D0.hits||[]).concat(rf.h.map(function(q){return q.slice()}))}),lines=D.lines.split('\n'),o='',sy=0,sx=0,sh=0,sstack=null,sver=false,sc=null,h=844,btns=[],texts=[],barN=0,barT=0,cmax=0,hdr=null,i,t,tok,ln;
     for(i=0;i<lines.length;i++){ln=lines[i];if(!ln||ln.charAt(0)==='#'){if(ln.charAt(0)==='#'){var m=/ h=(\d+)/.exec(ln);if(m)h=+m[1]}continue}
       if(ln.charAt(0)==='S'&&ln.charAt(1)===' '){var sp=ln.split(' ');sstack=o;o='';sy=+sp[1];sh=+sp[2];sc=sp[3]==='c'?[+sp[4],+sp[5]]:null;continue}

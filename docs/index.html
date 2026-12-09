@@ -628,7 +628,7 @@ var FIGDATA={};
     L=L.replace(/X 148 ([\d.]+) 154 17 L P4 12 #62594f 0 16\.8 - \| (0\.\d+ BTC · )/,function(m,y,t){return 'X '+(50+Math.ceil(RNG[cur].length*7.2)+14)+' '+y+' 200 17 L P4 12 #62594f 0 16.8 - | '+t});
     return {l:L,h:hits}}
   function genMerge(key){var D=FIGDATA[key],G=FIGGEN[key];if(!G||!D)return D;var old=(D.lines||'').split('\n'),hd=[],i=0;for(;i<old.length;i++){if(old[i].charAt(0)==='#'||old[i].indexOf('hdr')===0||/^P \d/.test(old[i]))hd.push(old[i]);else break}
-    var g=G.split('\n'),h=g[0],o=Object.assign({},D);var t=hd.length&&hd[0].charAt(0)==='#'?hd[0].replace(/ h=\d+/,'')+' '+h.slice(2):'# '+key+' '+h.slice(2);o.lines=[t].concat(hd.slice(1),g.slice(1)).join('\n');return o}
+    var g=G.split('\n'),h=g[0],o=Object.assign({},D);if(/nohdr/.test(h)){hd=hd.filter(function(q){return q.charAt(0)==='#'});h=h.replace(' nohdr','')}var t=hd.length&&hd[0].charAt(0)==='#'?hd[0].replace(/ h=\d+/,'')+' '+h.slice(2):'# '+key+' '+h.slice(2);o.lines=[t].concat(hd.slice(1),g.slice(1)).join('\n');return o}
   function figScreen(key){return function(){var D0=genMerge(key),rf=rngFix(D0.lines),D=Object.assign({},D0,{lines:rf.l,hits:(D0.hits||[]).concat(rf.h.map(function(q){return q.slice()}))}),lines=D.lines.split('\n'),o='',sy=0,sx=0,sh=0,sstack=null,sver=false,sc=null,h=844,btns=[],texts=[],barN=0,barT=0,cmax=0,hdr=null,i,t,tok,ln;
     for(i=0;i<lines.length;i++){ln=lines[i];if(!ln||ln.charAt(0)==='#'){if(ln.charAt(0)==='#'){var m=/ h=(\d+)/.exec(ln);if(m)h=+m[1]}continue}
       if(ln.charAt(0)==='S'&&ln.charAt(1)===' '){var sp=ln.split(' ');sstack=o;o='';sy=+sp[1];sh=+sp[2];sc=sp[3]==='c'?[+sp[4],+sp[5]]:null;continue}
@@ -2199,6 +2199,130 @@ X 48 592 294 18 L P5 12 #62594f 1.1 0 - | EMAIL WHEN IT ARRIVES
 X 48 618 294 60 L P4 14 #141210 0 20.3 - | Get an email when your deposit arrives. Internet Identity shares your verified address, so there’s nothing to type.
 B 48 686 294 56 c=#141210 r=999
 X 48 702 294 24 C P6 16 #fbf7ee 0 0 - | Email me when it arrives`;
+FIGGEN['S07']=`# h=1062
+X 28 98 334 92 L OB 50 #141210 0 46 - | ON ITS\\nWAY.
+X 28 210 334 80 L P4 14 #141210 0 20.3 - | We’re wrapping your gift and sending it to Jamie. This can take about an hour, so feel free to close this page. We’ll email you when it lands, and again when Jamie opens it.
+B 28 310 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+V 44 322 40 48 Mini_card #f7931a
+X 96 328 89 18 L P5 12 #62594f 1.1 0 - | YOUR GIFT IS
+X 96 346 198 18 L P6 14 #141210 0 17.5 - | Bitcoin · $100 · 0.00120 BTC
+B 28 398 334 217 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+V 52 425 20 20 check-circle #3f7d58
+X 84 424 254 18 L P6 14 #141210 0 17.5 - | Seen on the network
+X 84 444 254 17 L P4 12 #62594f 0 16.8 - | 126,620 sat from your balance, 2 min ago
+B 52 470 286 1 c=#e4dccb
+V 52 489 20 20 clock #141210
+X 84 488 254 18 L P6 14 #141210 0 17.5 - | Confirming and converting
+X 84 508 254 17 L P4 12 #62594f 0 16.8 - | Confirming · 1 of 4
+B 52 534 286 1 c=#e4dccb
+B 52 553 20 20 r=9999 l=#8a8077/1.5 o=0.5
+X 84 552 254 18 L P6 14 #141210 0 17.5 - | Gift email sent to Jamie
+X 84 572 254 17 L P4 12 #62594f 0 16.8 - | Sent the moment it lands.
+B 28 631 334 283 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 651 294 18 L P5 12 #141210 0 0 - | SHARE THE MOMENT
+B 48 681 294 156 c=#141210 r=14
+X 68 701 45 27 L P7 18 #ffd000 0 0 - | gifty
+X 68 736 254 39 L OB 26 #ffffff 0 0 - | I JUST GIFTED BITCOIN.
+X 68 783 254 34 L P4 12 #ffffff 0 16.8 - | All it took was an email address.  app.giftylabs.io
+B 48 849 92.7 45 r=999 l=#141210/1.5
+X 67.8 862.5 55 18 L P6 12 #141210 0 0 - | Post to X
+B 148.7 849 92.7 45 r=999 l=#141210/1.5
+X 162.5 862.5 67 18 L P6 12 #141210 0 0 - | Instagram
+B 249.3 849 92.7 45 r=999 l=#141210/1.5
+X 280.2 862.5 33 18 L P6 12 #141210 0 0 - | More
+B 28 934 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 951 334 21 C P6 16 #fbf7ee 0 20.8 - | View your gifts`;
+FIGGEN['S07n']=`# h=1042
+X 28 98 334 92 L OB 50 #141210 0 46 - | ON ITS\\nWAY.
+X 28 210 334 60 L P4 14 #141210 0 20.3 - | We’re wrapping your gift and sending it to Jamie. This can take about an hour, so feel free to close this page.
+B 28 290 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+V 44 302 40 48 Mini_card #f7931a
+X 96 308 89 18 L P5 12 #62594f 1.1 0 - | YOUR GIFT IS
+X 96 326 198 18 L P6 14 #141210 0 17.5 - | Bitcoin · $100 · 0.00120 BTC
+B 28 378 334 217 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+V 52 405 20 20 check-circle #3f7d58
+X 84 404 254 18 L P6 14 #141210 0 17.5 - | Seen on the network
+X 84 424 254 17 L P4 12 #62594f 0 16.8 - | 126,620 sat from your balance, 2 min ago
+B 52 450 286 1 c=#e4dccb
+V 52 469 20 20 clock #141210
+X 84 468 254 18 L P6 14 #141210 0 17.5 - | Confirming and converting
+X 84 488 254 17 L P4 12 #62594f 0 16.8 - | Confirming · 1 of 4
+B 52 514 286 1 c=#e4dccb
+B 52 533 20 20 r=9999 l=#8a8077/1.5 o=0.5
+X 84 532 254 18 L P6 14 #141210 0 17.5 - | Gift email sent to Jamie
+X 84 552 254 17 L P4 12 #62594f 0 16.8 - | Sent the moment it lands.
+B 28 611 334 283 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 631 294 18 L P5 12 #141210 0 0 - | SHARE THE MOMENT
+B 48 661 294 156 c=#141210 r=14
+X 68 681 45 27 L P7 18 #ffd000 0 0 - | gifty
+X 68 716 254 39 L OB 26 #ffffff 0 0 - | I JUST GIFTED BITCOIN.
+X 68 763 254 34 L P4 12 #ffffff 0 16.8 - | All it took was an email address.  app.giftylabs.io
+B 48 829 92.7 45 r=999 l=#141210/1.5
+X 67.8 842.5 55 18 L P6 12 #141210 0 0 - | Post to X
+B 148.7 829 92.7 45 r=999 l=#141210/1.5
+X 162.5 842.5 67 18 L P6 12 #141210 0 0 - | Instagram
+B 249.3 829 92.7 45 r=999 l=#141210/1.5
+X 280.2 842.5 33 18 L P6 12 #141210 0 0 - | More
+B 28 914 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 931 334 21 C P6 16 #fbf7ee 0 20.8 - | View your gifts`;
+FIGGEN['S09b']=`# h=1143 nohdr
+X 28 78 334 88 L OB 44 #141210 0 44 - | EVERY STATE\\nA GIFT CAN BE.
+X 28 178 334 21 L P4 14 #141210 0 0 - o=0.6 | Each one needs a card on the dashboard.
+B 28 223 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 237 150 18 L P6 12 #141210 0 0 - | Funding pending
+X 52 257 240 30 L P4 12 #62594f 0 15 - | Deposit resumes on load. Your dashboard shows the same progress.
+B 222 236 128 26 c=#ede0c7 r=999
+X 234 240 106 18 L P6 12 #734d1a 0 0 - | Funding pending
+B 28 305 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 317 150 18 L P6 12 #141210 0 0 - | Claiming
+X 52 339 240 30 L P4 12 #62594f 0 15 - | Recipient started the claim; balance not settled yet. Nothing for you to do.
+B 269 318 81 26 c=#ede0c7 r=999
+X 281 322 59 18 L P6 12 #734d1a 0 0 - | Claiming
+B 28 387 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 397 150 18 L P6 12 #141210 0 0 - | Abandoned
+X 52 421 240 30 L P4 12 #62594f 0 15 - | Signed in, never funded. Closes at 30 days if it stays unfunded.
+B 253 400 97 26 c=#e0dbd0 r=999
+X 265 404 75 18 L P6 12 #6e6459 0 0 - | Abandoned
+B 28 469 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 477 150 18 L P6 12 #141210 0 0 - | Dust
+X 52 503 240 30 L P4 12 #62594f 0 15 - | Below the minter’s 100 sat check fee. Never converts, cannot be recovered.
+B 298 482 52 26 c=#e0dbd0 r=999
+X 310 486 30 18 L P6 12 #6e6459 0 0 - | Dust
+B 28 551 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 557 150 18 L P6 12 #141210 0 0 - | Under-declared
+X 52 583 240 30 L P4 12 #62594f 0 15 - | Gift email is held until you top up. Claiming waits for the top-up.
+B 227 564 123 26 c=#ede0c7 r=999
+X 239 568 101 18 L P6 12 #734d1a 0 0 - | Under-declared
+B 28 633 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 637 150 18 L P6 12 #141210 0 0 - | Residual
+X 52 665 240 30 L P4 12 #62594f 0 15 - | Extra funds arrived beyond the declared amount. Recover them.
+B 273 646 77 26 c=#ede0c7 r=999
+X 285 650 55 18 L P6 12 #734d1a 0 0 - | Residual
+B 28 715 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 717 150 18 L P6 12 #141210 0 0 - | Recovered
+X 52 747 240 30 L P4 12 #62594f 0 15 - | Your gift has been recovered. Your funds are back in your own account.
+B 261 728 89 26 c=#d9efd6 r=999
+X 273 732 67 18 L P6 12 #1f5d2b 0 0 - | Recovered
+B 28 797 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 797 150 18 L P6 12 #141210 0 0 - | Self sent
+X 52 829 240 30 L P4 12 #62594f 0 15 - | Shared from your phone. No Gifty emails or reminders to Jamie.
+B 274 810 76 26 c=#e0dbd0 r=999
+X 286 814 54 18 L P6 12 #6e6459 0 0 - | Self sent
+B 28 879 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 877 150 18 L P6 12 #141210 0 0 - | Not shared yet
+X 52 911 240 30 L P4 12 #62594f 0 15 - | Funded, link not sent yet. Share it from the gift detail.
+B 257 892 93 28 r=999 l=#b9b0a2/1
+X 270 897 69 18 L P6 12 #6e6459 0 0 - | Not shared
+B 28 963 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 957 150 18 L P6 12 #141210 0 0 - | Delivered
+X 52 995 240 30 L P4 12 #62594f 0 15 - | Delivered to Jamie’s address. This shows here only; no email is sent.
+B 268 976 82 26 c=#e0dbd0 r=999
+X 280 980 60 18 L P6 12 #6e6459 0 0 - | Delivered
+B 28 1045 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 1037 150 18 L P6 12 #141210 0 0 - | Bounced
+X 52 1079 240 30 L P4 12 #62594f 0 15 - | Gifty’s email didn’t reach Jamie. The gift is unchanged. You get one email about it.
+B 272 1058 78 26 c=#f6d9d4 r=999
+X 284 1062 56 18 L P6 12 #a3331e 0 0 - | Bounced`;
 /* generated by tools/corp_gen.py: corporate flow, concept (outside MVP and CO-003) */
 FIGDATA.C01={title:"MULTIPLE GIFTS",acts:{"Continue": "next"},lines:"# C01 h=853\nhdr STEP 1 / 5\nX 28 128 334 96 L OB 48 #141210 0 48 - | WHO\u2019S GETTING\\nA GIFT?\nX 28 236 334 60 L P4 14 #141210 0 20.3 - | Add your team once. Each person gets their own gift. You choose later whether Gifty emails them or you share the links.\nB 28 320 334 106 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 336 239 18 L P6 14 #141210 0 17.5 - | Connect your HR or payroll system\nX 44 358 239 34 L P4 12 #141210 0 16.8 - | Pull in names, titles and emails automatically\nB 295 361 51 23 c=#e0dbd0 r=999\nX 295 364 51 18 C P6 12 #4d463e 0 0 - | Best\nB 28 438 334 88 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 454 290 18 L P6 14 #141210 0 17.5 - | Upload a spreadsheet\nX 44 476 290 34 L P4 12 #141210 0 16.8 - | CSV with name, email and title. Template provided\nB 28 538 334 71 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 554 290 18 L P6 14 #141210 0 17.5 - | Add people one by one\nX 44 576 290 17 L P4 12 #141210 0 16.8 - | Good for a handful of gifts\nB 28 725 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1\nX 28 741 334 24 C P6 16 #fbf7ee 0 0 - | Continue"};
 FIGDATA.C02={title:"MULTIPLE GIFTS",acts:{"Connect": "next"},lines:"# C02 h=854\nhdr STEP 2 / 5\nX 28 128 334 96 L OB 48 #141210 0 48 - | CONNECT YOUR\\nPEOPLE SYSTEM.\nX 28 236 334 40 L P4 14 #141210 0 20.3 - | Sign in to your provider. We read only what we need to send gifts.\nB 28 300 334 50 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 316 220 18 L P6 14 #141210 0 17.5 - | Rippling\nB 277 312 69 26 c=#141210 r=999\nX 277 316 69 18 C P6 12 #fbf7ee 0 0 - | Connect\nB 28 362 334 50 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 378 220 18 L P6 14 #141210 0 17.5 - | Gusto\nB 277 374 69 26 c=#141210 r=999\nX 277 378 69 18 C P6 12 #fbf7ee 0 0 - | Connect\nB 28 424 334 50 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 440 220 18 L P6 14 #141210 0 17.5 - | ADP\nB 277 436 69 26 c=#141210 r=999\nX 277 440 69 18 C P6 12 #fbf7ee 0 0 - | Connect\nB 28 486 334 50 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 502 220 18 L P6 14 #141210 0 17.5 - | BambooHR\nB 277 498 69 26 c=#141210 r=999\nX 277 502 69 18 C P6 12 #fbf7ee 0 0 - | Connect\nB 28 548 334 50 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 564 220 18 L P6 14 #141210 0 17.5 - | Workday\nB 277 560 69 26 c=#141210 r=999\nX 277 564 69 18 C P6 12 #fbf7ee 0 0 - | Connect\nX 28 610 334 68 L P4 12 #62594f 0 16.8 - | We read name, title, department and email. Never salary or bank details. Gifty keeps a person\u2019s email only until their gift is opened, expires or closes. Don\u2019t see yours? Upload a spreadsheet instead."};
@@ -2207,6 +2331,8 @@ FIGDATA.C04={title:"MULTIPLE GIFTS",acts:{"Continue": "next"},lines:"# C04 h=858
 FIGDATA.C05={title:"MULTIPLE GIFTS",acts:{"Choose how to send": "next"},lines:"# C05 h=853\nhdr STEP 5 / 5\nX 28 128 334 96 L OB 48 #141210 0 48 - | REVIEW\\n48 GIFTS.\nX 28 236 334 60 L P4 14 #141210 0 20.3 - | Each gift opens only once it is fully funded. Nobody sees or is emailed about a gift before then.\nB 28 320 334 71 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 336 300 18 L P6 14 #141210 0 17.5 - | 48 gifts \u00b7 $6,300 in Bitcoin\nX 44 358 300 17 L P4 12 #141210 0 16.8 - | From \u201cAcme, Inc.\u201d \u00b7 Holidays\nB 28 403 334 71 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 419 230 18 L P6 14 #141210 0 17.5 - | Fees\nX 44 441 230 17 L P4 12 #141210 0 16.8 - | Shown live from the canister at funding\nB 298 427 48 23 c=#e0dbd0 r=999\nX 298 429 48 18 C P6 12 #4d463e 0 0 - | Live\nB 28 486 334 80 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 502 215 18 L P6 14 #141210 0 17.5 - | Accounting export\nX 44 524 215 34 L P4 12 #141210 0 16.8 - | CSV, QuickBooks or Xero \u00b7 Per-person value at funding\nB 291 513 55 26 c=#141210 r=999\nX 291 517 55 18 C P6 12 #fbf7ee 0 0 - | Set up\nX 28 578 334 51 L P4 12 #62594f 0 16.8 - | Gifts to employees are usually treated as taxable pay. Your payroll team reports them; Gifty gives you a per-person export.\nB 28 725 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1\nX 28 741 334 24 C P6 16 #fbf7ee 0 0 - | Choose how to send"};
 FIGDATA.C05b={title:"MULTIPLE GIFTS",acts:{"Fund 48 gifts": "next"},lines:"# C05b h=851\nhdr STEP 5 / 5\nX 28 128 334 96 L OB 48 #141210 0 48 - | HOW SHOULD\\nTHEY ARRIVE?\nX 28 236 334 60 L P4 14 #141210 0 20.3 - | Pick before you pay. You can change from sharing yourself to Gifty later, until a gift is opened.\nB 28 320 334 88 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 336 215 18 L P6 14 #141210 0 17.5 - | Send these gifts through Gifty\nX 44 358 215 34 L P4 12 #141210 0 16.8 - | Gifty emails each person. Skips anyone who opted out.\nB 288 352 58 23 c=#e0dbd0 r=999\nX 288 355 58 18 C P6 12 #4d463e 0 0 - | Email\nB 28 420 334 88 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 436 290 18 L P6 14 #141210 0 17.5 - | Share the links yourself\nX 44 458 290 34 L P4 12 #141210 0 16.8 - | Get a list of links. Gifty sends no email and no reminders.\nB 28 520 334 107 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 536 302 54 L P4 12 #141210 0 16.8 - | I ask Gifty to email these gift links, including my messages, to each person on my behalf.\nX 44 594 302 17 L P4 12 #62594f 0 16.8 - | Tick to confirm. Needed for the Gifty route.\nB 28 723 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1\nX 28 739 334 24 C P6 16 #fbf7ee 0 0 - | Fund 48 gifts"};
 FIGDATA.C06={title:"MULTIPLE GIFTS",acts:{"Export per-person values": "toast:Per-person export (concept)"},lines:"# C06 h=844\nhdr\nX 28 128 334 96 L OB 48 #141210 0 48 - | YOUR BATCH.\\n48 GIFTS.\nX 28 236 334 20 L P4 14 #141210 0 20.3 - | Names and status. Each updates as people act.\nB 28 276 334 63 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 292 200 18 L P6 14 #141210 0 17.5 - | Priya\nX 44 314 200 17 L P4 12 #141210 0 16.8 - | Holidays \u00b7 Opened\nB 273 296 73 23 c=#e0dbd0 r=999\nX 273 298 73 18 C P6 12 #4d463e 0 0 - | Opened\nB 28 351 334 63 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 367 160 18 L P6 14 #141210 0 17.5 - | Marco\nX 44 389 160 17 L P4 12 #141210 0 16.8 - | Holidays \u00b7 Not shared yet\nB 229 371 117 23 c=#e0dbd0 r=999\nX 229 373 117 18 C P6 12 #4d463e 0 0 - | Not shared yet\nB 28 426 334 63 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 442 200 18 L P6 14 #141210 0 17.5 - | Dana\nX 44 464 200 17 L P4 12 #141210 0 16.8 - | Holidays \u00b7 Waiting for funding\nB 274 446 72 23 c=#e0dbd0 r=999\nX 274 448 72 18 C P6 12 #4d463e 0 0 - | Waiting\nB 28 501 334 80 c=#ffedc7 r=16 d=0,6,16,-2,#000000/0.1\nX 44 513 232 18 L P6 14 #141210 0 17.5 - | 2 gifts need a top-up\nX 44 535 215 34 L P4 12 #141210 0 16.8 - | Short by 0.00060 BTC in total. Top up by Jan 15 or they go back to you.\nB 288 528 58 26 c=#141210 r=999\nX 288 532 58 18 C P6 12 #fbf7ee 0 0 - | Top up\nB 28 713 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1\nX 28 729 334 24 C P6 16 #fbf7ee 0 0 - | Export per-person values"};
+/* hit-area fixes after Dec 9 refresh (run after all screens are defined) */
+(function(){[['S07',849],['S07n',829]].forEach(function(a){var d=FIGDATA[a[0]];if(!d)return;var m='toast:Opens a ready-to-post note. No names or amounts.';d.hits=[[48,a[1],93,45,m],[149,a[1],93,45,m],[249,a[1],93,45,'toast:Opens your share options.']]})})();
 
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)',CORP='Corporate gifting · concept, outside MVP (switch in drawer)';

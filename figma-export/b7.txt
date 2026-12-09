@@ -1,0 +1,68 @@
+@@S07
+# h=1062
+X 28 98 334 92 L OB 50 #141210 0 46 - | ON ITS\nWAY.
+X 28 210 334 80 L P4 14 #141210 0 20.3 - | We’re wrapping your gift and sending it to Jamie. This can take about an hour, so feel free to close this page. We’ll email you when it lands, and again when Jamie opens it.
+B 28 310 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+V 44 322 40 48 Mini_card #f7931a
+X 96 328 89 18 L P5 12 #62594f 1.1 0 - | YOUR GIFT IS
+X 96 346 198 18 L P6 14 #141210 0 17.5 - | Bitcoin · $100 · 0.00120 BTC
+B 28 398 334 217 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+V 52 425 20 20 check-circle #3f7d58
+X 84 424 254 18 L P6 14 #141210 0 17.5 - | Seen on the network
+X 84 444 254 17 L P4 12 #62594f 0 16.8 - | 126,620 sat from your balance, 2 min ago
+B 52 470 286 1 c=#e4dccb
+V 52 489 20 20 clock #141210
+X 84 488 254 18 L P6 14 #141210 0 17.5 - | Confirming and converting
+X 84 508 254 17 L P4 12 #62594f 0 16.8 - | Confirming · 1 of 4
+B 52 534 286 1 c=#e4dccb
+B 52 553 20 20 r=9999 l=#8a8077/1.5 o=0.5
+X 84 552 254 18 L P6 14 #141210 0 17.5 - | Gift email sent to Jamie
+X 84 572 254 17 L P4 12 #62594f 0 16.8 - | Sent the moment it lands.
+B 28 631 334 283 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 651 294 18 L P5 12 #141210 0 0 - | SHARE THE MOMENT
+B 48 681 294 156 c=#141210 r=14
+X 68 701 45 27 L P7 18 #ffd000 0 0 - | gifty
+X 68 736 254 39 L OB 26 #ffffff 0 0 - | I JUST GIFTED BITCOIN.
+X 68 783 254 34 L P4 12 #ffffff 0 16.8 - | All it took was an email address.  app.giftylabs.io
+B 48 849 92.7 45 r=999 l=#141210/1.5
+X 67.8 862.5 55 18 L P6 12 #141210 0 0 - | Post to X
+B 148.7 849 92.7 45 r=999 l=#141210/1.5
+X 162.5 862.5 67 18 L P6 12 #141210 0 0 - | Instagram
+B 249.3 849 92.7 45 r=999 l=#141210/1.5
+X 280.2 862.5 33 18 L P6 12 #141210 0 0 - | More
+B 28 934 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 951 334 21 C P6 16 #fbf7ee 0 20.8 - | View your gifts
+@@S07n
+# h=1042
+X 28 98 334 92 L OB 50 #141210 0 46 - | ON ITS\nWAY.
+X 28 210 334 60 L P4 14 #141210 0 20.3 - | We’re wrapping your gift and sending it to Jamie. This can take about an hour, so feel free to close this page.
+B 28 290 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+V 44 302 40 48 Mini_card #f7931a
+X 96 308 89 18 L P5 12 #62594f 1.1 0 - | YOUR GIFT IS
+X 96 326 198 18 L P6 14 #141210 0 17.5 - | Bitcoin · $100 · 0.00120 BTC
+B 28 378 334 217 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+V 52 405 20 20 check-circle #3f7d58
+X 84 404 254 18 L P6 14 #141210 0 17.5 - | Seen on the network
+X 84 424 254 17 L P4 12 #62594f 0 16.8 - | 126,620 sat from your balance, 2 min ago
+B 52 450 286 1 c=#e4dccb
+V 52 469 20 20 clock #141210
+X 84 468 254 18 L P6 14 #141210 0 17.5 - | Confirming and converting
+X 84 488 254 17 L P4 12 #62594f 0 16.8 - | Confirming · 1 of 4
+B 52 514 286 1 c=#e4dccb
+B 52 533 20 20 r=9999 l=#8a8077/1.5 o=0.5
+X 84 532 254 18 L P6 14 #141210 0 17.5 - | Gift email sent to Jamie
+X 84 552 254 17 L P4 12 #62594f 0 16.8 - | Sent the moment it lands.
+B 28 611 334 283 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 631 294 18 L P5 12 #141210 0 0 - | SHARE THE MOMENT
+B 48 661 294 156 c=#141210 r=14
+X 68 681 45 27 L P7 18 #ffd000 0 0 - | gifty
+X 68 716 254 39 L OB 26 #ffffff 0 0 - | I JUST GIFTED BITCOIN.
+X 68 763 254 34 L P4 12 #ffffff 0 16.8 - | All it took was an email address.  app.giftylabs.io
+B 48 829 92.7 45 r=999 l=#141210/1.5
+X 67.8 842.5 55 18 L P6 12 #141210 0 0 - | Post to X
+B 148.7 829 92.7 45 r=999 l=#141210/1.5
+X 162.5 842.5 67 18 L P6 12 #141210 0 0 - | Instagram
+B 249.3 829 92.7 45 r=999 l=#141210/1.5
+X 280.2 842.5 33 18 L P6 12 #141210 0 0 - | More
+B 28 914 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 931 334 21 C P6 16 #fbf7ee 0 20.8 - | View your gifts
