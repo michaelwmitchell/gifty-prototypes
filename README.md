@@ -22,3 +22,9 @@ Single self-contained HTML (`dist/index.html`) built by `python3 build.py` from 
 
 ## Publish
 `python3 build.py`, check with Playwright, `/home/claude/syncrepo.sh "message"`, then publish `dist/index.html`.
+
+## Notes
+- Bottom-sheet screens (T01-T05, L01, L02, D01, D02) are built by `sheet()` at the bottom of `src/hitfix.js` from a base screen plus sheet numbers.
+- `W01c` (corporate branded message) is derived from the generated W01 in `src/hitfix.js`.
+- Icon names the renderer knows are in `src/fig.js` (`BTC`, `chevd`, `arrne`, `caret-left`, `play`, `tick`, ...). Add new ones there.
+- Test: `node scan.js` style Playwright scan across screens and breakpoints should print `[]`.
