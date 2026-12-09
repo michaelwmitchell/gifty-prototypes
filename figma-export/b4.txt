@@ -1,0 +1,64 @@
+@@R06
+# h=929
+B 0 0 390 540 c=#5b4a3a
+B 0 0 390 540 g=#14120f/0.3@0,#14120f/0.2@0.4,#14120f/0.9@1
+X 28 262 274 18 L P5 12 #fbf7ee 1.1 0 - | FOR YOUR BIRTHDAY · FROM UNCLE CHIP
+X 28 284 334 156 L OB 56 #fbf7ee 0 51.5 - | HAPPY\nBIRTHDAY,\nJAMIE!
+X 28 448 334 24 L P4 16 #fbf7ee 0 0 - | 0.00120 BTC is now in {P6 16 #fbf7ee}your balance{P4 16 #fbf7ee}.
+B 28 224 83 26 c=#ffd000 r=999
+X 40 228 61 18 L P6 12 #141210 1.1 0 - | Claimed
+B 28 560 334 148 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 586 286 18 L P5 12 #62594f 1.1 0 - | BALANCE TO DATE
+X 52 608 171 60 L P7 40 #141210 0 0 - | ≈$112.00
+X 52 666 275 17 L P4 12 #62594f 0 16.8 - | 0.00120 BTC · Up ≈$12 since Uncle Chip sent it
+B 28 728 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 745 334 21 C P6 16 #fbf7ee 0 20.8 - | Go to your balance
+B 28 796 334 56 r=999 l=#141210/1.5
+X 28 813 334 21 C P6 16 #141210 0 20.8 - | Re-gift
+X 28 880 334 21 C P6 14 #141210 0 0 - | Delete my details
+X 229 639 27 18 L P6 12 #141210 0 0 - | USD
+@@A01
+# h=872
+X 28 130 334 18 L P5 12 #141210 1.1 0 - | YOUR BALANCE
+X 28 164 334 138 L OB 50 #141210 0 46 - | SEND TO\nANOTHER\nACCOUNT.
+X 28 318 334 40 L P4 14 #141210 0 20.3 - | Send your balance as ckBTC to another Internet Computer account, such as Oisy.
+B 28 374 334 107 c=#fbf7ee r=24
+X 48 390 294 18 L P5 12 #62594f 1.1 0 - | ACCOUNT
+B 48 416 294 49 c=#ffffff r=14 l=#ccc4b8/1
+X 65 429 260 23 L P4 16 #62594f 0 23.2 - | Paste an account
+B 28 497 334 109 c=#fbf7ee r=24
+X 48 513 294 18 L P5 12 #62594f 1.1 0 - | AMOUNT
+X 48 539 294 23 L P6 18 #141210 0 22.5 - | All of it · 255,390 sat
+X 48 570 294 20 L P4 14 #62594f 0 20.3 - | ≈$112.00
+B 28 622 334 97 c=#fbf7ee r=24
+X 52 642 27 20 L P4 14 #62594f 0 20.3 - | Fee
+X 295 643 43 18 R P6 14 #141210 0 17.5 - | 10 sat
+B 52 670 286 1 c=#e4dccb
+X 52 679 80 20 L P4 14 #62594f 0 20.3 - | Total taken
+X 253 680 85 18 R P6 14 #141210 0 17.5 - | 255,400 sat
+B 28 735 334 56 c=#141210 r=999
+X 28 751 334 24 C P6 16 #fbf7ee 0 0 - | Send
+X 28 807 334 34 C P4 12 #141210 0 16.8 - | No minimum. It stays ckBTC and doesn’t go to a Bitcoin address. Check the account: sends can’t be reversed.
+@@A02
+# h=925
+X 28 130 334 18 L P5 12 #141210 1.1 0 - | YOUR BALANCE
+X 28 164 334 138 L OB 50 #141210 0 46 - | SEND TO\nANOTHER\nACCOUNT.
+X 28 318 334 40 L P4 14 #141210 0 20.3 - | Send your balance as ckBTC to another Internet Computer account, such as Oisy.
+B 28 374 334 155 c=#fbf7ee r=24
+X 48 390 294 18 L P5 12 #62594f 1.1 0 - | ACCOUNT
+B 48 416 294 49 c=#ffffff r=14 l=#ccc4b8/1
+X 65 429 260 23 L P4 16 #62594f 0 23.2 - | not-an-account
+X 48 473 294 40 L P4 14 #a3331e 0 20.3 - | That isn’t a valid account. Check it and try again.
+B 28 545 334 109 c=#fbf7ee r=24
+X 48 561 294 18 L P5 12 #62594f 1.1 0 - | AMOUNT
+X 48 587 294 23 L P6 18 #141210 0 22.5 - | All of it · 255,390 sat
+X 48 618 294 20 L P4 14 #62594f 0 20.3 - | ≈$112.00
+B 28 670 334 97 c=#fbf7ee r=24
+X 52 690 27 20 L P4 14 #62594f 0 20.3 - | Fee
+X 295 691 43 18 R P6 14 #141210 0 17.5 - | 10 sat
+B 52 718 286 1 c=#e4dccb
+X 52 727 80 20 L P4 14 #62594f 0 20.3 - | Total taken
+X 253 728 85 18 R P6 14 #141210 0 17.5 - | 255,400 sat
+B 28 783 334 56 c=#141210 r=999
+X 28 799 334 24 C P6 16 #fbf7ee 0 0 - | Send
+X 28 855 334 34 C P4 12 #141210 0 16.8 - | No minimum. It stays ckBTC and doesn’t go to a Bitcoin address. Check the account: sends can’t be reversed.

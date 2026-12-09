@@ -1,0 +1,48 @@
+@@A03
+# h=914
+X 28 130 334 18 L P5 12 #141210 1.1 0 - | YOUR BALANCE
+X 28 164 334 138 L OB 50 #141210 0 46 - | SEND TO\nANOTHER\nACCOUNT.
+X 28 318 334 63 L P4 14 #141210 0 20.3 - | Your balance is the same as or less than the fee, so there’s nothing to send. Add more Bitcoin to {P6 14 #141210}your balance{P4 14 #141210} first.
+B 28 397 334 107 c=#fbf7ee r=24
+X 48 413 294 18 L P5 12 #62594f 1.1 0 - | ACCOUNT
+B 48 439 294 49 c=#ffffff r=14 l=#ccc4b8/1
+X 65 452 260 23 L P4 16 #62594f 0 23.2 - | Paste an account
+B 28 520 334 109 c=#fbf7ee r=24
+X 48 536 294 18 L P5 12 #62594f 1.1 0 - | AMOUNT
+X 48 562 294 23 L P6 18 #141210 0 22.5 - | Nothing to send
+X 48 593 294 20 L P4 14 #62594f 0 20.3 - | Your balance is 8 sat
+B 28 645 334 97 c=#fbf7ee r=24
+X 52 665 27 20 L P4 14 #62594f 0 20.3 - | Fee
+X 295 666 43 18 R P6 14 #141210 0 17.5 - | 10 sat
+B 52 693 286 1 c=#e4dccb
+X 52 702 60 20 L P4 14 #62594f 0 20.3 - | Balance
+X 301 703 37 18 R P6 14 #141210 0 17.5 - | 8 sat
+B 28 758 334 56 c=#141210 r=999
+X 28 774 334 24 C P6 16 #fbf7ee 0 0 - | Send
+X 28 830 334 34 C P4 12 #141210 0 16.8 - | No minimum. It stays ckBTC and doesn’t go to a Bitcoin address. Check the account: sends can’t be reversed.
+@@A04
+# h=884
+X 28 130 334 18 L P5 12 #141210 1.1 0 - | YOUR BALANCE
+X 28 164 334 46 L OB 50 #141210 0 46 - | SENDING.
+X 28 226 334 40 L P4 14 #141210 0 20.3 - | Sending 255,390 sat to the account. This takes a few seconds. Please keep this page open.
+@@A05
+# h=882
+X 28 130 334 18 L P5 12 #141210 1.1 0 - | YOUR BALANCE
+X 28 164 334 46 L OB 50 #141210 0 46 - | SENT.
+X 28 226 334 40 L P4 14 #141210 0 20.3 - | 255,390 sat is on its way to the account. Fee 10 sat. Total taken 255,400 sat.
+B 28 282 334 56 c=#141210 r=999
+X 28 298 334 24 C P6 16 #fbf7ee 0 0 - | Back to your balance
+@@M04n
+# h=844
+X 28 88 334 92 L OB 50 #141210 0 46 - | REPORT AN\nISSUE.
+X 28 196 334 69 L P4 16 #141210 0 23.2 - | Tell us what went wrong and we’ll look into it. We’ll never ask for a recovery phrase or passcode, so don’t send one.
+B 28 281 334 162 c=#fbf7ee r=24
+X 48 297 294 18 L P5 12 #62594f 1.1 0 - | WE’LL ADD, SO WE CAN FIND IT
+X 48 323 294 20 L P4 14 #141210 0 20.3 - | Gift reference · GFT-4821
+X 48 351 294 20 L P4 14 #141210 0 20.3 - | Screen · Your gift
+X 48 379 294 20 L P4 14 #141210 0 20.3 - | Time · Dec 2, 2026 · 9:41 AM
+X 48 407 294 20 L P4 14 #141210 0 20.3 - | App version · 0.9.0
+B 28 459 334 56 c=#141210 r=999
+X 28 475 334 24 C P6 16 #fbf7ee 0 0 - | Email support@giftylabs.io
+B 28 531 334 58 r=999 l=#141210/1
+X 29 548 332 24 C P6 16 #141210 0 0 - | Copy address
