@@ -2578,6 +2578,39 @@ var FLOAT_CTA=true;
   if(fb)fb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.fl=+b.dataset.fl;try{localStorage.setItem('gp_float',state.fl?'1':'0')}catch(x){}sync();setup()});
   sync();
 })();
+
+/* sticky, squishing mobile header: logo + menu (+ back row, progress bars when present) stay on screen */
+var STICKY_HDR=true;
+(function(){
+  var els=[],strip=null,raf=0,KMIN=.78;
+  function clear(){els.forEach(function(o){o.e.style.transform='';o.e.style.zIndex='';o.e.style.transformOrigin=''});els=[];if(strip){strip.remove();strip=null}}
+  function setup(){
+    clear();if(!STICKY_HDR||!isNarrow())return;
+    var scr=document.querySelector('.scr');if(!scr)return;
+    var bg=getComputedStyle(scr).backgroundColor;if(!/rgb/.test(bg)||/rgba\(.*,\s*0\)/.test(bg))return;
+    var sr=scr.getBoundingClientRect(),bot=0;
+    [].slice.call(scr.children).forEach(function(e){
+      if(getComputedStyle(e).position!=='absolute')return;
+      var r=e.getBoundingClientRect(),t=(r.top-sr.top)/SC,b=(r.bottom-sr.top)/SC,l=(r.left-sr.left)/SC;
+      if(t<-2||b>128||r.height/SC>60||(r.width/SC>340&&r.height/SC>40))return;
+      els.push({e:e,l:l,t:t});bot=Math.max(bot,b)});
+    if(!els.length)return;
+    strip=document.createElement('div');
+    strip.style.cssText='position:absolute;left:0;top:0;width:100%;height:'+(bot+8)+'px;background:'+bg+';pointer-events:none';
+    scr.insertBefore(strip,scr.firstChild);
+    els.push({e:strip,l:0,t:0,strip:1,h:bot+8});
+    els.forEach(function(o){o.e.style.zIndex=o.strip?30:31;o.e.style.transformOrigin='0 0'});
+    place()}
+  function place(){raf=0;if(!els.length)return;
+    var sy=Math.max(0,window.scrollY),k=1-(1-KMIN)*Math.min(1,sy/80);
+    els.forEach(function(o){
+      if(o.strip){o.e.style.transform='translateY('+(sy/SC)+'px)';o.e.style.height=(o.h-8)*k+8+'px';return}
+      o.e.style.transform='translate('+(o.l*(k-1))+'px,'+(o.t*(k-1)+sy/SC)+'px) scale('+k+')'})}
+  function sched(){if(!raf)raf=requestAnimationFrame(place)}
+  window.addEventListener('scroll',sched,{passive:true});window.addEventListener('resize',function(){setup()});
+  var __r3=render;render=function(){__r3();clear();setTimeout(setup,80)};
+  window.__stickySetup=setup;
+})();
   document.getElementById('replay').onclick=function(){if(!momentNow()){mm.textContent='Celebrations play on S03 (pick an occasion), R02 and R03.';return}play()};
   document.getElementById('look').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(!b)return;look=b.dataset.l;[].forEach.call(document.querySelectorAll('#look button'),function(x){x.setAttribute('aria-pressed',x.dataset.l===look)});if(momentNow())play()});
   var rmb=document.getElementById('redmo');rmb.setAttribute('aria-pressed',!!reduce);
