@@ -165,7 +165,7 @@
     {id:'R08',name:'Your gifts · Received',fn:function(){if(WIDE)return ledgerWide('R',state.r8f||'All');FIGDATA.R08=buildR08(state.r8f||'All');return figScreen('R08')()},group:BAL,node:'1646:3393'}]};
   REG.menu=[
     {id:'M01',name:'Settings',fn:function(){return m01()},group:MENU,node:'2502:824'},{id:'M01b',name:'Settings · updates off · no email on file',fn:function(){return m01('b')},group:MENU,node:'2696:1037'},{id:'M01r',name:'Settings · recipient',fn:function(){return m01('r')},group:MENU,node:'2516:876'},{id:'M02',name:'Privacy',fn:m02,group:MENU,node:''},{id:'M03',name:'Terms of service',fn:m03,group:MENU,node:''},
-    {id:'M04n',name:'Report an issue · new',fn:figScreen('M04n'),group:MENU,node:'1657:416'},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:''}];
+    {id:'M04n',name:'Report an issue',fn:m04,group:MENU,node:'2504:821',next:'M04b'},{id:'M04b',name:'Report sent',fn:m04b,group:MENU,node:'',next:'R08'},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'2504:933',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:'2504:915'},{id:'M05b',name:'Signed out',fn:m05b,group:MENU,node:'3349:1123',next:'M05'}];
   REG.recv.forEach(function(e){if(e.id==='W01')e.fn=figScreen('W01')});
   REG.send.concat(REG.recv,REG.menu).forEach(function(e){if(!e.fn)e.tag='to build'});
   /* ---- per-occasion copy: note text follows Behrad's backend examples (Figma 3267:41164); Holiday + Christmas lines are placeholders, not in Figma ---- */
@@ -252,7 +252,7 @@
     else if(k==='restart')restart();
     else if(k==='tog'){var kk=a.dataset.v,tgt=(kk==='shot'||kk==='ctx')?(state.rep=state.rep||{k:0,sev:1,shot:0,ctx:1,gift:0}):sett();tgt[kk]=tgt[kk]?0:1;var ys=window.scrollY;render();window.scrollTo(0,ys)}
     else if(k==='sec'){state.open=state.open||{};var p=a.dataset.p,v=+a.dataset.v;state.open[p]=state.open[p]===v?-1:v;var ys2=window.scrollY;render();window.scrollTo(0,ys2)}
-    else if(k==='signout'||k==='signin'){toast('This is a prototype, so nothing was signed in or out.');if(k==='signin')go('recv','R08',1)}
+    else if(k==='signout')go('menu','M05b',1);else if(k==='signin'){toast('This is a prototype, so nothing was signed in.');go('recv','R08',1)}
     else if(k==='chkdel'){state.del=state.del||{ok:0};state.del.ok=state.del.ok?0:1;var yd=window.scrollY;render();window.scrollTo(0,yd)}
     else if(k==='gomenu')go('menu',a.dataset.id,1);
     else if(k==='doc')toast('The full document opens in the real app.');
