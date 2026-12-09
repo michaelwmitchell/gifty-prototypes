@@ -15,6 +15,8 @@
     else if(name==='arrne')s='<svg viewBox="0 0 24 24" width="100%" height="100%"><circle cx="12" cy="12" r="11" fill="none" stroke="'+(c||IN)+'" stroke-width="1.6"/><path d="M8.5 15.5l7-7M9.5 8.5h6v6" fill="none" stroke="'+(c||IN)+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     else if(name==='tick')s='<svg viewBox="0 0 20 20" width="100%" height="100%"><path d="M4.5 10.5l3.8 3.8 7.2-8.6" fill="none" stroke="'+(c||IN)+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     else if(name==='caret-left')s='<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M15 5l-7 7 7 7" fill="none" stroke="'+(c||IN)+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    else if(/^ETH/.test(name))s=ETHG;
+    else if(/^SOL/.test(name))s='<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M5 6.5h15l-2.5 3H2.5zM5 14.5h15l-2.5 3H2.5zM2.5 10.5h15l2.5 3H5z" fill="#8a5cf0"/></svg>';
     else if(name==='chevd')s='<svg viewBox="0 0 12 12" width="100%" height="100%"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="'+(c||IN)+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     else if(/close/.test(name))s='<svg viewBox="0 0 20 20" width="100%" height="100%"><path d="M5 5l10 10M15 5L5 15" stroke="'+(c||IN)+'" stroke-width="2" stroke-linecap="round"/></svg>';
     else if(/^lock/.test(name))s='<svg viewBox="0 0 16 16" width="100%" height="100%"><rect x="3.2" y="7" width="9.6" height="7" rx="2" fill="none" stroke="'+(c||IN)+'" stroke-width="1.4"/><path d="M5.3 7V5.2a2.7 2.7 0 015.4 0V7" fill="none" stroke="'+(c||IN)+'" stroke-width="1.4"/></svg>';
