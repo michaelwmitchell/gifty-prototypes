@@ -1,22 +1,23 @@
 /* ===== screens added from the Nov 30 design lock page ===== */
 function S06X(d,note){
-  var row=function(y,l,v,vy){return tx(52,y+d,l,{f:5,s:10,ls:1.2,c:MU,w:160})+tx(338,vy+d,v,{f:6,s:13,w:160,a:'r'})};
-  var pill=function(x,w,label){return box(x,500+d,w,44,{bg:CR,r:22,sh:SH2,led:1,attr:'data-act="copy"'})+tx(x+w/2,515+d,label,{f:6,s:10,ls:1.2,w:w,a:'c',np:1})};
+  var m14=function(x,y,w,lines){return '<div class="t" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;font-family:\'JetBrains Mono\',monospace;font-weight:500;font-size:14px;line-height:24px;color:'+IN+'">'+lines.join('<br>')+'</div>'};
+  var row=function(y,l,v){return tx(48,y+d,l,{f:4,s:14,c:MU,w:190})+tx(342,y+d,v,{f:6,s:14,w:160,a:'r'})};
+  var pill=function(x,w,label){return box(x,526+d,w,44,{bg:CR,r:22,sh:SH2,led:1,attr:'data-act="copy"'})+tx(x+w/2,541+d,label,{f:6,s:12,ls:1.1,w:w,a:'c',np:1})};
   var nc=note?box(28,244,334,131,{bg:CR,r:26,sh:SH1,led:1})+tx(52,268,'YOUR NOTE',{f:5,s:10,ls:1.2,c:MU,w:160})+tx(52,291,'Your message is on the device where you made this gift. Use <b>Continue on your phone</b> there to bring it here.',{s:15,lh:20,w:286,wrap:1}):'';
-  var capY=note?794:640+(d?0:7),capH=58;
-  return {h:844+d,html:logo()+hrow(0,'FUND THIS GIFT','')
-   +tx(28,128,'WAITING FOR YOUR BITCOIN',{f:5,s:10,ls:1.4,w:334})+tx(28,148,'126,620 sat',{f:6,s:38,lh:46,w:334})
-   +tx(28,200,'Send exactly this: 0.00126620 BTC. Bitcoin only.',{s:12,w:334,wrap:1})
-   +tx(28,222,'A short send holds the gift email until you top up.',{s:11,lh:17,op:.65,w:334,wrap:1})+nc
-   +box(28,244+d,334,116,{bg:CR,r:24,sh:SH1,led:1})+row(268,'GIFT TO JAMIE','120,500 sat',264)+box(52,288+d,286,1,{bg:DV})
-   +row(302,'PROCESSING FEE','6,000 sat',298)+box(52,322+d,286,1,{bg:DV})+row(336,'DEPOSIT FEES','120 sat',332)
-   +box(28,376+d,334,104,{bg:CR,r:24,sh:SH1,led:1})+tx(52,400+d,'DEPOSIT ADDRESS',{f:5,s:10,ls:1.2,c:MU,w:286})
-   +mono(52,422+d,286,['bc1q 8f2k 9x0v 4mzp 7wq3','h5rt e2ly n6cu d8sa jk4t'])
+  var capY=674+d,capH=58;
+  return {h:864+d,html:logo()+hrow(0,'FUND THIS GIFT','')
+   +tx(28,128,'WAITING FOR YOUR BITCOIN',{f:5,s:12,ls:1.1,w:334})+tx(28,152,'126,620',{f:6,s:40,lh:48,w:334})+tx(178,186,'sat',{f:6,s:12,w:60})
+   +tx(28,203,'Send exactly this: 0.00126620 BTC. Bitcoin only.',{s:12,w:334,wrap:1})
+   +tx(28,225,'A short send holds the gift email until you top up.',{s:12,lh:17,c:MU,w:334,wrap:1})+nc
+   +box(28,250+d,334,136,{bg:CR,r:24,sh:SH1,led:1})+row(272,'Gift to Jamie','120,500 sat')+box(48,301+d,294,1,{bg:DV})
+   +row(308,'Processing fee','6,000 sat')+box(48,337+d,294,1,{bg:DV})+row(344,'Deposit fees','120 sat')
+   +box(28,402+d,334,108,{bg:CR,r:24,sh:SH1,led:1})+tx(52,426+d,'DEPOSIT ADDRESS',{f:5,s:12,ls:1.1,c:MU,w:286})
+   +m14(52,446+d,286,['bc1q 8f2k 9x0v 4mzp 7wq3','h5rt e2ly n6cu d8sa jk4t'])
    +pill(28,135,'COPY ADDRESS')+pill(173,135,'COPY AMOUNT')
-   +box(318,500+d,44,44,{bg:CR,r:22,sh:SH2,led:1})+box(330,512+d,20,20,{in:IC.qr})
-   +box(28,556+d,334,64,{bg:'#efe9dc',r:24,led:1,attr:'data-act="goid" data-id="S07"'})+tx(52,574+d,'Pay from your balance',{f:6,s:13,w:254,np:1})+tx(52,592+d,'126,520 sat + 10 sat fee. Settles in seconds.',{s:11,c:MU,w:254,np:1})+box(318,578+d,20,20,{in:IC.arr})
-   +box(28,capY-(d?0:0),334,capH,{bg:'#efe9dc',r:22,clip:1,led:1,in:box(24,19,20,20,{in:IC.warn})+tx(56,12,'Bitcoin only, exact amount. A send below the minimum shown here never converts.',{s:11,lh:17,c:MU,w:254,wrap:1})})
-   +cta(716+d,'Pay with a Bitcoin app','goid" data-id="S06s').replace('font-size:16px','font-size:15px')+menu()}}
+   +box(318,526+d,44,44,{bg:CR,r:22,sh:SH2,led:1})+box(330,538+d,20,20,{in:IC.qr})
+   +box(28,582+d,334,64,{bg:'#efe9dc',r:24,led:1,attr:'data-act="goid" data-id="S07"'})+tx(52,600+d,'Pay from your balance',{f:6,s:14,w:254,np:1})+tx(52,619+d,'126,520 sat + 10 sat fee. Settles in seconds.',{s:12,c:MU,w:254,np:1})+box(318,604+d,24,24,{in:IC.arr})
+   +box(28,capY,334,capH,{bg:'#efe9dc',r:22,clip:1,led:1,in:box(24,19,20,20,{in:IC.warn})+tx(56,12,'Bitcoin only, exact amount. A send below the minimum shown here never converts.',{s:12,lh:17,c:MU,w:254,wrap:1})})
+   +cta(744+d,'Pay with a Bitcoin app','goid" data-id="S06s').replace('font-size:16px','font-size:15px')+menu()}}
 FIGDATA.S06s={nochrome:1,acts:{},hits:[[24,510,342,89,'goid:S07'],[24,613,342,73,'goid:S07'],[24,700,342,73,'goid:S06'],[24,785,342,26,'goid:S06']],lines:`# S06s h=844
 B 0 0 390 844 c=#14120f o=0.55
 B 0 375 390 520 c=#fbf7ee r=28
