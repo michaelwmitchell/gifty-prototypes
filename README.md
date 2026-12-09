@@ -1,21 +1,24 @@
-# gifty-prototypes
+# Gifty prototypes: how to update
 
-Clickable Gifty MVP prototypes (Send and Receive) for usability tests and demos. One self-contained file, no build step needed to host it.
+Single self-contained HTML (`dist/index.html`) built by `python3 build.py` from `src/`.
 
-- `dist/index.html` is the whole prototype. Open it, or host it on GitHub Pages.
-- Links to a screen: `index.html#send/S03`, `index.html#recv/R02`.
-- Drawer, top left: **Screen list** (jump to any screen, switch Send/Receive, preview size Mobile / Tablet / Desktop) and **Animation controls** (the snow globe).
-- Comment button, bottom right: saves a comment against the current screen on this device, and posts it to the Google Sheet when sync is set up.
+## Pipeline
+- **Most screens** are line data (`FIGDATA`), rendered by `figScreen('ID')` in `src/fig.js`.
+- **Refresh a screen from Figma:** run `tools/figma-export.js` in the Figma MCP `use_figma` tool
+  (set `IDS={ScreenId:'nodeId'}`), paste the returned `@@ID` blocks into a file in `figma-export/`.
+  `tools/gen.py` turns them into `src/gen.js`; `genMerge` in `src/fig.js` keeps the old header lines and
+  replaces the rest. Add ` nohdr` after `# h=NNN` to drop the old back/step header.
+- Header, `P` progress bars, `acts` (button text to action) and `hits` (tap areas) live on the old entry in
+  `figdata.js` / `screens3.js`. New tap areas go in `src/hitfix.js`.
+- **Hand-coded screens** (S01a/b, S02–S06, R02c, menus): `src/snowglobe-orig.html`, `src/core.js`,
+  `src/screens2.js`. `build.py` patches some of them by regex, so update its patterns if you change those strings.
+- **R05 family:** `src/r05new.js` (parametric builder). **Corporate flow C01–C06:** `tools/corp_gen.py` -> `src/corp.js`.
+- **Drawer features** (floating button, sticky header, corporate switch): `src/drawer.js`, `src/shell.html`.
 
-## Turn on comment sync to the Google Sheet
-1. Open the Sheet "Gifty prototypes · comments" > Extensions > Apps Script. Paste `apps-script/Code.gs`.
-2. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the `/exec` URL.
-3. In `dist/index.html`, change `"commentsUrl": ""` to that URL (near the top of the script), or rebuild with `COMMENTS_URL=<url> python3 build.py`.
+## Line format
+`B x y w h c=#hex r=N l=#hex/w d=x,y,blur,spread,#hex/a g=stops o=op img`,
+`X x y w h A F size color tracking lineheight - | text` (A=L/C/R; F=P3..P7 Poppins, OB Oswald, MM mono),
+`V x y w h icon color`, `hdr`, `P x`, `# ID h=N`. `r>=9999` renders 50%; use 999 for non-square pills.
 
-## Publish with GitHub Desktop
-1. File > New repository: name `gifty-prototypes`, local path somewhere sensible. Publish it (currently under `michaelwmitchell`; transfer it to `gifty-labs` when ready) (public is needed for free GitHub Pages).
-2. Copy this folder's files into the repo folder, commit, push.
-3. On github.com: repo Settings > Pages > Deploy from branch `main`, folder `/docs` (the build writes the same file to `docs/index.html` and `dist/index.html`).
-
-## Rebuild
-`build.py` reads `src/` plus the original snow globe file and writes `dist/index.html`.
+## Publish
+`python3 build.py`, check with Playwright, `/home/claude/syncrepo.sh "message"`, then publish `dist/index.html`.
