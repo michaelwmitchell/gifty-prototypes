@@ -27,9 +27,10 @@
   /* spec: {id, lines (text), acts:{label:act}, hits:[[x,y,w,h,act]], step:n, title} */
   var RNG={'24H':'▲ 2.4% today','7D':'▲ 5.1% this week','1M':'▲ 8.7% this month','1Y':'▲ 31.2% this year','5Y':'▲ 214% in 5 years','MAX':'▲ 380% all time'};
   function rngFix(L){if(L.indexOf('| 24H')<0)return {l:L,h:[]};var cur=state.rng||'1Y',hits=[],cy=0;
-    L=L.replace(/B \d+ [\d.]+ 44 28 c=#141210 r=14\n/,'');
-    L=L.replace(/X (\d+) ([\d.]+) 44 15 C P6 10 #[0-9a-f]+ 0 0 - \| (24H|7D|1M|1Y|5Y|MAX)/g,function(m,x,y,t){var on=t===cur;cy=+y-7;hits.push([+x,cy,44,28,'rng:'+t]);return (on?'B '+x+' '+cy+' 44 28 c=#141210 r=14\n':'')+'X '+x+' '+y+' 44 15 C P6 10 '+(on?'#fbf7ee':'#6e6459')+' 0 0 - | '+t});
-    L=L.replace(/X (\d+) ([\d.]+) 90 17 L P6 11 #3f7d58 0 0 - \| ▲ 2\.4% today/,function(m,x,y){return 'X '+x+' '+y+' 120 17 L P6 11 #3f7d58 0 0 - | '+RNG[cur]});
+    L=L.replace(/B \d+ [\d.]+ 44 28 c=#141210 r=(?:14|999)\n/,'');
+    L=L.replace(/X (\d+) ([\d.]+) 44 (15|18) C P6 (10|12) #[0-9a-f]+ 0 0 - \| (24H|7D|1M|1Y|5Y|MAX)/g,function(m,x,y,hh,fs,t){var on=t===cur;cy=+y-7;hits.push([+x,cy,44,28,'rng:'+t]);return (on?'B '+x+' '+cy+' 44 28 c=#141210 r=999\n':'')+'X '+x+' '+y+' 44 '+hh+' C P6 '+fs+' '+(on?'#fbf7ee':'#62594f')+' 0 0 - | '+t});
+    L=L.replace(/X (\d+) ([\d.]+) (?:90 17 L P6 11 #3f7d58|83 18 L P6 12 #2f6b47) 0 0 - \| ▲ 2\.4% today/,function(m,x,y){return 'X '+x+' '+y+' 130 18 L P6 12 #2f6b47 0 0 - | '+RNG[cur]});
+    L=L.replace(/X 148 ([\d.]+) 154 17 L P4 12 #62594f 0 16\.8 - \| (0\.\d+ BTC · )/,function(m,y,t){return 'X '+(50+Math.ceil(RNG[cur].length*7.2)+14)+' '+y+' 200 17 L P4 12 #62594f 0 16.8 - | '+t});
     return {l:L,h:hits}}
   function genMerge(key){var D=FIGDATA[key],G=FIGGEN[key];if(!G||!D)return D;var old=(D.lines||'').split('\n'),hd=[],i=0;for(;i<old.length;i++){if(old[i].charAt(0)==='#'||old[i].indexOf('hdr')===0||/^P \d/.test(old[i]))hd.push(old[i]);else break}
     var g=G.split('\n'),h=g[0],o=Object.assign({},D);var t=hd.length&&hd[0].charAt(0)==='#'?hd[0].replace(/ h=\d+/,'')+' '+h.slice(2):'# '+key+' '+h.slice(2);o.lines=[t].concat(hd.slice(1),g.slice(1)).join('\n');return o}
