@@ -2197,10 +2197,15 @@ function ledgerWide(kind,f){var S=kind==='S',x0=(CW-616)/2,IN2='#141210',MU2='#6
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Comments copied as CSV.')},fb);else fb()});
 
   /* asset dock: swipe or drag sideways to move through the assets */
-  (function(){var st=document.getElementById('stage'),x0=null,moved=0,dk=null;
-    st.addEventListener('pointerdown',function(e){dk=e.target.closest('[data-dock]');if(dk){x0=e.clientX;moved=0}});
-    window.addEventListener('pointermove',function(e){if(dk&&x0!=null)moved=e.clientX-x0});
-    window.addEventListener('pointerup',function(){if(dk&&x0!=null&&Math.abs(moved)>24){var n=Math.max(1,Math.round(Math.abs(moved)/(60*SC)));state.dock=((state.dock||0)+(moved<0?n:-n)+60)%6;state._dd=Date.now();var ys=window.scrollY;render();window.scrollTo(0,ys)}dk=null;x0=null});
+  (function(){var st=document.getElementById('stage'),x0=null,moved=0,dk=null,busy=0,STEP=106;
+    function slide(px,anim){if(!dk)return;[].forEach.call(dk.children,function(c){c.style.transition=anim?'transform .3s cubic-bezier(.2,.8,.2,1)':'none';c.style.transform='translateX('+px+'px)'})}
+    st.addEventListener('pointerdown',function(e){if(busy)return;dk=e.target.closest('[data-dock]');if(dk){x0=e.clientX;moved=0}});
+    window.addEventListener('pointermove',function(e){if(dk&&x0!=null&&!busy){moved=e.clientX-x0;if(Math.abs(moved)>6)slide(moved/SC,0)}});
+    function end(){if(!dk||x0==null){dk=null;x0=null;return}var d=dk,m=moved;x0=null;
+      if(Math.abs(m)<=24){slide(0,1);dk=null;return}
+      var n=Math.max(1,Math.round(Math.abs(m)/(STEP*SC))),dir=m<0?-1:1;busy=1;slide(dir*n*STEP,1);
+      setTimeout(function(){state.dock=((state.dock||0)+(dir<0?n:-n)+60)%6;state._dd=Date.now();var ys=window.scrollY;render();window.scrollTo(0,ys);busy=0;dk=null},300)}
+    window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
     st.addEventListener('click',function(e){if(Date.now()-(state._dd||0)<350&&e.target.closest('[data-dock]')){e.stopPropagation();e.preventDefault()}},true)})();
   document.getElementById('replay').onclick=function(){if(!momentNow()){mm.textContent='Celebrations play on S03 (pick an occasion), R02 and R03.';return}play()};
   document.getElementById('look').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(!b)return;look=b.dataset.l;[].forEach.call(document.querySelectorAll('#look button'),function(x){x.setAttribute('aria-pressed',x.dataset.l===look)});if(momentNow())play()});
