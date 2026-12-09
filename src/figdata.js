@@ -377,7 +377,7 @@ X 28 745 334 24 C P6 16 #fbf7ee 0 0 - | Go to your balance
 B 28 796 334 56 r=28 l=#141210/1.5
 X 28 813 334 24 C P6 16 #141210 0 0 - | Re-gift
 X 28 880 334 21 C P6 14 #141210 0 0 - | Delete my details`};
-FIGDATA.R06d={title:' ',acts:{'Open Internet Identity':'toast:Internet Identity opens in a new tab in the real app.','I’ve done it':'next','Later':'next'},lines:`# R06d h=920
+FIGDATA.R06d={title:' ',acts:{'Open Internet Identity':'toast:Internet Identity opens in a new tab in the real app.','I’ve done it':'next','Later':'next','Watch the tutorial first':'toast:The tutorial video plays here in the real app.'},lines:`# R06d h=920
 hdr
 X 28 126 334 96 L OB 50 #141210 0 48 - | PROTECT YOUR GIFT.
 X 28 236 334 69 L P4 15 #141210 0 0 - | Add a second way in. If you lose your phone or your Google account, this is how you get back to your bitcoin. Gifty can’t do it for you.

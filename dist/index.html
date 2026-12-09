@@ -1088,7 +1088,7 @@ X 28 745 334 24 C P6 16 #fbf7ee 0 0 - | Go to your balance
 B 28 796 334 56 r=28 l=#141210/1.5
 X 28 813 334 24 C P6 16 #141210 0 0 - | Re-gift
 X 28 880 334 21 C P6 14 #141210 0 0 - | Delete my details`};
-FIGDATA.R06d={title:' ',acts:{'Open Internet Identity':'toast:Internet Identity opens in a new tab in the real app.','I’ve done it':'next','Later':'next'},lines:`# R06d h=920
+FIGDATA.R06d={title:' ',acts:{'Open Internet Identity':'toast:Internet Identity opens in a new tab in the real app.','I’ve done it':'next','Later':'next','Watch the tutorial first':'toast:The tutorial video plays here in the real app.'},lines:`# R06d h=920
 hdr
 X 28 126 334 96 L OB 50 #141210 0 48 - | PROTECT YOUR GIFT.
 X 28 236 334 69 L P4 15 #141210 0 0 - | Add a second way in. If you lose your phone or your Google account, this is how you get back to your bitcoin. Gifty can’t do it for you.
@@ -1802,6 +1802,56 @@ X 48 390 74 20 L P4 14 #62594f 0 20.3 - | Take back
 X 239 391 103 18 R P6 14 #141210 0 17.5 - | Available now
 B 28 448 334 56 c=#141210 r=999
 X 84.5 464 223 24 L P6 16 #fbf7ee 0 0 - | Take back what's in the gift`;
+FIGGEN['R06d']=`# h=920
+X 28 130 334 92 L OB 50 #141210 0 46 - | PROTECT\\nYOUR GIFT.
+X 28 234 334 18 L P5 12 #141210 1.1 0 - | ADD A SECOND WAY IN
+B 28 272 334 302 c=#ffffff r=20 d=0,1,2,0,#14120f/0.1
+X 48 292 294 21 L P6 14 #141210 0 0 - | Why this matters
+X 48 317 294 51 L P4 12 #141210 0 17.4 - | If you lose your phone or your Google account, this is how you get back to your bitcoin. Gifty can’t do it for you.
+X 48 384 294 21 L P6 14 #141210 0 0 - | What you’ll do there
+X 48 409 294 68 L P4 12 #141210 0 17.4 - | Sign in the same way you did here. Then add a recovery email, or a 24-word recovery phrase you keep offline. Gifty never shows or sees the phrase.
+X 48 493 294 21 L P6 14 #141210 0 0 - | Then come back
+X 48 518 294 36 L P4 12 #141210 0 0 - | Tap {P6 12 #141210}I’ve done it{P4 12 #141210} and the reminders stop. We can’t check it, so it’s your word.
+B 28 594 334 56 r=999 l=#141210/1.5
+X 28 610 334 24 C P6 16 #141210 0 0 - | Watch the tutorial first
+B 28 662 334 56 c=#141210 r=999
+X 28 678 334 24 C P6 16 #ffffff 0 0 - | Open Internet Identity
+B 28 730 334 56 r=999 l=#141210/1.5
+X 28 746 334 24 C P6 16 #141210 0 0 - | I’ve done it
+B 28 798 334 56 r=999 l=#141210/1.5
+X 28 814 334 24 C P6 16 #141210 0 0 - | Later
+X 28 866 334 34 C P4 12 #141210 0 16.8 - | Opens id.ai in a new tab. We remind you on later visits until you tell us it’s done.`;
+FIGGEN['W01']=`# h=862 nohdr
+X 28 98 325 46 L OB 50 #141210 0 46 - | YOUR BALANCE.
+X 28 154 269 18 L P5 12 #141210 1.1 0 - | TOTAL ≈$1,033.50 · UPDATED JUST NOW
+B 28 188 334 68 c=#141210 r=20
+X 46 202 116 18 L P6 14 #fbf7ee 0 17.5 - | Protect your gift
+X 46 224 174 17 L P4 12 #fbf7ee 0 16.8 - | Add a backup way to sign in.
+B 231 206 119 32 c=#ffd000 r=999
+X 231 213 119 18 C P6 14 #141210 0 17.5 - | Add backup
+B 28 280 334 314 c=#e0d9c7 r=24 d=0,10,28,0,#000000/0.1
+X 44 296 51 18 L P5 12 #62594f 1.1 0 - | ASSETS
+B 44 326 302 76 c=#ffffff r=16 d=0,1,2,0,#14120f/0.1
+B 60 342 44 44 c=#f1ebdf r=12
+V 70 352 24 24 BTC #f7931a
+X 116 344 51 18 L P6 14 #141210 0 17.5 - | Bitcoin
+X 116 366 72 18 L P4 12 #62594f 0 0 - | 0.01245 BTC
+X 238 355 76 18 R P6 14 #141210 0 17.5 - | ≈$1,033.50
+X 324 349 8 30 L P4 20 #62594f 0 0 - | ›
+B 44 414 302 76 c=#ffffff r=16 d=0,1,2,0,#14120f/0.1 o=0.7
+B 60 430 44 44 c=#f1ebdf r=12
+X 116 432.5 120 18 L P6 14 #141210 0 17.5 - | Ethereum
+X 116 454.5 103 17 L P4 12 #8a8077 0 16.8 - | Not available yet
+B 279 437 55 26 c=#e0dbd0 r=999
+X 279 441.5 55 17 C P4 12 #4d463e 0 16.8 - | Soon
+B 44 502 302 76 c=#ffffff r=16 d=0,1,2,0,#14120f/0.1 o=0.7
+B 60 518 44 44 c=#f1ebdf r=12
+V 70 528 24 24 SOL_icon #141210
+X 116 520.5 120 18 L P6 14 #141210 0 17.5 - | Solana
+X 116 542.5 103 17 L P4 12 #8a8077 0 16.8 - | Not available yet
+B 279 525 55 26 c=#e0dbd0 r=999
+X 279 529.5 55 17 C P4 12 #4d463e 0 16.8 - | Soon
+X 28 606 334 34 C P4 12 #141210 0 16.8 - | Shows Bitcoin from gifts you’ve claimed. More assets later, Bitcoin only for now.`;
 FIGGEN['S02b']=`# h=1074
 X 28 150 330 138 L OB 50 #141210 0 46 - | WHO IS THE\\nLUCKY PERSON?
 X 28 304 330 20 L P4 14 #141210 0 20.3 - | They don't need a Bitcoin app, just an email.
@@ -2390,6 +2440,8 @@ FIGDATA.C05b={title:"MULTIPLE GIFTS",acts:{"Fund 48 gifts": "next"},lines:"# C05
 FIGDATA.C06={title:"MULTIPLE GIFTS",acts:{"Export per-person values": "toast:Per-person export (concept)"},lines:"# C06 h=844\nhdr\nX 28 128 334 96 L OB 48 #141210 0 48 - | YOUR BATCH.\\n48 GIFTS.\nX 28 236 334 20 L P4 14 #141210 0 20.3 - | Names and status. Each updates as people act.\nB 28 276 334 63 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 292 200 18 L P6 14 #141210 0 17.5 - | Priya\nX 44 314 200 17 L P4 12 #141210 0 16.8 - | Holidays \u00b7 Opened\nB 273 296 73 23 c=#e0dbd0 r=999\nX 273 298 73 18 C P6 12 #4d463e 0 0 - | Opened\nB 28 351 334 63 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 367 160 18 L P6 14 #141210 0 17.5 - | Marco\nX 44 389 160 17 L P4 12 #141210 0 16.8 - | Holidays \u00b7 Not shared yet\nB 229 371 117 23 c=#e0dbd0 r=999\nX 229 373 117 18 C P6 12 #4d463e 0 0 - | Not shared yet\nB 28 426 334 63 c=#ffffff r=16 d=0,6,16,-2,#000000/0.1\nX 44 442 200 18 L P6 14 #141210 0 17.5 - | Dana\nX 44 464 200 17 L P4 12 #141210 0 16.8 - | Holidays \u00b7 Waiting for funding\nB 274 446 72 23 c=#e0dbd0 r=999\nX 274 448 72 18 C P6 12 #4d463e 0 0 - | Waiting\nB 28 501 334 80 c=#ffedc7 r=16 d=0,6,16,-2,#000000/0.1\nX 44 513 232 18 L P6 14 #141210 0 17.5 - | 2 gifts need a top-up\nX 44 535 215 34 L P4 12 #141210 0 16.8 - | Short by 0.00060 BTC in total. Top up by Jan 15 or they go back to you.\nB 288 528 58 26 c=#141210 r=999\nX 288 532 58 18 C P6 12 #fbf7ee 0 0 - | Top up\nB 28 713 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1\nX 28 729 334 24 C P6 16 #fbf7ee 0 0 - | Export per-person values"};
 /* hit-area fixes after Dec 9 refresh (run after all screens are defined) */
 (function(){[['S07',849],['S07n',829]].forEach(function(a){var d=FIGDATA[a[0]];if(!d)return;var m='toast:Opens a ready-to-post note. No names or amounts.';d.hits=[[48,a[1],93,45,m],[149,a[1],93,45,m],[249,a[1],93,45,'toast:Opens your share options.']]})})();
+
+FIGDATA.W01.hits=[[231,206,119,32,'goid:R06d'],[44,326,302,76,'goid:R07']];
 
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)',CORP='Corporate gifting · concept, outside MVP (switch in drawer)';

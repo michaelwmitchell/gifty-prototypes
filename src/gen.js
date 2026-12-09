@@ -98,6 +98,56 @@ X 48 390 74 20 L P4 14 #62594f 0 20.3 - | Take back
 X 239 391 103 18 R P6 14 #141210 0 17.5 - | Available now
 B 28 448 334 56 c=#141210 r=999
 X 84.5 464 223 24 L P6 16 #fbf7ee 0 0 - | Take back what's in the gift`;
+FIGGEN['R06d']=`# h=920
+X 28 130 334 92 L OB 50 #141210 0 46 - | PROTECT\\nYOUR GIFT.
+X 28 234 334 18 L P5 12 #141210 1.1 0 - | ADD A SECOND WAY IN
+B 28 272 334 302 c=#ffffff r=20 d=0,1,2,0,#14120f/0.1
+X 48 292 294 21 L P6 14 #141210 0 0 - | Why this matters
+X 48 317 294 51 L P4 12 #141210 0 17.4 - | If you lose your phone or your Google account, this is how you get back to your bitcoin. Gifty can’t do it for you.
+X 48 384 294 21 L P6 14 #141210 0 0 - | What you’ll do there
+X 48 409 294 68 L P4 12 #141210 0 17.4 - | Sign in the same way you did here. Then add a recovery email, or a 24-word recovery phrase you keep offline. Gifty never shows or sees the phrase.
+X 48 493 294 21 L P6 14 #141210 0 0 - | Then come back
+X 48 518 294 36 L P4 12 #141210 0 0 - | Tap {P6 12 #141210}I’ve done it{P4 12 #141210} and the reminders stop. We can’t check it, so it’s your word.
+B 28 594 334 56 r=999 l=#141210/1.5
+X 28 610 334 24 C P6 16 #141210 0 0 - | Watch the tutorial first
+B 28 662 334 56 c=#141210 r=999
+X 28 678 334 24 C P6 16 #ffffff 0 0 - | Open Internet Identity
+B 28 730 334 56 r=999 l=#141210/1.5
+X 28 746 334 24 C P6 16 #141210 0 0 - | I’ve done it
+B 28 798 334 56 r=999 l=#141210/1.5
+X 28 814 334 24 C P6 16 #141210 0 0 - | Later
+X 28 866 334 34 C P4 12 #141210 0 16.8 - | Opens id.ai in a new tab. We remind you on later visits until you tell us it’s done.`;
+FIGGEN['W01']=`# h=862 nohdr
+X 28 98 325 46 L OB 50 #141210 0 46 - | YOUR BALANCE.
+X 28 154 269 18 L P5 12 #141210 1.1 0 - | TOTAL ≈$1,033.50 · UPDATED JUST NOW
+B 28 188 334 68 c=#141210 r=20
+X 46 202 116 18 L P6 14 #fbf7ee 0 17.5 - | Protect your gift
+X 46 224 174 17 L P4 12 #fbf7ee 0 16.8 - | Add a backup way to sign in.
+B 231 206 119 32 c=#ffd000 r=999
+X 231 213 119 18 C P6 14 #141210 0 17.5 - | Add backup
+B 28 280 334 314 c=#e0d9c7 r=24 d=0,10,28,0,#000000/0.1
+X 44 296 51 18 L P5 12 #62594f 1.1 0 - | ASSETS
+B 44 326 302 76 c=#ffffff r=16 d=0,1,2,0,#14120f/0.1
+B 60 342 44 44 c=#f1ebdf r=12
+V 70 352 24 24 BTC #f7931a
+X 116 344 51 18 L P6 14 #141210 0 17.5 - | Bitcoin
+X 116 366 72 18 L P4 12 #62594f 0 0 - | 0.01245 BTC
+X 238 355 76 18 R P6 14 #141210 0 17.5 - | ≈$1,033.50
+X 324 349 8 30 L P4 20 #62594f 0 0 - | ›
+B 44 414 302 76 c=#ffffff r=16 d=0,1,2,0,#14120f/0.1 o=0.7
+B 60 430 44 44 c=#f1ebdf r=12
+X 116 432.5 120 18 L P6 14 #141210 0 17.5 - | Ethereum
+X 116 454.5 103 17 L P4 12 #8a8077 0 16.8 - | Not available yet
+B 279 437 55 26 c=#e0dbd0 r=999
+X 279 441.5 55 17 C P4 12 #4d463e 0 16.8 - | Soon
+B 44 502 302 76 c=#ffffff r=16 d=0,1,2,0,#14120f/0.1 o=0.7
+B 60 518 44 44 c=#f1ebdf r=12
+V 70 528 24 24 SOL_icon #141210
+X 116 520.5 120 18 L P6 14 #141210 0 17.5 - | Solana
+X 116 542.5 103 17 L P4 12 #8a8077 0 16.8 - | Not available yet
+B 279 525 55 26 c=#e0dbd0 r=999
+X 279 529.5 55 17 C P4 12 #4d463e 0 16.8 - | Soon
+X 28 606 334 34 C P4 12 #141210 0 16.8 - | Shows Bitcoin from gifts you’ve claimed. More assets later, Bitcoin only for now.`;
 FIGGEN['S02b']=`# h=1074
 X 28 150 330 138 L OB 50 #141210 0 46 - | WHO IS THE\\nLUCKY PERSON?
 X 28 304 330 20 L P4 14 #141210 0 20.3 - | They don't need a Bitcoin app, just an email.
