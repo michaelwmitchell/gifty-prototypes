@@ -66,5 +66,5 @@ function postToFigma_(r) {
 
 /** Run once from the editor (Run > testFigma) to check the token works. Posts one test pin. */
 function testFigma() {
-  Logger.log(postToFigma_({ id: 'test', type: 'Question', name: 'Claude test', screenId: 'S03', screenName: 'Personalize your gift', figmaNode: '1657:21', breakpoint: 'mobile', pinX: 40, pinY: 60, comment: 'Test pin from the prototype comment system. Safe to delete.' }));
+  Logger.log(postToFigma_({ id: 'test', type: 'Question', name: 'Claude test', screenId: 'S03', screenName: 'Personalize your gift', figmaNode: '1646:681', breakpoint: 'mobile', pinX: 40, pinY: 60, comment: 'Test pin from the prototype comment system. Safe to delete.' }));
 }
