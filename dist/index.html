@@ -163,6 +163,9 @@ body.dock main{margin-left:var(--dw)}
       <div class="seg" role="group" aria-labelledby="occ-l" id="occ">
         <button data-o="because" aria-pressed="true">Just because</button><button data-o="birthday" aria-pressed="false">Birthday</button><button data-o="graduation" aria-pressed="false">Graduation</button><button data-o="wedding" aria-pressed="false">Wedding</button><button data-o="holiday" aria-pressed="false">Holiday</button><button data-o="christmas" aria-pressed="false">Christmas</button>
       </div></div>
+    <div class="grp"><span class="lbl" id="fl-l">Floating button (phones)</span>
+      <div class="seg" id="fl" role="group" aria-labelledby="fl-l"><button data-fl="1" aria-pressed="true">On</button><button data-fl="0" aria-pressed="false">Off</button></div>
+      <p class="hint">Keeps the main button (Continue, Next, Claim…) in view while you scroll on phone widths. Tablet and desktop are unchanged.</p></div>
     <div class="grp"><span class="lbl" id="bgf-l">Background style</span>
       <div class="seg" id="bgf" role="group" aria-labelledby="bgf-l"><button data-bgf="off" aria-pressed="true">Off</button><button data-bgf="r1" aria-pressed="false">Round 1</button><button data-bgf="r2" aria-pressed="false">Round 2</button><button data-bgf="r3" aria-pressed="false">Round 3</button><button data-bgf="r4" aria-pressed="false">Round 4</button><button data-bgf="r5" aria-pressed="false">Round 5</button></div>
       <div class="seg" id="bgv" role="group" aria-label="Picture options" style="margin-top:8px"><button data-bgv="main" aria-pressed="true">Main</button><button data-bgv="alt" aria-pressed="false">Alternate</button><button id="bgd" aria-pressed="false">Default picture</button></div>
@@ -2216,6 +2219,56 @@ function ledgerWide(kind,f){var S=kind==='S',x0=(CW-616)/2,IN2='#141210',MU2='#6
       setTimeout(function(){state.dock=((state.dock||0)+(dir<0?n:-n)+60)%6;state._dd=Date.now();var ys=window.scrollY;render();window.scrollTo(0,ys);busy=0;dk=null},300)}
     window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
     st.addEventListener('click',function(e){if(Date.now()-(state._dd||0)<350&&e.target.closest('[data-dock]')){e.stopPropagation();e.preventDefault()}},true)})();
+
+/* floating main button (phones only). Turn off: drawer > Floating button > Off, or set FLOAT_CTA=false */
+var FLOAT_CTA=true;
+(function(){
+  try{var sv=localStorage.getItem('gp_float');if(sv==='0')state.fl=0;else state.fl=1}catch(e){state.fl=1}
+  var grp=[],shift=0,raf=0;
+  function clear(){grp.forEach(function(e){e.style.transform='';e.style.boxShadow=e.dataset.fsh||'';e.style.zIndex='';delete e.dataset.fsh});grp=[];shift=0}
+  function pick(){
+    var scr=document.querySelector('.scr');if(!scr)return null;var best=null;
+    scr.querySelectorAll('[data-act]').forEach(function(e){
+      var r=e.getBoundingClientRect(),w=r.width/SC,h=r.height/SC;
+      if(w<280||h<44||h>68)return;
+      if(!best||r.bottom>best.r.bottom)best={e:e,r:r}});
+    if(!best)return null;
+    var sr=scr.getBoundingClientRect();
+    if((best.r.top-sr.top)/SC<H*0.45)return null; /* only a bottom-area button */
+    var R=best.r,t=3*SC,g=[];
+    scr.querySelectorAll('*').forEach(function(e){
+      var q=e.getBoundingClientRect();
+      if(q.width&&q.left>=R.left-t&&q.right<=R.right+t&&q.top>=R.top-t&&q.bottom<=R.bottom+t)g.push(e)});
+    g=g.filter(function(e){var p=e.parentElement;while(p&&p!==scr){if(g.indexOf(p)>-1)return false;p=p.parentElement}return true});
+    return {g:g,r:R}}
+  function place(){
+    raf=0;
+    if(!FLOAT_CTA||!state.fl||!isNarrow()||!grp.length)return;
+    var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight;
+    var nat=grp.base.bottom+0; /* natural bottom, viewport coords, at scroll position when measured */
+    var nb=grp.base.bottom-(window.scrollY-grp.base.sy);
+    var want=vh-16,s=nb>want?want-nb:0;
+    if(s===shift)return;shift=s;
+    grp.forEach(function(e){e.style.transform=s?'translateY('+(s/SC)+'px)':''})}
+  function setup(){
+    clear();
+    if(!FLOAT_CTA||!state.fl||!isNarrow())return;
+    var p=pick();if(!p)return;
+    grp=p.g;grp.base={bottom:p.r.bottom,sy:window.scrollY};
+    grp.forEach(function(e){e.style.zIndex=20});
+    var top=grp.slice().sort(function(a,b){return b.getBoundingClientRect().width-a.getBoundingClientRect().width})[0];
+    if(top){top.dataset.fsh=top.style.boxShadow||'';top.style.boxShadow=(top.style.boxShadow?top.style.boxShadow+',':'')+'0 8px 24px rgba(20,18,16,.28)'}
+    place()}
+  function sched(){if(!raf)raf=requestAnimationFrame(place)}
+  window.addEventListener('scroll',sched,{passive:true});window.addEventListener('resize',function(){setup()});
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',sched);
+  var __r2=render;render=function(){__r2();clear();setTimeout(setup,60)};
+  window.__floatSetup=setup;
+  var fb=document.getElementById('fl');
+  function sync(){if(!fb)return;[].forEach.call(fb.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',(+b.dataset.fl)===(state.fl?1:0))})}
+  if(fb)fb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.fl=+b.dataset.fl;try{localStorage.setItem('gp_float',state.fl?'1':'0')}catch(x){}sync();setup()});
+  sync();
+})();
   document.getElementById('replay').onclick=function(){if(!momentNow()){mm.textContent='Celebrations play on S03 (pick an occasion), R02 and R03.';return}play()};
   document.getElementById('look').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(!b)return;look=b.dataset.l;[].forEach.call(document.querySelectorAll('#look button'),function(x){x.setAttribute('aria-pressed',x.dataset.l===look)});if(momentNow())play()});
   var rmb=document.getElementById('redmo');rmb.setAttribute('aria-pressed',!!reduce);
