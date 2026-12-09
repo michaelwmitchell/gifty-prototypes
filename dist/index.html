@@ -294,16 +294,16 @@ window.GIFTY_PROTOTYPES={"commentsUrl": "https://script.google.com/macros/s/AKfy
       +cta(850,'Continue','next')
       +tx(CW/2,927,'Sending to a team?',{s:13,c:MU,w:(CW-56),a:'c'})+box(28,953,(CW-56),48,{bg:'rgba(0,0,0,.05)',r:24,b:'rgba(20,18,16,.28)',dash:1,attr:'data-act="toast" data-id="Sending to a team is coming soon."'})+tx(50,967,'Send multiple gifts',{f:6,s:15,c:MU,w:200})+soonPill(296,964,52,26,10)+menu()}}
   function s03(){
-    var chips=[['Just because',0,125],['Birthday',135,93],['Graduation',238,112],['Wedding',360,96],['Holiday',466,87],['Christmas',563,106]].map(function(c){var on=state.occName===c[0];
+    var chips=[['Just because',0,134],['Birthday',144,98],['Graduation',252,122],['Wedding',384,106],['Holiday',500,96],['Christmas',606,116]].map(function(c){var on=state.occName===c[0];
       return '<div style="left:'+c[1]+'px;top:4px;width:'+c[2]+'px;height:44px;border-radius:22px;background:'+(on?IN:CR)+';'+(on?'':'box-shadow:'+SH2+';')+'cursor:pointer" data-act="occ" data-v="'+c[0]+'"></div>'
-        +'<div class="t" style="left:'+c[1]+'px;top:16px;width:'+c[2]+'px;text-align:center;font-weight:600;font-size:13px;color:'+(on?CR:MD)+';pointer-events:none">'+c[0]+'</div>'}).join('');
-    return {h:900,html:logo()+prog(3)+head('PERSONALIZE','YOUR GIFT',50,(CW-60))+sub('Make it memorable.')+hrow(3)+strip()
-      +tx(28,400,'OCCASION',{f:5,s:10,ls:1.2,w:200})
+        +'<div class="t" style="left:'+c[1]+'px;top:14px;width:'+c[2]+'px;text-align:center;font-weight:600;font-size:16px;color:'+(on?CR:MD)+';pointer-events:none">'+c[0]+'</div>'}).join('');
+    return {h:906,html:logo()+prog(3)+head('PERSONALIZE','YOUR GIFT',50,(CW-60))+tx(28,262,'Make it memorable.',{s:14,w:(CW-60),wrap:1})+hrow(3)+strip(318)
+      +tx(28,405,'OCCASION',{f:5,s:12,ls:1.1,w:200})
       +occCarousel(chips)
-      +box(28,482,(CW-56),128,{bg:CR,r:24,sh:SH1,led:1})+tx(52,508,'MESSAGE',{f:5,s:10,ls:1.2,c:MU,w:(CW-104)})
-      +'<div class="t w" contenteditable="true" spellcheck="false" style="left:52px;top:532px;width:'+(CW-104)+'px;font-size:16px;line-height:24px;height:72px;overflow:hidden">'+occD().note+'</div>'
-      +tx(28,618,'Message is encrypted in your browser. Anyone with the gift link can read it.',{s:11,c:MU,w:(CW-56),wrap:1})
-      +box(28,700,(CW-56),56,{r:28,b:IN,attr:'data-act=\"goid\" data-id=\"P03a\"'})+tx(CW/2,717,'Preview your gift',{f:6,s:16,w:(CW-56),a:'c',np:1})+cta(772,'Continue','next')+menu()}}
+      +box(28,488,(CW-56),128,{bg:CR,r:24,sh:SH1,led:1})+tx(52,514,'MESSAGE',{f:5,s:12,ls:1.1,c:MU,w:(CW-104)})
+      +'<div class="t w" contenteditable="true" spellcheck="false" style="left:52px;top:538px;width:'+(CW-104)+'px;font-size:18px;line-height:24px;height:72px;overflow:hidden">'+occD().note+'</div>'
+      +tx(28,625,'Message is encrypted in your browser. Anyone with the gift link can read it.',{s:12,lh:17,c:MU,w:(CW-56),wrap:1})
+      +box(28,706,(CW-56),56,{r:28,b:IN,attr:'data-act=\"goid\" data-id=\"P03a\"'})+tx(CW/2,723,'Preview your gift',{f:6,s:16,w:(CW-56),a:'c',np:1})+cta(778,'Continue','next')+menu()}}
   function s04(){var A=AMT[state.amt];
     var rows=[['Asset','Bitcoin',337],['Amount','$'+state.amt+'  ·  '+A.sat+' sat',381],['To','Jamie · jamie.okafor@gmail.com',425],['Occasion',state.occName,469],['Processing fee',A.fee,513],['Network fees',A.net,557],['You send',A.tot,601]];
     var h=rows.map(function(r){return tx(48,r[2],r[0],{f:r[0]==='You send'?6:4,s:14,c:MU,w:130})+tx(342,r[2],r[1],{f:6,s:14,w:r[0]==='To'?250:190,a:'r'})}).join('');

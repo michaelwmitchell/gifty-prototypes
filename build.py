@@ -10,7 +10,7 @@ def sub1(pat,rep,flags=0):
     n=len(re.findall(pat,js,flags))
     assert n==1,(pat[:60],n)
     js=re.sub(pat,lambda m:rep,js,flags=flags)
-sub1(r"\+cta\(772,'Continue','next'\)\+menu\(\)\}\}", "+box(28,700,334,56,{r:28,b:IN,attr:'data-act=\\\"goid\\\" data-id=\\\"P03a\\\"'})+tx(195,717,'Preview your gift',{f:6,s:16,w:334,a:'c',np:1})+cta(772,'Continue','next')+menu()}}")
+sub1(r"\+cta\(778,'Continue','next'\)\+menu\(\)\}\}", "+box(28,706,334,56,{r:28,b:IN,attr:'data-act=\\\"goid\\\" data-id=\\\"P03a\\\"'})+tx(195,723,'Preview your gift',{f:6,s:16,w:334,a:'c',np:1})+cta(778,'Continue','next')+menu()}}")
 sub1(r"return box\(cx-24,729,48,48,\{bg:IN,r:24,in:", "return box(cx-24,729,48,48,{bg:IN,r:24,attr:'data-act=\\\"toast\\\" data-id=\\\"'+lbl+' sharing opens in the real app.\\\"',in:")
 sub1(r"function prog\(n\)\{var o='';for\(var i=0;i<4;i\+\+\)o\+=box\(28\+88\*i,118,76,4,\{bg:IN,r:2,op:i<n\?1:\.28\}\);return o\}","function prog(n,t){t=t||4;var o='',g=12,w=(CW-56-g*(t-1))/t;for(var i=0;i<t;i++)o+=box(28+(w+g)*i,118,w,4,{bg:IN,r:2,op:i<n?1:.28});return o}")
 sub1(r"  var CHK='","  function chkRow(y,k,l){var on=(state.chk||{g:1,n:0})[k];return (on?box(52,y,18,18,{in:CHK}):box(52,y,18,18,{r:5,b:IN}))+tx(80,y,l,{s:12})+box(44,y-6,260,30,{attr:'data-act=\"chk\" data-v=\"'+k+'\"'})}\n  var CHK='")
@@ -22,7 +22,7 @@ sub1(r"function menu\(\)\{return box\(322,22,40,40,\{bg:CR,r:20,sh:SH2,clip:1,in
 # S01b carousel -> shared edge-to-edge carousel
 sub1(r"var car=box\(0,309,390,124,\{clip:1,in:.*?\n(?=    return \{h:844,html:logo\(\)\+prog\(1\))","var car=assetCarousel(309,true);\n",re.S)
 # S03 occasion chips
-sub1(re.escape("""'<div class="cs" id="cs" style="left:28px;top:418px;width:362px;height:52px"><div style="position:relative;left:0;top:0;width:680px;height:52px">'+chips+'</div></div>'"""),"occCarousel(chips)")
+sub1(re.escape("""'<div class="cs" id="cs" style="left:28px;top:424px;width:362px;height:52px"><div style="position:relative;left:0;top:0;width:760px;height:52px">'+chips+'</div></div>'"""),"occCarousel(chips)")
 # physics hooks that used the old registry
 sub1(r"FL\[state\.flow\]\[state\.step\]\[0\]","state.id")
 sub1(r"var k=state\.flow\+':'\+state\.step;","var k=state.flow+':'+state.id;")
