@@ -173,11 +173,11 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   function prog(n){var o='';for(var i=0;i<4;i++)o+=box(28+88*i,118,76,4,{bg:IN,r:2,op:i<n?1:.28});return o}
   function head(l1,l2,s,w){return '<div class="hl" style="left:28px;top:146px;width:'+w+'px;font-size:'+s+'px">'+l1+'<br>'+l2+'</div>'}
   function sub(t,w){return tx(28,258,t,{s:14,w:w||330,wrap:1})}
-  function hrow(n,title,stepTxt){title=title||'SEND A GIFT';stepTxt=stepTxt==null?'STEP 0'+n+' / 04':stepTxt;return '<div style="left:26px;top:76px;width:336px;height:32px">'
+  function hrow(n,title,stepTxt){title=title||'SEND A GIFT';stepTxt=stepTxt==null?'STEP 0'+n+' / 04':stepTxt;return '<div style="left:28px;top:78px;width:336px;height:32px">'
     +'<div style="left:0;top:4px;width:24px;height:24px" data-act="back">'+CARET+'</div>'
-    +tx(28,8,'BACK',{f:5,s:10,ls:1.4,attr:'data-act="back"'})
-    +tx(168,8,title,{f:7,s:10,ls:1.4,w:160,a:'c'})
-    +tx(336,8,stepTxt,{f:5,s:10,ls:1.4,w:160,a:'r'})+'</div>'}
+    +tx(28,8,'BACK',{f:5,s:12,ls:1.4,attr:'data-act="back"'})
+    +tx(168,8,title,{f:7,s:12,ls:1.4,w:160,a:'c'})
+    +tx(336,8,stepTxt,{f:5,s:12,ls:1.4,w:160,a:'r'})+'</div>'}
   function strip(){var A=AMT[state.amt];
     return box(28,312,334,72,{bg:CR,r:24,sh:SH2,clip:1,led:1,in:
       box(16,12,40,48,{bg:IN,r:12,clip:1,in:box(8,12,24,24,{in:BTC})})

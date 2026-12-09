@@ -1,0 +1,126 @@
+@@S02b
+# h=1074
+X 28 150 330 138 L OB 50 #141210 0 46 - | WHO IS THE\nLUCKY PERSON?
+X 28 304 330 20 L P4 14 #141210 0 20.3 - | They don't need a Bitcoin app, just an email.
+B 28 448 334 248 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 474 286 18 L P5 12 #62594f 1.1 0 - | RECIPIENT NAME
+B 52 494 286 46 c=#f1ebdf r=14
+X 68 505 260 23 L P4 16 #141210 0 23.2 - | Jamie
+X 52 556 286 18 L P5 12 #62594f 1.1 0 - | RECIPIENT EMAIL
+B 52 576 286 46 c=#f1ebdf r=14 l=#a3331e/1.5
+X 68 587 260 23 L P4 16 #141210 0 23.2 - | jamie@acme-corp.com
+X 52 636 286 34 L P4 12 #a3331e 0 16.8 - | Gifty can't verify this address. Try another email address for Jamie.
+B 28 900 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 917 334 21 C P6 16 #fbf7ee 0 20.8 - | Continue
+B 28 360 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+V 44 372 40 48 Mini_card #f7931a
+X 96 378 89 18 L P5 12 #62594f 1.1 0 - | YOUR GIFT IS
+X 96 396 198 18 L P6 14 #141210 0 17.5 - | Bitcoin · $100 · 0.00120 BTC
+B 28 712 334 168 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 738 286 18 L P5 12 #62594f 1.1 0 - | YOUR NAME
+B 52 758 286 46 c=#f1ebdf r=14
+X 68 769 260 23 L P4 16 #141210 0 23.2 - | Uncle Chip
+X 52 810 286 51 L P4 12 #62594f 0 16.8 - | Use the name Jamie knows you by: your full name, or what Jamie calls you, like “Uncle Tommy.”
+X 28 976 334 18 C P5 12 #62594f 0 0 - | Sending to a team?
+B 28 1002 334 48 c=#141210/0.1 r=999 l=#141210/1
+X 50 1016 155 21 L P6 16 #62594f 0 20.8 - | Send multiple gifts
+B 296 1014 52 24 c=#141210/0.1 r=999
+X 306 1017 33 18 L P5 12 #4d463e 0 0 - | Soon
+@@S05B
+# h=893
+X 28 130 334 92 L OB 50 #141210 0 46 - | SEND YOUR\nGIFT.
+B 28 262 334 271 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+B 52 290 28 28 c=#141210 r=9999
+X 52 295 28 18 C P6 14 #fbf7ee 0 17.5 - | 1
+X 92 292 246 21 L P6 16 #141210 0 20.8 - | Create an Internet Identity
+X 92 317 246 80 L P4 14 #62594f 0 20.3 - | Your device's passkey (Face ID, fingerprint or PIN) makes one in seconds. It's how you'll access your gift dashboard later.
+B 52 405 28 28 c=#141210 r=9999
+X 52 410 28 18 C P6 14 #fbf7ee 0 17.5 - | 2
+X 92 407 246 21 L P6 16 #141210 0 20.8 - | Pay from any Bitcoin app
+X 92 432 246 80 L P4 14 #62594f 0 20.3 - | We'll show an address and the exact amount. Send it from a Bitcoin app on this phone or scan from another device.
+B 28 765 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 782 334 21 C P6 16 #fbf7ee 0 20.8 - | Continue
+@@S06B
+# h=864
+X 28 130 334 18 L P5 12 #141210 1.1 0 - | WAITING FOR YOUR BITCOIN
+X 28 152 144 57 L P7 38 #141210 0 0 - | 126,620
+X 178 181 22 18 L P6 12 #141210 0 0 - | sat
+X 28 204 334 17 L P4 12 #141210 0 16.8 - | Send exactly this: 0.00126620 BTC. Bitcoin only.
+X 28 225 334 17 L P4 12 #141210 0 16.8 - o=0.6 | Your gift link is ready to share once this lands.
+B 28 250 334 136 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 272 88 20 L P4 14 #62594f 0 20.3 - | Gift to Jamie
+X 261 273 81 18 R P6 14 #141210 0 17.5 - | 120,500 sat
+B 48 299 294 1 c=#e4dccb
+X 48 308 104 20 L P4 14 #62594f 0 20.3 - | Processing fee
+X 274 309 68 18 R P6 14 #141210 0 17.5 - | 6,000 sat
+B 48 335 294 1 c=#e4dccb
+X 48 344 88 20 L P4 14 #62594f 0 20.3 - | Deposit fees
+X 291 345 51 18 R P6 14 #141210 0 17.5 - | 120 sat
+B 28 402 334 104 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 426 286 18 L P5 12 #62594f 1.1 0 - | DEPOSIT ADDRESS
+X 52 446 286 48 L MM 14 #141210 0 24 - | bc1q 8f2k 9x0v 4mzp 7wq3\nh5rt e2ly n6cu d8sa jk4t
+B 28 526 135 44 c=#fbf7ee r=999 d=0,6,16,-2,#000000/0.1
+X 28 541 135 18 C P6 12 #141210 1.1 0 - | COPY ADDRESS
+B 173 526 135 44 c=#fbf7ee r=999 d=0,6,16,-2,#000000/0.1
+X 173 541 135 18 C P6 12 #141210 1.1 0 - | COPY AMOUNT
+B 318 526 44 44 c=#fbf7ee r=9999 d=0,6,16,-2,#000000/0.1
+V 330 538 20 20 qr-code #0a0a0a
+B 28 582 334 64 c=#efe9dc r=24
+X 52 600 254 18 L P6 14 #141210 0 17.5 - | Pay from your balance
+X 52 618 254 17 L P4 12 #62594f 0 16.8 - | 126,520 sat + 10 sat fee. Settles in seconds.
+V 318 604 20 20 arrow-right #0a0a0a
+B 28 666 334 58 c=#efe9dc r=24
+V 52 685 20 20 warning-circle #0a0a0a
+X 84 678 254 34 L P4 12 #62594f 0 16.8 - | Bitcoin only, exact amount. A send below the minimum shown here never converts.
+B 28 732 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 749 334 21 C P6 16 #fbf7ee 0 20.8 - | Pay with a Bitcoin app
+@@S06c
+# h=1024
+X 28 98 334 46 L OB 50 #141210 0 46 - | IT’S FUNDED.
+X 28 158 334 40 L P4 14 #141210 0 20.3 - | Now it’s yours to deliver. Choose how to send it to Jamie.
+B 28 234 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+V 44 246 40 48 Mini_card #f7931a
+X 96 252 89 18 L P5 12 #62594f 1.1 0 - | YOUR GIFT IS
+X 96 270 198 18 L P6 14 #141210 0 17.5 - | Bitcoin · $100 · 0.00120 BTC
+B 28 338 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 355 334 21 C P6 16 #fbf7ee 0 20.8 - | Text
+B 28 406 334 56 r=999 l=#141210/1.5
+X 28 423 334 21 C P6 16 #141210 0 20.8 - | WhatsApp
+B 28 474 334 56 r=999 l=#141210/1.5
+X 28 491 334 21 C P6 16 #141210 0 20.8 - | Email
+B 28 542 334 56 r=999 l=#141210/1.5
+X 28 559 334 21 C P6 16 #141210 0 20.8 - | More
+B 28 610 334 56 r=999 l=#141210/1.5
+X 28 627 334 21 C P6 16 #141210 0 20.8 - | Copy link
+B 28 690 334 308 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 710 294 18 L P5 12 #141210 0 0 - | HOW THIS WORKS
+X 48 740 294 84 L P4 14 #141210 0 0 - | 1. Tap {P6 14 #141210}Text{P4 14 #141210}, {P6 14 #141210}WhatsApp{P4 14 #141210} or {P6 14 #141210}Email{P4 14 #141210}. That app opens with the gift image and link already in a new message. {P6 14 #141210}More{P4 14 #141210} opens your phone’s own share sheet.
+X 48 836 294 40 L P4 14 #141210 0 20.3 - | 2. You choose who it goes to, and you send it.
+X 48 888 294 90 L P6 14 #141210 0 17.5 - | 3. Gifty hasn’t emailed Jamie and won’t send reminders, unless you switch to Gifty before it’s opened. We’ll email you when it’s funded and opened. Following up with Jamie is up to you.
+@@S06d
+# h=957
+X 28 78 334 46 L OB 50 #141210 0 46 - | IT’S FUNDED.
+X 28 134 334 34 L P4 12 #62594f 0 16.8 - | Here’s what Jamie will see. The gift image and link are copied into your message.
+B 20 208 350 681 c=#ffd000 r=24 d=0,6,16,-2,#000000/0.1
+B 20 208 350 150 img rr=24,24,0,0
+X 44 381 302 62 L OB 34 #141210 0 31.3 - | HAPPY BIRTHDAY, JAMIE.
+B 44 469 302 72 c=#fbf7ee r=24
+V 60 481 40 48 Mini_card #f7931a
+X 112 487 180 18 L P5 12 #62594f 1.1 0 - | UNCLE CHIP SENT YOU
+X 112 505 180 18 L P6 14 #141210 0 17.5 - | $100 in Bitcoin
+B 44 557 302 96 c=#fbf7ee r=24
+X 68 577 254 18 L P5 12 #62594f 1.1 0 - | A NOTE FROM UNCLE CHIP
+X 68 599 254 40 L P4 14 #141210 0 20.3 - | Happy birthday, Jamie! Hope this one kicks off something big.
+B 44 675 302 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 44 692 302 21 C P6 16 #fbf7ee 0 20.8 - | Send via email
+B 44 745 302 56 r=999 l=#141210/1.5
+X 44 762 302 21 C P6 16 #141210 0 20.8 - | Send via text
+B 44 815 302 56 r=999 l=#141210/1.5
+X 44 832 302 21 C P6 16 #141210 0 20.8 - | Send via WhatsApp
+@@U01
+# h=844
+X 28 88 334 92 L OB 50 #141210 0 46 - | GIFTY IS UNAVAILABLE.
+X 28 196 334 69 L P4 16 #141210 0 23.2 - | Gifty isn’t responding right now. Please try again in a few minutes. If it keeps happening, report an issue.
+B 28 281 334 58 r=28 l=#141210/1
+X 29 298 332 24 C P6 16 #141210 0 0 - | Try again
+X 28 355 334 18 C P5 14 #141210 0 17.5 - | Need help? Report an issue

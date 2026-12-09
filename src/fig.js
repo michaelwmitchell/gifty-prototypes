@@ -1,10 +1,11 @@
   /* ================= Figma line-format screens -> HTML, adapted to the column width CW ================= */
+  var FIGGEN={};
   var FIGFONT={P3:[300,"'Poppins'"],P4:[400,"'Poppins'"],P5:[500,"'Poppins'"],P6:[600,"'Poppins'"],P7:[700,"'Poppins'"],PI:[400,"'Poppins'"],OB:[700,"'Oswald'"],MM:[500,"'JetBrains Mono'"]};
   function fcol(s){if(!s)return 'transparent';var a=1,i=s.indexOf('/');if(i>0){a=+s.slice(i+1);s=s.slice(0,i)}var n=parseInt(s.slice(1),16);return a<1?'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')':'#'+('000000'+n.toString(16)).slice(-6)}
   function fadapt(x,w){var d=CW-390;if(!d)return [x,w];var L=x,R=390-x-w;
     if(R<=62&&w>=150&&L<=110)return [x,w+d];if(R<=62)return [x+d,w];if(Math.abs(L-R)<=8)return [x+d/2,w];return [x,w]}
   function approx(t){if(/^(S0[1-7]|T0[1-3])/.test(state.id||''))return t;return t.replace(/(^|[^≈\w.,])(\$\d)/g,'$1≈$2')}
-  function ftxt(t){var A=AMT[state.amt]||AMT[100];t=occSub(approx(t));return t.replace(/\$100\b/g,'$'+state.amt).replace(/0\.00120 BTC/g,A.btc+' BTC').replace(/\\n/g,'<br>')}
+  function ftxt(t){var A=AMT[state.amt]||AMT[100];t=occSub(approx(t));return t.replace(/\$100\b/g,'$'+state.amt).replace(/0\.00120?5? BTC/g,A.btc+' BTC').replace(/\\n/g,'<br>')}
   function fkv(tok,k){for(var i=0;i<tok.length;i++)if(tok[i].indexOf(k+'=')===0)return tok[i].slice(k.length+1);return null}
   function ficon(name,x,y,w,h,c){var s='';
     if(/BTC/.test(name))s=BTC;else if(/warning/.test(name))s=IC.warn;else if(/arrow-ri/.test(name))s=IC.arr;else if(/qr/.test(name))s=IC.qr;else if(/check|ok/.test(name))s=IC.ok;else if(/clock|time/.test(name))s=IC.clk;
@@ -30,7 +31,9 @@
     L=L.replace(/X (\d+) ([\d.]+) 44 15 C P6 10 #[0-9a-f]+ 0 0 - \| (24H|7D|1M|1Y|5Y|MAX)/g,function(m,x,y,t){var on=t===cur;cy=+y-7;hits.push([+x,cy,44,28,'rng:'+t]);return (on?'B '+x+' '+cy+' 44 28 c=#141210 r=14\n':'')+'X '+x+' '+y+' 44 15 C P6 10 '+(on?'#fbf7ee':'#6e6459')+' 0 0 - | '+t});
     L=L.replace(/X (\d+) ([\d.]+) 90 17 L P6 11 #3f7d58 0 0 - \| ▲ 2\.4% today/,function(m,x,y){return 'X '+x+' '+y+' 120 17 L P6 11 #3f7d58 0 0 - | '+RNG[cur]});
     return {l:L,h:hits}}
-  function figScreen(key){return function(){var D0=FIGDATA[key],rf=rngFix(D0.lines),D=Object.assign({},D0,{lines:rf.l,hits:(D0.hits||[]).concat(rf.h.map(function(q){return q.slice()}))}),lines=D.lines.split('\n'),o='',sy=0,sx=0,sh=0,sstack=null,sver=false,sc=null,h=844,btns=[],texts=[],barN=0,barT=0,cmax=0,hdr=null,i,t,tok,ln;
+  function genMerge(key){var D=FIGDATA[key],G=FIGGEN[key];if(!G||!D)return D;var old=(D.lines||'').split('\n'),hd=[],i=0;for(;i<old.length;i++){if(old[i].charAt(0)==='#'||old[i].indexOf('hdr')===0||/^P \d/.test(old[i]))hd.push(old[i]);else break}
+    var g=G.split('\n'),h=g[0],o=Object.assign({},D);var t=hd.length&&hd[0].charAt(0)==='#'?hd[0].replace(/ h=\d+/,'')+' '+h.slice(2):'# '+key+' '+h.slice(2);o.lines=[t].concat(hd.slice(1),g.slice(1)).join('\n');return o}
+  function figScreen(key){return function(){var D0=genMerge(key),rf=rngFix(D0.lines),D=Object.assign({},D0,{lines:rf.l,hits:(D0.hits||[]).concat(rf.h.map(function(q){return q.slice()}))}),lines=D.lines.split('\n'),o='',sy=0,sx=0,sh=0,sstack=null,sver=false,sc=null,h=844,btns=[],texts=[],barN=0,barT=0,cmax=0,hdr=null,i,t,tok,ln;
     for(i=0;i<lines.length;i++){ln=lines[i];if(!ln||ln.charAt(0)==='#'){if(ln.charAt(0)==='#'){var m=/ h=(\d+)/.exec(ln);if(m)h=+m[1]}continue}
       if(ln.charAt(0)==='S'&&ln.charAt(1)===' '){var sp=ln.split(' ');sstack=o;o='';sy=+sp[1];sh=+sp[2];sc=sp[3]==='c'?[+sp[4],+sp[5]]:null;continue}
       if(ln.indexOf('SY ')===0){var sq=ln.split(' ');sstack=o;o='';sx=+sq[1];sy=+sq[2];sver=[+sq[3],+sq[4],+sq[5]];continue}

@@ -60,21 +60,22 @@ var FLOAT_CTA=true;
   try{var sv=localStorage.getItem('gp_float');if(sv==='0')state.fl=0;else state.fl=1}catch(e){state.fl=1}
   var grp=[],shift=0,raf=0;
   function clear(){grp.forEach(function(e){e.style.transform='';e.style.boxShadow=e.dataset.fsh||'';e.style.zIndex='';delete e.dataset.fsh});grp=[];shift=0}
+  function dark(e){var c=getComputedStyle(e).backgroundColor,m=/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(c);return !!m&&(m[4]===undefined||+m[4]>.5)&&+m[1]<70&&+m[2]<70&&+m[3]<70}
+  function group(scr,R){var t=3*SC,g=[];
+    scr.querySelectorAll('*').forEach(function(e){var q=e.getBoundingClientRect();
+      if(q.width&&q.left>=R.left-t&&q.right<=R.right+t&&q.top>=R.top-t&&q.bottom<=R.bottom+t)g.push(e)});
+    return g.filter(function(e){var p=e.parentElement;while(p&&p!==scr){if(g.indexOf(p)>-1)return false;p=p.parentElement}return true})}
   function pick(){
-    var scr=document.querySelector('.scr');if(!scr)return null;var best=null;
+    var scr=document.querySelector('.scr');if(!scr)return null;var sr=scr.getBoundingClientRect(),c=[];
     scr.querySelectorAll('[data-act]').forEach(function(e){
       var r=e.getBoundingClientRect(),w=r.width/SC,h=r.height/SC;
       if(w<280||h<44||h>68)return;
-      if(!best||r.bottom>best.r.bottom)best={e:e,r:r}});
-    if(!best)return null;
-    var sr=scr.getBoundingClientRect();
-    if((best.r.top-sr.top)/SC<H*0.45)return null; /* only a bottom-area button */
-    var R=best.r,t=3*SC,g=[];
-    scr.querySelectorAll('*').forEach(function(e){
-      var q=e.getBoundingClientRect();
-      if(q.width&&q.left>=R.left-t&&q.right<=R.right+t&&q.top>=R.top-t&&q.bottom<=R.bottom+t)g.push(e)});
-    g=g.filter(function(e){var p=e.parentElement;while(p&&p!==scr){if(g.indexOf(p)>-1)return false;p=p.parentElement}return true});
-    return {g:g,r:R}}
+      if((r.top-sr.top)/SC<H*0.45)return;
+      c.push({e:e,r:r})});
+    c.sort(function(a,b){return b.r.bottom-a.r.bottom});
+    for(var i=0;i<c.length;i++){var g=group(scr,c[i].r);
+      if(g.some(function(e){return dark(e)||[].some.call(e.querySelectorAll('*'),dark)}))return {g:g,r:c[i].r}}
+    return null}
   function place(){
     raf=0;
     if(!FLOAT_CTA||!state.fl||!isNarrow()||!grp.length)return;

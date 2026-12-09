@@ -1,0 +1,15 @@
+@@S08z
+# h=861
+X 28 126 334 92 L OB 50 #141210 0 46 - | CAN'T BE DELIVERED.
+X 28 234 334 46 L P4 16 #141210 0 23.2 - | This gift can't be delivered, so it can't be opened.
+B 28 296 334 136 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 318 33 20 L P4 14 #62594f 0 20.3 - | Sent
+X 293 319 49 18 R P6 14 #141210 0 17.5 - | Sep 29
+B 48 345.4 294 1.3 c=#e4dccb
+X 48 354 58 20 L P4 14 #62594f 0 20.3 - | Amount
+X 261 355 81 18 R P6 14 #141210 0 17.5 - | 120,500 sat
+B 48 381.4 294 1.3 c=#e4dccb
+X 48 390 74 20 L P4 14 #62594f 0 20.3 - | Take back
+X 239 391 103 18 R P6 14 #141210 0 17.5 - | Available now
+B 28 448 334 56 c=#141210 r=9999
+X 84.5 464 223 24 L P6 16 #fbf7ee 0 0 - | Take back what's in the gift

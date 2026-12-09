@@ -253,11 +253,11 @@ window.GIFTY_PROTOTYPES={"commentsUrl": "https://script.google.com/macros/s/AKfy
   function prog(n,t){t=t||4;var o='',g=12,w=(CW-56-g*(t-1))/t;for(var i=0;i<t;i++)o+=box(28+(w+g)*i,118,w,4,{bg:IN,r:2,op:i<n?1:.28});return o}
   function head(l1,l2,s,w){return '<div class="hl" style="left:28px;top:146px;width:'+w+'px;font-size:'+s+'px">'+l1+'<br>'+l2+'</div>'}
   function sub(t,w){return tx(28,258,t,{s:14,w:w||(CW-60),wrap:1})}
-  function hrow(n,title,stepTxt){title=title||'SEND A GIFT';stepTxt=stepTxt==null?'STEP 0'+n+' / 04':stepTxt;return '<div style="left:26px;top:76px;width:'+(CW-54)+'px;height:32px">'
+  function hrow(n,title,stepTxt){title=title||'SEND A GIFT';stepTxt=stepTxt==null?'STEP 0'+n+' / 04':stepTxt;return '<div style="left:28px;top:78px;width:'+(CW-54)+'px;height:32px">'
     +'<div style="left:0;top:4px;width:24px;height:24px" data-act="back">'+CARET+'</div>'
-    +tx(28,8,'BACK',{f:5,s:10,ls:1.4,attr:'data-act="back"'})
-    +tx((CW-54)/2,8,title,{f:7,s:10,ls:1.4,w:160,a:'c'})
-    +tx(CW-54,8,stepTxt,{f:5,s:10,ls:1.4,w:160,a:'r'})+'</div>'}
+    +tx(28,8,'BACK',{f:5,s:12,ls:1.4,attr:'data-act="back"'})
+    +tx((CW-54)/2,8,title,{f:7,s:12,ls:1.4,w:160,a:'c'})
+    +tx(CW-54,8,stepTxt,{f:5,s:12,ls:1.4,w:160,a:'r'})+'</div>'}
   function strip(){var A=AMT[state.amt];
     return box(28,312,(CW-56),72,{bg:CR,r:24,sh:SH2,clip:1,led:1,in:
       box(16,12,40,48,{bg:IN,r:12,clip:1,in:box(8,12,24,24,{in:BTC})})
@@ -591,12 +591,13 @@ window.GIFTY_PROTOTYPES={"commentsUrl": "https://script.google.com/macros/s/AKfy
 
 var FIGDATA={};
   /* ================= Figma line-format screens -> HTML, adapted to the column width CW ================= */
+  var FIGGEN={};
   var FIGFONT={P3:[300,"'Poppins'"],P4:[400,"'Poppins'"],P5:[500,"'Poppins'"],P6:[600,"'Poppins'"],P7:[700,"'Poppins'"],PI:[400,"'Poppins'"],OB:[700,"'Oswald'"],MM:[500,"'JetBrains Mono'"]};
   function fcol(s){if(!s)return 'transparent';var a=1,i=s.indexOf('/');if(i>0){a=+s.slice(i+1);s=s.slice(0,i)}var n=parseInt(s.slice(1),16);return a<1?'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')':'#'+('000000'+n.toString(16)).slice(-6)}
   function fadapt(x,w){var d=CW-390;if(!d)return [x,w];var L=x,R=390-x-w;
     if(R<=62&&w>=150&&L<=110)return [x,w+d];if(R<=62)return [x+d,w];if(Math.abs(L-R)<=8)return [x+d/2,w];return [x,w]}
   function approx(t){if(/^(S0[1-7]|T0[1-3])/.test(state.id||''))return t;return t.replace(/(^|[^≈\w.,])(\$\d)/g,'$1≈$2')}
-  function ftxt(t){var A=AMT[state.amt]||AMT[100];t=occSub(approx(t));return t.replace(/\$100\b/g,'$'+state.amt).replace(/0\.00120 BTC/g,A.btc+' BTC').replace(/\\n/g,'<br>')}
+  function ftxt(t){var A=AMT[state.amt]||AMT[100];t=occSub(approx(t));return t.replace(/\$100\b/g,'$'+state.amt).replace(/0\.00120?5? BTC/g,A.btc+' BTC').replace(/\\n/g,'<br>')}
   function fkv(tok,k){for(var i=0;i<tok.length;i++)if(tok[i].indexOf(k+'=')===0)return tok[i].slice(k.length+1);return null}
   function ficon(name,x,y,w,h,c){var s='';
     if(/BTC/.test(name))s=BTC;else if(/warning/.test(name))s=IC.warn;else if(/arrow-ri/.test(name))s=IC.arr;else if(/qr/.test(name))s=IC.qr;else if(/check|ok/.test(name))s=IC.ok;else if(/clock|time/.test(name))s=IC.clk;
@@ -622,7 +623,9 @@ var FIGDATA={};
     L=L.replace(/X (\d+) ([\d.]+) 44 15 C P6 10 #[0-9a-f]+ 0 0 - \| (24H|7D|1M|1Y|5Y|MAX)/g,function(m,x,y,t){var on=t===cur;cy=+y-7;hits.push([+x,cy,44,28,'rng:'+t]);return (on?'B '+x+' '+cy+' 44 28 c=#141210 r=14\n':'')+'X '+x+' '+y+' 44 15 C P6 10 '+(on?'#fbf7ee':'#6e6459')+' 0 0 - | '+t});
     L=L.replace(/X (\d+) ([\d.]+) 90 17 L P6 11 #3f7d58 0 0 - \| ▲ 2\.4% today/,function(m,x,y){return 'X '+x+' '+y+' 120 17 L P6 11 #3f7d58 0 0 - | '+RNG[cur]});
     return {l:L,h:hits}}
-  function figScreen(key){return function(){var D0=FIGDATA[key],rf=rngFix(D0.lines),D=Object.assign({},D0,{lines:rf.l,hits:(D0.hits||[]).concat(rf.h.map(function(q){return q.slice()}))}),lines=D.lines.split('\n'),o='',sy=0,sx=0,sh=0,sstack=null,sver=false,sc=null,h=844,btns=[],texts=[],barN=0,barT=0,cmax=0,hdr=null,i,t,tok,ln;
+  function genMerge(key){var D=FIGDATA[key],G=FIGGEN[key];if(!G||!D)return D;var old=(D.lines||'').split('\n'),hd=[],i=0;for(;i<old.length;i++){if(old[i].charAt(0)==='#'||old[i].indexOf('hdr')===0||/^P \d/.test(old[i]))hd.push(old[i]);else break}
+    var g=G.split('\n'),h=g[0],o=Object.assign({},D);var t=hd.length&&hd[0].charAt(0)==='#'?hd[0].replace(/ h=\d+/,'')+' '+h.slice(2):'# '+key+' '+h.slice(2);o.lines=[t].concat(hd.slice(1),g.slice(1)).join('\n');return o}
+  function figScreen(key){return function(){var D0=genMerge(key),rf=rngFix(D0.lines),D=Object.assign({},D0,{lines:rf.l,hits:(D0.hits||[]).concat(rf.h.map(function(q){return q.slice()}))}),lines=D.lines.split('\n'),o='',sy=0,sx=0,sh=0,sstack=null,sver=false,sc=null,h=844,btns=[],texts=[],barN=0,barT=0,cmax=0,hdr=null,i,t,tok,ln;
     for(i=0;i<lines.length;i++){ln=lines[i];if(!ln||ln.charAt(0)==='#'){if(ln.charAt(0)==='#'){var m=/ h=(\d+)/.exec(ln);if(m)h=+m[1]}continue}
       if(ln.charAt(0)==='S'&&ln.charAt(1)===' '){var sp=ln.split(' ');sstack=o;o='';sy=+sp[1];sh=+sp[2];sc=sp[3]==='c'?[+sp[4],+sp[5]]:null;continue}
       if(ln.indexOf('SY ')===0){var sq=ln.split(' ');sstack=o;o='';sx=+sq[1];sy=+sq[2];sver=[+sq[3],+sq[4],+sq[5]];continue}
@@ -1649,6 +1652,310 @@ function ledgerWide(kind,f){var S=kind==='S',x0=(CW-616)/2,IN2='#141210',MU2='#6
   else{for(var k=0;k<3;k++)o+=box(x+70+k*52,y+64,46,6,{bg:k<r.L?'#2f6b47':'#e4dccb',r:3});o+=tx(x+cw-14,y+59,r.L+' of 3',{s:10,c:MU2,w:44,a:'r'})}});
  o+=box(x0,by,616,56,{bg:IN2,r:28,sh:'0 8px 9px rgba(20,18,15,.22)',attr:'data-act="tosend"'})+tx(x0+308,by+16,'Send another gift',{f:6,s:16,c:CR,w:616,a:'c',np:1});
  return {h:Math.max(844,by+56+60),html:logo()+menu()+o}}
+/* generated by tools/gen.py from figma-export/*.txt. Do not edit by hand. */
+FIGGEN['S08b']=`# h=972
+B 28 820 334 56 r=999 l=#141210/1.5 d=0,8,18,-4,#14120f/0.2
+X 28 836 334 24 C P6 16 #141210 0 0 - | Resend email
+B 152 126 66 22 c=#efe9dc r=11
+X 164 128 44 18 L P6 12 #62594f 0 0 - | Sealed
+X 152 171 54 33 L P6 22 #141210 0 0 - | Sam
+X 152 206 174 20 L P4 14 #141210 0 20.3 - | Graduation · Sent Sep 29
+B 28 118 104 104 c=#f1ebdf r=29
+V 54 144 52 52 BTC #f7931a
+B 28 546 334 104 c=#fbf7ee r=24
+X 48 562 294 18 L P5 12 #62594f 1.1 0 - | YOUR NOTE
+X 48 588 294 46 L P4 16 #141210 0 23.2 - | Congratulations, Sam! So proud of you. Spend it, save it or learn from it.
+B 28 662 334 94 c=#fbf7ee r=24
+X 48 678 181 18 L P5 12 #62594f 1.1 0 - | GIFT LINK
+X 48 700 181 40 L P4 14 #62594f 0 20.3 - | View only. Sam signs in to open it.
+B 241 691 101 36 r=999 l=#141210/1
+X 258 700 69 18 L P6 14 #141210 0 17.5 - | Copy link
+B 28 888 334 56 r=999 l=#141210/1.5 d=0,8,18,-4,#14120f/0.2
+X 28 904 334 24 C P6 16 #141210 0 0 - | Delete my details
+X 28 238 129 60 L P7 40 #141210 0 0 - | ≈$250
+X 163 268.9 27 18 L P6 12 #141210 0 0 - | USD
+B 28 322 334 208 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 344 19 20 L P4 14 #62594f 0 20.3 - | To
+X 307 345 35 18 R P6 14 #141210 0 17.5 - | Sam
+B 48 371.4 294 1.3 c=#e4dccb
+X 48 380 68 20 L P4 14 #62594f 0 20.3 - | Delivered
+X 224 381 118 18 R P6 14 #141210 0 17.5 - | By email, Sep 29
+B 48 407.4 294 1.3 c=#e4dccb
+X 48 416 59 20 L P4 14 #62594f 0 20.3 - | Opened
+X 289 417 53 18 R P6 14 #141210 0 17.5 - | Not yet
+B 48 443.4 294 1.3 c=#e4dccb
+X 48 452 57 20 L P4 14 #62594f 0 20.3 - | Lessons
+X 262 453 80 18 R P6 14 #141210 0 17.5 - | 0 of 3 done
+B 48 479.4 294 1.3 c=#e4dccb
+X 48 488 112 20 L P4 14 #62594f 0 20.3 - | Claimable from
+X 255 489 87 18 R P6 14 #141210 0 17.5 - | Jun 12, 2036`;
+FIGGEN['S08x']=`# h=972
+B 28 820 334 56 r=999 l=#141210/1.5 d=0,8,18,-4,#14120f/0.2
+X 28 836 334 24 C P6 16 #141210 0 0 - | Resend email
+B 152 126 66 22 c=#efe9dc r=11
+X 164 128 44 18 L P6 12 #62594f 0 0 - | Sealed
+X 152 171 54 33 L P6 22 #141210 0 0 - | Sam
+X 152 206 174 20 L P4 14 #141210 0 20.3 - | Graduation · sent Sep 29
+B 28 118 104 104 c=#f1ebdf r=29
+V 54 144 52 52 BTC #f7931a
+B 28 546 334 104 c=#fbf7ee r=24
+X 48 562 294 18 L P5 12 #62594f 1.1 0 - | YOUR NOTE
+X 48 588 294 46 L P4 16 #141210 0 23.2 - | Congratulations, Sam! So proud of you. Spend it, save it or learn from it.
+B 28 662 334 94 c=#fbf7ee r=24
+X 48 678 181 18 L P5 12 #62594f 1.1 0 - | GIFT LINK
+X 48 700 181 40 L P4 14 #62594f 0 20.3 - | View only. Sam signs in to open it.
+B 241 691 101 36 r=999 l=#141210/1
+X 258 700 69 18 L P6 14 #141210 0 17.5 - | Copy link
+B 28 888 334 56 r=999 l=#141210/1.5 d=0,8,18,-4,#14120f/0.2
+X 28 904 334 24 C P6 16 #141210 0 0 - | Delete my details
+X 28 238 129 60 L P7 40 #141210 0 0 - | ≈$250
+X 163 268.9 27 18 L P6 12 #141210 0 0 - | USD
+B 28 322 334 208 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 344 19 20 L P4 14 #62594f 0 20.3 - | To
+X 307 345 35 18 R P6 14 #141210 0 17.5 - | Sam
+B 48 371.4 294 1.3 c=#e4dccb
+X 48 380 58 20 L P4 14 #62594f 0 20.3 - | Delivery
+X 219 381 123 18 R P6 14 #141210 0 17.5 - | Bounced · Sep 29
+B 48 407.4 294 1.3 c=#e4dccb
+X 48 416 59 20 L P4 14 #62594f 0 20.3 - | Opened
+X 289 417 53 18 R P6 14 #141210 0 17.5 - | Not yet
+B 48 443.4 294 1.3 c=#e4dccb
+X 48 452 57 20 L P4 14 #62594f 0 20.3 - | Lessons
+X 262 453 80 18 R P6 14 #141210 0 17.5 - | 0 of 3 done
+B 48 479.4 294 1.3 c=#e4dccb
+X 48 488 112 20 L P4 14 #62594f 0 20.3 - | Claimable from
+X 255 489 87 18 R P6 14 #141210 0 17.5 - | Jun 12, 2036`;
+FIGGEN['S08y']=`# h=859
+X 28 126 334 92 L OB 50 #141210 0 46 - | CAN'T BE DELIVERED.
+X 28 234 334 46 L P4 16 #141210 0 23.2 - | This gift can't be delivered, so it can't be opened.
+X 28 296 334 46 L P4 16 #62594f 0 23.2 - | You can take back what's in it after {date}.
+B 28 358 334 136 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 380 33 20 L P4 14 #62594f 0 20.3 - | Sent
+X 293 381 49 18 R P6 14 #141210 0 17.5 - | Sep 29
+B 48 407.4 294 1.3 c=#e4dccb
+X 48 416 58 20 L P4 14 #62594f 0 20.3 - | Amount
+X 261 417 81 18 R P6 14 #141210 0 17.5 - | 120,500 sat
+B 48 443.4 294 1.3 c=#e4dccb
+X 48 452 111 20 L P4 14 #62594f 0 20.3 - | Take back after
+X 254 453 88 18 R P6 14 #141210 0 17.5 - | Mar 14, 2027`;
+FIGGEN['S08z']=`# h=861
+X 28 126 334 92 L OB 50 #141210 0 46 - | CAN'T BE DELIVERED.
+X 28 234 334 46 L P4 16 #141210 0 23.2 - | This gift can't be delivered, so it can't be opened.
+B 28 296 334 136 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 318 33 20 L P4 14 #62594f 0 20.3 - | Sent
+X 293 319 49 18 R P6 14 #141210 0 17.5 - | Sep 29
+B 48 345.4 294 1.3 c=#e4dccb
+X 48 354 58 20 L P4 14 #62594f 0 20.3 - | Amount
+X 261 355 81 18 R P6 14 #141210 0 17.5 - | 120,500 sat
+B 48 381.4 294 1.3 c=#e4dccb
+X 48 390 74 20 L P4 14 #62594f 0 20.3 - | Take back
+X 239 391 103 18 R P6 14 #141210 0 17.5 - | Available now
+B 28 448 334 56 c=#141210 r=999
+X 84.5 464 223 24 L P6 16 #fbf7ee 0 0 - | Take back what's in the gift`;
+FIGGEN['S02b']=`# h=1074
+X 28 150 330 138 L OB 50 #141210 0 46 - | WHO IS THE\\nLUCKY PERSON?
+X 28 304 330 20 L P4 14 #141210 0 20.3 - | They don't need a Bitcoin app, just an email.
+B 28 448 334 248 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 474 286 18 L P5 12 #62594f 1.1 0 - | RECIPIENT NAME
+B 52 494 286 46 c=#f1ebdf r=14
+X 68 505 260 23 L P4 16 #141210 0 23.2 - | Jamie
+X 52 556 286 18 L P5 12 #62594f 1.1 0 - | RECIPIENT EMAIL
+B 52 576 286 46 c=#f1ebdf r=14 l=#a3331e/1.5
+X 68 587 260 23 L P4 16 #141210 0 23.2 - | jamie@acme-corp.com
+X 52 636 286 34 L P4 12 #a3331e 0 16.8 - | Gifty can't verify this address. Try another email address for Jamie.
+B 28 900 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 917 334 21 C P6 16 #fbf7ee 0 20.8 - | Continue
+B 28 360 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+V 44 372 40 48 Mini_card #f7931a
+X 96 378 89 18 L P5 12 #62594f 1.1 0 - | YOUR GIFT IS
+X 96 396 198 18 L P6 14 #141210 0 17.5 - | Bitcoin · $100 · 0.00120 BTC
+B 28 712 334 168 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 738 286 18 L P5 12 #62594f 1.1 0 - | YOUR NAME
+B 52 758 286 46 c=#f1ebdf r=14
+X 68 769 260 23 L P4 16 #141210 0 23.2 - | Uncle Chip
+X 52 810 286 51 L P4 12 #62594f 0 16.8 - | Use the name Jamie knows you by: your full name, or what Jamie calls you, like “Uncle Tommy.”
+X 28 976 334 18 C P5 12 #62594f 0 0 - | Sending to a team?
+B 28 1002 334 48 c=#141210/0.1 r=999 l=#141210/1
+X 50 1016 155 21 L P6 16 #62594f 0 20.8 - | Send multiple gifts
+B 296 1014 52 24 c=#141210/0.1 r=999
+X 306 1017 33 18 L P5 12 #4d463e 0 0 - | Soon`;
+FIGGEN['S05B']=`# h=893
+X 28 130 334 92 L OB 50 #141210 0 46 - | SEND YOUR\\nGIFT.
+B 28 262 334 271 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+B 52 290 28 28 c=#141210 r=9999
+X 52 295 28 18 C P6 14 #fbf7ee 0 17.5 - | 1
+X 92 292 246 21 L P6 16 #141210 0 20.8 - | Create an Internet Identity
+X 92 317 246 80 L P4 14 #62594f 0 20.3 - | Your device's passkey (Face ID, fingerprint or PIN) makes one in seconds. It's how you'll access your gift dashboard later.
+B 52 405 28 28 c=#141210 r=9999
+X 52 410 28 18 C P6 14 #fbf7ee 0 17.5 - | 2
+X 92 407 246 21 L P6 16 #141210 0 20.8 - | Pay from any Bitcoin app
+X 92 432 246 80 L P4 14 #62594f 0 20.3 - | We'll show an address and the exact amount. Send it from a Bitcoin app on this phone or scan from another device.
+B 28 765 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 782 334 21 C P6 16 #fbf7ee 0 20.8 - | Continue`;
+FIGGEN['S06B']=`# h=864
+X 28 130 334 18 L P5 12 #141210 1.1 0 - | WAITING FOR YOUR BITCOIN
+X 28 152 144 57 L P7 38 #141210 0 0 - | 126,620
+X 178 181 22 18 L P6 12 #141210 0 0 - | sat
+X 28 204 334 17 L P4 12 #141210 0 16.8 - | Send exactly this: 0.00126620 BTC. Bitcoin only.
+X 28 225 334 17 L P4 12 #141210 0 16.8 - o=0.6 | Your gift link is ready to share once this lands.
+B 28 250 334 136 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 272 88 20 L P4 14 #62594f 0 20.3 - | Gift to Jamie
+X 261 273 81 18 R P6 14 #141210 0 17.5 - | 120,500 sat
+B 48 299 294 1 c=#e4dccb
+X 48 308 104 20 L P4 14 #62594f 0 20.3 - | Processing fee
+X 274 309 68 18 R P6 14 #141210 0 17.5 - | 6,000 sat
+B 48 335 294 1 c=#e4dccb
+X 48 344 88 20 L P4 14 #62594f 0 20.3 - | Deposit fees
+X 291 345 51 18 R P6 14 #141210 0 17.5 - | 120 sat
+B 28 402 334 104 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 426 286 18 L P5 12 #62594f 1.1 0 - | DEPOSIT ADDRESS
+X 52 446 286 48 L MM 14 #141210 0 24 - | bc1q 8f2k 9x0v 4mzp 7wq3\\nh5rt e2ly n6cu d8sa jk4t
+B 28 526 135 44 c=#fbf7ee r=999 d=0,6,16,-2,#000000/0.1
+X 28 541 135 18 C P6 12 #141210 1.1 0 - | COPY ADDRESS
+B 173 526 135 44 c=#fbf7ee r=999 d=0,6,16,-2,#000000/0.1
+X 173 541 135 18 C P6 12 #141210 1.1 0 - | COPY AMOUNT
+B 318 526 44 44 c=#fbf7ee r=9999 d=0,6,16,-2,#000000/0.1
+V 330 538 20 20 qr-code #0a0a0a
+B 28 582 334 64 c=#efe9dc r=24
+X 52 600 254 18 L P6 14 #141210 0 17.5 - | Pay from your balance
+X 52 618 254 17 L P4 12 #62594f 0 16.8 - | 126,520 sat + 10 sat fee. Settles in seconds.
+V 318 604 20 20 arrow-right #0a0a0a
+B 28 666 334 58 c=#efe9dc r=24
+V 52 685 20 20 warning-circle #0a0a0a
+X 84 678 254 34 L P4 12 #62594f 0 16.8 - | Bitcoin only, exact amount. A send below the minimum shown here never converts.
+B 28 732 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 749 334 21 C P6 16 #fbf7ee 0 20.8 - | Pay with a Bitcoin app`;
+FIGGEN['S06c']=`# h=1024
+X 28 98 334 46 L OB 50 #141210 0 46 - | IT’S FUNDED.
+X 28 158 334 40 L P4 14 #141210 0 20.3 - | Now it’s yours to deliver. Choose how to send it to Jamie.
+B 28 234 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+V 44 246 40 48 Mini_card #f7931a
+X 96 252 89 18 L P5 12 #62594f 1.1 0 - | YOUR GIFT IS
+X 96 270 198 18 L P6 14 #141210 0 17.5 - | Bitcoin · $100 · 0.00120 BTC
+B 28 338 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 355 334 21 C P6 16 #fbf7ee 0 20.8 - | Text
+B 28 406 334 56 r=999 l=#141210/1.5
+X 28 423 334 21 C P6 16 #141210 0 20.8 - | WhatsApp
+B 28 474 334 56 r=999 l=#141210/1.5
+X 28 491 334 21 C P6 16 #141210 0 20.8 - | Email
+B 28 542 334 56 r=999 l=#141210/1.5
+X 28 559 334 21 C P6 16 #141210 0 20.8 - | More
+B 28 610 334 56 r=999 l=#141210/1.5
+X 28 627 334 21 C P6 16 #141210 0 20.8 - | Copy link
+B 28 690 334 308 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 710 294 18 L P5 12 #141210 0 0 - | HOW THIS WORKS
+X 48 740 294 84 L P4 14 #141210 0 0 - | 1. Tap {P6 14 #141210}Text{P4 14 #141210}, {P6 14 #141210}WhatsApp{P4 14 #141210} or {P6 14 #141210}Email{P4 14 #141210}. That app opens with the gift image and link already in a new message. {P6 14 #141210}More{P4 14 #141210} opens your phone’s own share sheet.
+X 48 836 294 40 L P4 14 #141210 0 20.3 - | 2. You choose who it goes to, and you send it.
+X 48 888 294 90 L P6 14 #141210 0 17.5 - | 3. Gifty hasn’t emailed Jamie and won’t send reminders, unless you switch to Gifty before it’s opened. We’ll email you when it’s funded and opened. Following up with Jamie is up to you.`;
+FIGGEN['S06d']=`# h=957
+X 28 78 334 46 L OB 50 #141210 0 46 - | IT’S FUNDED.
+X 28 134 334 34 L P4 12 #62594f 0 16.8 - | Here’s what Jamie will see. The gift image and link are copied into your message.
+B 20 208 350 681 c=#ffd000 r=24 d=0,6,16,-2,#000000/0.1
+B 20 208 350 150 img rr=24,24,0,0
+X 44 381 302 62 L OB 34 #141210 0 31.3 - | HAPPY BIRTHDAY, JAMIE.
+B 44 469 302 72 c=#fbf7ee r=24
+V 60 481 40 48 Mini_card #f7931a
+X 112 487 180 18 L P5 12 #62594f 1.1 0 - | UNCLE CHIP SENT YOU
+X 112 505 180 18 L P6 14 #141210 0 17.5 - | $100 in Bitcoin
+B 44 557 302 96 c=#fbf7ee r=24
+X 68 577 254 18 L P5 12 #62594f 1.1 0 - | A NOTE FROM UNCLE CHIP
+X 68 599 254 40 L P4 14 #141210 0 20.3 - | Happy birthday, Jamie! Hope this one kicks off something big.
+B 44 675 302 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 44 692 302 21 C P6 16 #fbf7ee 0 20.8 - | Send via email
+B 44 745 302 56 r=999 l=#141210/1.5
+X 44 762 302 21 C P6 16 #141210 0 20.8 - | Send via text
+B 44 815 302 56 r=999 l=#141210/1.5
+X 44 832 302 21 C P6 16 #141210 0 20.8 - | Send via WhatsApp`;
+FIGGEN['U01']=`# h=844
+X 28 88 334 92 L OB 50 #141210 0 46 - | GIFTY IS UNAVAILABLE.
+X 28 196 334 69 L P4 16 #141210 0 23.2 - | Gifty isn’t responding right now. Please try again in a few minutes. If it keeps happening, report an issue.
+B 28 281 334 58 r=28 l=#141210/1
+X 29 298 332 24 C P6 16 #141210 0 0 - | Try again
+X 28 355 334 18 C P5 14 #141210 0 17.5 - | Need help? Report an issue`;
+FIGGEN['R02']=`# h=1765
+B 0 0 390 540 c=#5b4a3a
+B 0 0 390 540 g=#14120f/0.3@0,#14120f/0.2@0.4,#14120f/0.9@1
+X 28 262 274 18 L P5 12 #fbf7ee 1.1 0 - | FOR YOUR BIRTHDAY · FROM UNCLE CHIP
+X 28 284 334 156 L OB 56 #fbf7ee 0 51.5 - | HAPPY\\nBIRTHDAY,\\nJAMIE!
+X 28 448 334 23 L P4 16 #fbf7ee 0 23.2 - | Uncle Chip sent you ≈$100 in Bitcoin.
+B 28 482 190 36 r=999 l=#fbf7ee/1.2
+V 42 492 16 16 play #fbf7ee
+X 66 491 125 18 L P5 12 #fbf7ee 0 0 - | Gifty welcome video
+B 28 564 334 290 c=#fbf7ee r=24 d=0,12,30,-4,#000000/0.2
+B 46 582 104 140 c=#141210 r=16
+X 56 592 37 18 L P5 12 #fbf7ee 0 0 - | No. 01
+V 70 616 56 56 BTC #f7931a
+X 56 694 44 18 L P6 12 #fbf7ee 0 0 - | Bitcoin
+B 220 582 124 24 c=#ffd000 r=999
+X 232 585 102 18 L P6 12 #141210 0 0 - | Happy birthday!
+X 168 614 123 18 L P5 12 #62594f 1.1 0 - | FROM UNCLE CHIP
+X 46 730 139 69 L P7 46 #141210 0 0 - | ≈$100
+X 191 768 27 18 L P6 12 #141210 0 0 - | USD
+X 46 801 80 18 L P4 12 #62594f 0 0 - | 0.00120 BTC
+X 46 819 157 17 L P4 12 #62594f 0 16.8 - | 120,500 sat at today's rate
+B 28 878 334 150 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 904 286 18 L P5 12 #62594f 1.1 0 - | A NOTE FROM UNCLE CHIP
+X 52 928 286 34 L P4 12 #141210 0 16.8 - | Happy birthday, Jamie! Hope this one kicks off something big.
+X 52 988 79 18 L P6 14 #141210 0 17.5 - | Uncle Chip
+B 28 1052 334 492 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 1076 145 18 L P5 12 #62594f 1.1 0 - | WHAT HAPPENS NEXT
+B 52 1114 28 28 c=#141210 r=8
+X 63 1119 8 18 L P6 14 #fbf7ee 0 17.5 - | 1
+X 92 1114 246 21 L P6 16 #141210 0 20.8 - | Confirm it’s you
+X 92 1143 246 72 L P4 12 #62594f 0 16.8 - | So we know your gift landed in the right hands. Your email is Gmail, so it’s quick: choose your Google account, then tap {P6 12 #62594f}Allow{P4 12 #62594f} to share your email.
+X 92 1223 246 68 L P4 12 #62594f 0 16.8 - | Using a different email? Internet Identity opens instead. Make a passkey with Face ID or your fingerprint, share your email when asked, then confirm.
+X 92 1299 246 36 L P4 12 #62594f 0 16.8 - | First time? You may see two {P6 12 #62594f}Allow{P4 12 #62594f} screens. That’s expected.
+B 92 1343 214 36 r=999 l=#141210/1.5
+V 106 1353 16 16 play #141210
+X 130 1352 164 18 L P5 12 #141210 0 0 - | How opening works · Video
+B 52 1399 28 28 c=#141210 r=8
+X 61.5 1404 11 18 L P6 14 #fbf7ee 0 17.5 - | 2
+X 92 1399 246 21 L P6 16 #141210 0 20.8 - | Watch 3 short lessons
+X 92 1424 246 34 L P4 12 #62594f 0 16.8 - | Uncle Chip picked them. A few minutes each.
+B 52 1478 28 28 c=#141210 r=8
+X 61.5 1483 11 18 L P6 14 #fbf7ee 0 17.5 - | 3
+X 92 1478 246 21 L P6 16 #141210 0 20.8 - | Claim it
+X 92 1503 246 17 L P4 12 #62594f 0 16.8 - | It’s yours to keep, spend or pass on.
+B 28 1564 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 1580 334 24 C P6 16 #fbf7ee 0 0 - | Open your gift
+X 28 1632 334 36 C P4 12 #141210 0 16.8 - | Just looking doesn’t open your gift or start any clock. Nothing changes until you tap {P6 12 #141210}Open your gift{P4 12 #141210}.
+X 28 1700 334 17 C P4 12 #14120f 0 16.8 - | Uncle Chip via Gifty · app.giftylabs.io`;
+FIGGEN['R02b']=`# h=844
+X 28 28 334 36 C P5 12 #62594f 1.1 0 - | REFERENCE ONLY · THIS SCREEN BELONGS TO INTERNET IDENTITY
+X 28 60 334 18 C P5 14 #62594f 0 17.5 - | id.ai
+B 151 198 88 88 c=#ffd000 r=22
+X 151 226 88 36 C P7 24 #141210 0 0 - | gifty
+X 28 310 334 21 C P6 16 #141210 0 20.8 - | app.giftylabs.io
+X 28 339 334 20 C P4 14 #62594f 0 20.3 - | Gifty: send and open digital gifts.
+B 28 643 334 56 c=#141210 r=14
+X 28 659 334 24 C P6 16 #ffffff 0 0 - | Continue to Gifty
+X 28 719 334 21 C P5 14 #141210 0 0 u | Choose another way`;
+FIGGEN['R04']=`# h=854
+B 28 152 334 200 c=#141210 r=24 d=0,10,28,-4,#000000/0.1
+B 167 226 56 56 c=#fbf7ee r=9999
+V 184 243 22 22 play #141210
+B 52 316 286 3 c=#5c544d r=999
+B 52 316 6 3 c=#fbf7ee r=999
+X 52 296 120 17 L P4 12 #fbf7ee 0 16.8 - o=0.7 | 0:00 / 4:10
+X 28 368 334 18 L P5 12 #141210 1.1 0 - o=0.6 | LESSON 1 · 4:10 · PICKED BY UNCLE CHIP
+X 28 390 334 62 L OB 34 #141210 0 31.3 - | WHAT IS BITCOIN,\\nREALLY?
+X 28 470 334 80 L P4 14 #141210 0 20.3 - o=0.8 | A short, plain explanation of what you are actually holding: a scarce digital bearer asset with no company behind it. Four minutes, no jargon.
+B 28 726 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 743 334 24 C P6 16 #fbf7ee 0 0 - | Mark as completed
+X 28 794 334 34 C P4 12 #141210 0 16.8 - | Watch it through once to mark it complete. No skipping ahead the first time.`;
+FIGGEN['R04b']=`# h=854
+B 28 152 334 200 c=#141210 r=24 d=0,10,28,-4,#000000/0.1
+B 167 226 56 56 c=#fbf7ee r=9999
+V 184 243 22 22 play #141210
+B 52 316 286 3 c=#5c544d r=999
+B 52 316 286 3 c=#fbf7ee r=999
+X 52 296 120 17 L P4 12 #fbf7ee 0 16.8 - o=0.7 | 4:10 / 4:10
+X 28 368 334 18 L P5 12 #141210 1.1 0 - o=0.6 | LESSON 1 · 4:10 · PICKED BY UNCLE CHIP
+X 28 390 334 62 L OB 34 #141210 0 31.3 - | WHAT IS BITCOIN,\\nREALLY?
+X 28 470 334 80 L P4 14 #141210 0 20.3 - o=0.8 | A short, plain explanation of what you are actually holding: a scarce digital bearer asset with no company behind it. Four minutes, no jargon.
+B 28 726 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 743 334 21 C P6 16 #fbf7ee 0 20.8 - | Mark as completed
+X 28 794 334 17 C P4 12 #141210 0 16.8 - | Nice. You can skip around and rewatch any time now.`;
 
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)';
@@ -2227,21 +2534,22 @@ var FLOAT_CTA=true;
   try{var sv=localStorage.getItem('gp_float');if(sv==='0')state.fl=0;else state.fl=1}catch(e){state.fl=1}
   var grp=[],shift=0,raf=0;
   function clear(){grp.forEach(function(e){e.style.transform='';e.style.boxShadow=e.dataset.fsh||'';e.style.zIndex='';delete e.dataset.fsh});grp=[];shift=0}
+  function dark(e){var c=getComputedStyle(e).backgroundColor,m=/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(c);return !!m&&(m[4]===undefined||+m[4]>.5)&&+m[1]<70&&+m[2]<70&&+m[3]<70}
+  function group(scr,R){var t=3*SC,g=[];
+    scr.querySelectorAll('*').forEach(function(e){var q=e.getBoundingClientRect();
+      if(q.width&&q.left>=R.left-t&&q.right<=R.right+t&&q.top>=R.top-t&&q.bottom<=R.bottom+t)g.push(e)});
+    return g.filter(function(e){var p=e.parentElement;while(p&&p!==scr){if(g.indexOf(p)>-1)return false;p=p.parentElement}return true})}
   function pick(){
-    var scr=document.querySelector('.scr');if(!scr)return null;var best=null;
+    var scr=document.querySelector('.scr');if(!scr)return null;var sr=scr.getBoundingClientRect(),c=[];
     scr.querySelectorAll('[data-act]').forEach(function(e){
       var r=e.getBoundingClientRect(),w=r.width/SC,h=r.height/SC;
       if(w<280||h<44||h>68)return;
-      if(!best||r.bottom>best.r.bottom)best={e:e,r:r}});
-    if(!best)return null;
-    var sr=scr.getBoundingClientRect();
-    if((best.r.top-sr.top)/SC<H*0.45)return null; /* only a bottom-area button */
-    var R=best.r,t=3*SC,g=[];
-    scr.querySelectorAll('*').forEach(function(e){
-      var q=e.getBoundingClientRect();
-      if(q.width&&q.left>=R.left-t&&q.right<=R.right+t&&q.top>=R.top-t&&q.bottom<=R.bottom+t)g.push(e)});
-    g=g.filter(function(e){var p=e.parentElement;while(p&&p!==scr){if(g.indexOf(p)>-1)return false;p=p.parentElement}return true});
-    return {g:g,r:R}}
+      if((r.top-sr.top)/SC<H*0.45)return;
+      c.push({e:e,r:r})});
+    c.sort(function(a,b){return b.r.bottom-a.r.bottom});
+    for(var i=0;i<c.length;i++){var g=group(scr,c[i].r);
+      if(g.some(function(e){return dark(e)||[].some.call(e.querySelectorAll('*'),dark)}))return {g:g,r:c[i].r}}
+    return null}
   function place(){
     raf=0;
     if(!FLOAT_CTA||!state.fl||!isNarrow()||!grp.length)return;

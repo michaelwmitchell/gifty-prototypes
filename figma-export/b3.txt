@@ -1,0 +1,88 @@
+@@R02
+# h=1765
+B 0 0 390 540 c=#5b4a3a
+B 0 0 390 540 g=#14120f/0.3@0,#14120f/0.2@0.4,#14120f/0.9@1
+X 28 262 274 18 L P5 12 #fbf7ee 1.1 0 - | FOR YOUR BIRTHDAY · FROM UNCLE CHIP
+X 28 284 334 156 L OB 56 #fbf7ee 0 51.5 - | HAPPY\nBIRTHDAY,\nJAMIE!
+X 28 448 334 23 L P4 16 #fbf7ee 0 23.2 - | Uncle Chip sent you ≈$100 in Bitcoin.
+B 28 482 190 36 r=999 l=#fbf7ee/1.2
+V 42 492 16 16 play #fbf7ee
+X 66 491 125 18 L P5 12 #fbf7ee 0 0 - | Gifty welcome video
+B 28 564 334 290 c=#fbf7ee r=24 d=0,12,30,-4,#000000/0.2
+B 46 582 104 140 c=#141210 r=16
+X 56 592 37 18 L P5 12 #fbf7ee 0 0 - | No. 01
+V 70 616 56 56 BTC #f7931a
+X 56 694 44 18 L P6 12 #fbf7ee 0 0 - | Bitcoin
+B 220 582 124 24 c=#ffd000 r=999
+X 232 585 102 18 L P6 12 #141210 0 0 - | Happy birthday!
+X 168 614 123 18 L P5 12 #62594f 1.1 0 - | FROM UNCLE CHIP
+X 46 730 139 69 L P7 46 #141210 0 0 - | ≈$100
+X 191 768 27 18 L P6 12 #141210 0 0 - | USD
+X 46 801 80 18 L P4 12 #62594f 0 0 - | 0.00120 BTC
+X 46 819 157 17 L P4 12 #62594f 0 16.8 - | 120,500 sat at today's rate
+B 28 878 334 150 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 904 286 18 L P5 12 #62594f 1.1 0 - | A NOTE FROM UNCLE CHIP
+X 52 928 286 34 L P4 12 #141210 0 16.8 - | Happy birthday, Jamie! Hope this one kicks off something big.
+X 52 988 79 18 L P6 14 #141210 0 17.5 - | Uncle Chip
+B 28 1052 334 492 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 52 1076 145 18 L P5 12 #62594f 1.1 0 - | WHAT HAPPENS NEXT
+B 52 1114 28 28 c=#141210 r=8
+X 63 1119 8 18 L P6 14 #fbf7ee 0 17.5 - | 1
+X 92 1114 246 21 L P6 16 #141210 0 20.8 - | Confirm it’s you
+X 92 1143 246 72 L P4 12 #62594f 0 16.8 - | So we know your gift landed in the right hands. Your email is Gmail, so it’s quick: choose your Google account, then tap {P6 12 #62594f}Allow{P4 12 #62594f} to share your email.
+X 92 1223 246 68 L P4 12 #62594f 0 16.8 - | Using a different email? Internet Identity opens instead. Make a passkey with Face ID or your fingerprint, share your email when asked, then confirm.
+X 92 1299 246 36 L P4 12 #62594f 0 16.8 - | First time? You may see two {P6 12 #62594f}Allow{P4 12 #62594f} screens. That’s expected.
+B 92 1343 214 36 r=999 l=#141210/1.5
+V 106 1353 16 16 play #141210
+X 130 1352 164 18 L P5 12 #141210 0 0 - | How opening works · Video
+B 52 1399 28 28 c=#141210 r=8
+X 61.5 1404 11 18 L P6 14 #fbf7ee 0 17.5 - | 2
+X 92 1399 246 21 L P6 16 #141210 0 20.8 - | Watch 3 short lessons
+X 92 1424 246 34 L P4 12 #62594f 0 16.8 - | Uncle Chip picked them. A few minutes each.
+B 52 1478 28 28 c=#141210 r=8
+X 61.5 1483 11 18 L P6 14 #fbf7ee 0 17.5 - | 3
+X 92 1478 246 21 L P6 16 #141210 0 20.8 - | Claim it
+X 92 1503 246 17 L P4 12 #62594f 0 16.8 - | It’s yours to keep, spend or pass on.
+B 28 1564 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 1580 334 24 C P6 16 #fbf7ee 0 0 - | Open your gift
+X 28 1632 334 36 C P4 12 #141210 0 16.8 - | Just looking doesn’t open your gift or start any clock. Nothing changes until you tap {P6 12 #141210}Open your gift{P4 12 #141210}.
+X 28 1700 334 17 C P4 12 #14120f 0 16.8 - | Uncle Chip via Gifty · app.giftylabs.io
+@@R02b
+# h=844
+X 28 28 334 36 C P5 12 #62594f 1.1 0 - | REFERENCE ONLY · THIS SCREEN BELONGS TO INTERNET IDENTITY
+X 28 60 334 18 C P5 14 #62594f 0 17.5 - | id.ai
+B 151 198 88 88 c=#ffd000 r=22
+X 151 226 88 36 C P7 24 #141210 0 0 - | gifty
+X 28 310 334 21 C P6 16 #141210 0 20.8 - | app.giftylabs.io
+X 28 339 334 20 C P4 14 #62594f 0 20.3 - | Gifty: send and open digital gifts.
+B 28 643 334 56 c=#141210 r=14
+X 28 659 334 24 C P6 16 #ffffff 0 0 - | Continue to Gifty
+X 28 719 334 21 C P5 14 #141210 0 0 u | Choose another way
+@@R04
+# h=854
+B 28 152 334 200 c=#141210 r=24 d=0,10,28,-4,#000000/0.1
+B 167 226 56 56 c=#fbf7ee r=9999
+V 184 243 22 22 play #141210
+B 52 316 286 3 c=#5c544d r=999
+B 52 316 6 3 c=#fbf7ee r=999
+X 52 296 120 17 L P4 12 #fbf7ee 0 16.8 - o=0.7 | 0:00 / 4:10
+X 28 368 334 18 L P5 12 #141210 1.1 0 - o=0.6 | LESSON 1 · 4:10 · PICKED BY UNCLE CHIP
+X 28 390 334 62 L OB 34 #141210 0 31.3 - | WHAT IS BITCOIN,\nREALLY?
+X 28 470 334 80 L P4 14 #141210 0 20.3 - o=0.8 | A short, plain explanation of what you are actually holding: a scarce digital bearer asset with no company behind it. Four minutes, no jargon.
+B 28 726 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 743 334 24 C P6 16 #fbf7ee 0 0 - | Mark as completed
+X 28 794 334 34 C P4 12 #141210 0 16.8 - | Watch it through once to mark it complete. No skipping ahead the first time.
+@@R04b
+# h=854
+B 28 152 334 200 c=#141210 r=24 d=0,10,28,-4,#000000/0.1
+B 167 226 56 56 c=#fbf7ee r=9999
+V 184 243 22 22 play #141210
+B 52 316 286 3 c=#5c544d r=999
+B 52 316 286 3 c=#fbf7ee r=999
+X 52 296 120 17 L P4 12 #fbf7ee 0 16.8 - o=0.7 | 4:10 / 4:10
+X 28 368 334 18 L P5 12 #141210 1.1 0 - o=0.6 | LESSON 1 · 4:10 · PICKED BY UNCLE CHIP
+X 28 390 334 62 L OB 34 #141210 0 31.3 - | WHAT IS BITCOIN,\nREALLY?
+X 28 470 334 80 L P4 14 #141210 0 20.3 - o=0.8 | A short, plain explanation of what you are actually holding: a scarce digital bearer asset with no company behind it. Four minutes, no jargon.
+B 28 726 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 743 334 21 C P6 16 #fbf7ee 0 20.8 - | Mark as completed
+X 28 794 334 17 C P4 12 #141210 0 16.8 - | Nice. You can skip around and rewatch any time now.

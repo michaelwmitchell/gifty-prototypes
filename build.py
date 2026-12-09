@@ -1,4 +1,5 @@
 import re,sys,json,os
+import subprocess,sys,os;subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'tools','gen.py')])
 here=os.path.dirname(os.path.abspath(__file__))
 orig=open(''+os.path.join(here,'src/snowglobe-orig.html')+'').read()
 s0=orig.index('<script>\n')+len('<script>\n')
@@ -52,7 +53,7 @@ R(r"row\(318,","row(CW-72,")
 R(r"tx\(338,","tx(CW-52,")
 R(r"tx\(364,","tx(CW-26,")
 R(r"tx\(195,","tx(CW/2,")
-R(r"left:26px;top:76px;width:336px","left:26px;top:76px;width:'+(CW-54)+'px")
+R(r"left:28px;top:78px;width:336px","left:28px;top:78px;width:'+(CW-54)+'px")
 R(r"tx\(336,8","tx(CW-54,8")
 R(r"tx\(168,8,title","tx((CW-54)/2,8,title")
 R(r"(?<![\d.])334(?![\d.])","(CW-56)")
@@ -76,7 +77,7 @@ js=js.replace("ctx.clearRect(0,0,390,CH)","ctx.clearRect(0,0,CW,CH)").replace("c
 # core block replaces old registry/render/handlers
 a=js.index("  var FL={send:")
 b=js.index("stepsEl.addEventListener('click'"); b=js.index("\n",b)+1
-core=open(os.path.join(here,'src/core.js')).read().replace('/*__MENU__*/',open(os.path.join(here,'src/menu.js')).read()).replace('/*__FIG__*/','var FIGDATA={};\n'+open(os.path.join(here,'src/fig.js')).read()+open(os.path.join(here,'src/email.js')).read()+open(os.path.join(here,'src/figdata.js')).read()+open(os.path.join(here,'src/screens2.js')).read()+open(os.path.join(here,'src/screens3.js')).read())
+core=open(os.path.join(here,'src/core.js')).read().replace('/*__MENU__*/',open(os.path.join(here,'src/menu.js')).read()).replace('/*__FIG__*/','var FIGDATA={};\n'+open(os.path.join(here,'src/fig.js')).read()+open(os.path.join(here,'src/email.js')).read()+open(os.path.join(here,'src/figdata.js')).read()+open(os.path.join(here,'src/screens2.js')).read()+open(os.path.join(here,'src/screens3.js')).read()+open(os.path.join(here,'src/gen.js')).read())
 js=js[:a]+core+js[b:]
 # drawer block
 a=js.index("  /* tweak drawer (narrow screens)")
