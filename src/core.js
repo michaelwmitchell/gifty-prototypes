@@ -97,7 +97,7 @@
     {id:'T03',name:'Gift closed · not funded',fn:figScreen('T03'),group:SEND,node:'1646:1622'},
     {id:'T04',name:'Too many gifts waiting',fn:figScreen('T04'),group:SEND,node:'2420:4253'},
     {id:'T05',name:'Stop Gifty emails',fn:figScreen('T05'),group:SEND,node:'1646:3976'},
-    {id:'S08',name:'Your gifts · Sent',fn:function(){FIGDATA.S08=buildS08(state.s8f||'All');return figScreen('S08')()},group:SEND,node:'1646:1037'},
+    {id:'S08',name:'Your gifts · Sent',fn:function(){if(WIDE)return ledgerWide('S',state.s8f||'All');FIGDATA.S08=buildS08(state.s8f||'All');return figScreen('S08')()},group:SEND,node:'1646:1037'},
     {id:'S08b',name:'Sent gift detail',fn:figScreen('S08b'),group:SEND,node:'1646:1122'},
     {id:'S08x',name:'Sent gift detail · bounced',fn:figScreen('S08x'),group:SEND,node:'1749:971'},
     {id:'S08y',name:'Can’t be delivered',fn:figScreen('S08y'),group:SEND,node:'2282:706'},
@@ -156,7 +156,7 @@
     {id:'R07',name:'Bitcoin · asset screen',fn:figScreen('R07'),group:BAL,node:'1646:3306'},
     {id:'R07b',name:'Bitcoin · Withdraw',fn:figScreen('R07b'),group:BAL,node:'1646:3357'},
     {id:'R07c',name:'Bitcoin · Deposit',fn:figScreen('R07c'),group:BAL,node:'1646:3773'},
-    {id:'R08',name:'Your gifts · Received',fn:function(){FIGDATA.R08=buildR08(state.r8f||'All');return figScreen('R08')()},group:BAL,node:'1646:3393'}]};
+    {id:'R08',name:'Your gifts · Received',fn:function(){if(WIDE)return ledgerWide('R',state.r8f||'All');FIGDATA.R08=buildR08(state.r8f||'All');return figScreen('R08')()},group:BAL,node:'1646:3393'}]};
   REG.menu=[
     {id:'M01',name:'Settings',fn:function(){return m01()},group:MENU,node:'2502:824'},{id:'M01b',name:'Settings · updates off · no email on file',fn:function(){return m01('b')},group:MENU,node:'2696:1037'},{id:'M01r',name:'Settings · recipient',fn:function(){return m01('r')},group:MENU,node:'2516:876'},{id:'M02',name:'Privacy',fn:m02,group:MENU,node:''},{id:'M03',name:'Terms of service',fn:m03,group:MENU,node:''},
     {id:'M04n',name:'Report an issue · new',fn:figScreen('M04n'),group:MENU,node:'1657:416'},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:''}];
