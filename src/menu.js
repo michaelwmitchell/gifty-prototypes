@@ -92,11 +92,11 @@
     o+=CARD(y,r.ctx?212:104,tx(52,y+20,'WHAT WE SEND WITH IT',{f:5,s:12,ls:1.1,c:MU})+tx(52,y+50,'Include technical details',{f:5,s:14})+toggle(CW-96,y+46,r.ctx,'ctx')+(r.ctx?para(52,y+84,CW-104,'The gift reference, the time, the app version, your device and browser, and the screen you were on. Never your gift link, your message or your sign-in details.',{s:12,lh:16.8})+box(52,y+164,CW-104,1,{bg:DV})+tx(52,y+175,'Reply to jamie.okafor@gmail.com',{s:12,c:MU,w:CW-104}):''));y+=(r.ctx?212:104)+16;
     o+=cta(y,'Send report','sendrpt');
     return {h:y+56+60,html:mhead('REPORT AN<br>ISSUE')+o}}
-  function m04b(){return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:118px;width:'+(CW-56)+'px;font-size:50px;line-height:52px">THANKS.<br>WE GOT IT.</div>'
-    +para(28,240,CW-56,'Your report is with the Gifty team. We’ll reply by email, usually within one business day.',{s:14})
-    +CARD(310,150,tx(52,328,'YOUR REPORT',{f:5,s:10,ls:1.2,c:MU})+tx(52,350,'GFT-R-20418',{f:6,s:22})+tx(52,386,'Gift problem · Jamie · $100',{s:12,c:MU})+para(52,408,CW-104,'Keep this number if you write to support@giftylabs.io.',{s:12,c:MU,lh:18}))
-    +CARD(476,120,tx(52,494,'WHAT HAPPENS NEXT',{f:5,s:10,ls:1.2,c:MU})+para(52,516,CW-104,'We look at it, reply by email, and you can follow it under Settings, Your reports. Add more detail by replying to our email.',{s:12,lh:18}))
-    +cta(716,'Back to your gifts','toR8')}}
+  function m04b(){var d=WIDE?-46:0;return {h:853,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:124px;width:'+(CW-56)+'px;font-size:50px;line-height:.92;white-space:normal">THANKS. WE GOT IT.</div>'
+    +para(28,232+d,CW-56,'Your report is with the Gifty team. We’ll reply by email, usually within one business day.',{s:14,c:IN,lh:20.3})
+    +CARD(288+d,166,tx(52,308+d,'YOUR REPORT',{f:5,s:12,ls:1.1,c:MU})+tx(52,334+d,'GFT-R-20418',{f:6,s:22})+tx(52,375+d,'Gift problem · Jamie · ≈$100',{s:12,c:MU})+para(52,400+d,CW-104,'Keep this number if you write to support@giftylabs.io.',{s:12,c:MU,lh:16.8}))
+    +CARD(470+d,120,tx(52,490+d,'WHAT HAPPENS NEXT',{f:5,s:12,ls:1.1,c:MU})+para(52,516+d,CW-104,'We look at it, reply by email, and you can follow it under settings, your reports. Add more detail by replying to our email.',{s:12,c:MU,lh:16.8}))
+    +box(28,606+d,CW-56,56,{bg:IN,r:28,attr:'data-act="toR8"'})+tx(CW/2,622+d,'Back to your gifts',{f:6,s:16,c:CR,w:CW-56,a:'c',np:1})}}
   function m06(){var d=state.del=state.del||{ok:0};
     return {h:844,html:mhead('DELETE MY<br>DETAILS')
     +para(28,232,CW-56,'This removes your name, your email for gift updates and your report history from Gifty. It happens right away and can’t be undone.',{s:14})
@@ -107,16 +107,16 @@
   function m06b(){return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:118px;width:'+(CW-56)+'px;font-size:50px;line-height:52px">DONE.<br>YOUR DETAILS<br>ARE GONE.</div>'
     +para(28,278,CW-56,'We’ve removed your name, your email for gift updates and your report history. You’ll get a confirmation email at jamie.okafor@gmail.com, the last one we send.',{s:14})
     +cta(378,'Back to Gifty','tosend')}}
-  function m05(){var b=function(y,t,dark){return box(28,y,CW-56,56,{bg:dark?IN:CR,r:28,attr:'data-act="signin"'})+tx(CW/2,y+16,t,{f:6,s:16,c:dark?CR:IN,w:CW-56,a:'c',np:1})};
+  function m05(){var d=WIDE?-72:0;var b=function(y,t,dark){return box(28,y,CW-56,56,{bg:dark?IN:CR,r:28,attr:'data-act="signin"'})+tx(CW/2,y+16,t,{f:6,s:16,c:dark?CR:IN,w:CW-56,a:'c',np:1})};
     return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:124px;width:'+(CW-56)+'px;font-size:50px;line-height:.92;white-space:normal">SIGN IN TO GIFTY</div>'
-    +para(28,232,CW-56,'Use the same way you signed in when you opened your first gift.',{s:14,c:IN,lh:20.3})
-    +b(288,'Continue with Google',1)+b(360,'Continue with Internet Identity')
-    +tx(CW/2,432,'New to Gifty? You’ll get one when someone sends you a gift, or you can send one yourself.',{s:12,lh:16.8,c:IN,w:CW-56,a:'c',wrap:1})
-    +tx(CW/2,482,'Don’t have an account? Send a gift',{f:6,s:14,w:CW-56,a:'c',attr:'data-act="tosend"',np:1})}}
-  function m05b(){var b=function(y,t,dark,act){return box(28,y,CW-56,56,{bg:dark?IN:CR,r:28,attr:act})+tx(CW/2,y+16,t,{f:6,s:16,c:dark?CR:IN,w:CW-56,a:'c',np:1})};
+    +para(28,232+(WIDE?-8:0),CW-56,'Use the same way you signed in when you opened your first gift.',{s:14,c:IN,lh:20.3})
+    +b(288+d,'Continue with Google',1)+b(360+d,'Continue with Internet Identity')
+    +tx(CW/2,432+d,'New to Gifty? You’ll get one when someone sends you a gift, or you can send one yourself.',{s:12,lh:16.8,c:IN,w:CW-56,a:'c',wrap:1})
+    +tx(CW/2,482+d,'Don’t have an account? Send a gift',{f:6,s:14,w:CW-56,a:'c',attr:'data-act="tosend"',np:1})}}
+  function m05b(){var d=WIDE?-72:0;var b=function(y,t,dark,act){return box(28,y,CW-56,56,{bg:dark?IN:CR,r:28,attr:act})+tx(CW/2,y+16,t,{f:6,s:16,c:dark?CR:IN,w:CW-56,a:'c',np:1})};
     return {h:844,html:logo()+menu()+'<div class="hl" style="left:28px;top:124px;width:'+(CW-56)+'px;font-size:50px;line-height:.92;white-space:normal">YOU’RE SIGNED OUT.</div>'
-    +para(28,232,CW-56,'You’ve been signed out on this device. Your gifts and balance are still here when you sign back in.',{s:14,c:IN,lh:20.3})
-    +b(308,'Sign in',1,'data-act="gomenu" data-id="M05"')+b(380,'Send a gift',0,'data-act="tosend"')}}
+    +para(28,232+(WIDE?-8:0),CW-56,'You’ve been signed out on this device. Your gifts and balance are still here when you sign back in.',{s:14,c:IN,lh:20.3})
+    +b(308+d,'Sign in',1,'data-act="gomenu" data-id="M05"')+b(380+d,'Send a gift',0,'data-act="tosend"')}}
   function w01(){var row=function(y,n,sub,amt,act){return box(28,y,CW-56,76,{bg:CR,r:20,sh:SH2,attr:act})+box(44,y+16,44,44,{in:BTC})+tx(100,y+16,n,{f:6,s:15,np:1})+tx(100,y+40,sub,{s:11,c:MU,np:1})+tx(CW-44,y+22,amt,{f:6,s:15,w:140,a:'r',np:1})};
     return {h:844,html:logo()+menu()+hrow(0,' ',' ')+'<div class="hl" style="left:28px;top:120px;width:'+(CW-56)+'px;font-size:50px;line-height:52px">YOUR<br>BALANCE</div>'
     +box(28,246,CW-56,150,{bg:CR,r:26,sh:SH1})+tx(52,268,'TOTAL',{f:5,s:10,ls:1.2,c:MU})+tx(52,288,'$'+(state.bal||100).toFixed(2),{f:6,s:40,lh:48})+tx(52,346,'0.00120 BTC · 120,000 sat',{s:12,c:MU})
