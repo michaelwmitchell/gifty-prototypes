@@ -261,10 +261,10 @@ window.GIFTY_PROTOTYPES={"commentsUrl": "https://script.google.com/macros/s/AKfy
     +tx(28,8,'BACK',{f:5,s:12,ls:1.4,attr:'data-act="back"'})
     +tx((CW-54)/2,8,title,{f:7,s:12,ls:1.4,w:160,a:'c'})
     +tx(CW-54,8,stepTxt,{f:5,s:12,ls:1.4,w:160,a:'r'})+'</div>'}
-  function strip(){var A=AMT[state.amt];
-    return box(28,312,(CW-56),72,{bg:CR,r:24,sh:SH2,clip:1,led:1,in:
+  function strip(y0){var A=AMT[state.amt];
+    return box(28,y0||312,(CW-56),72,{bg:CR,r:24,sh:SH2,clip:1,led:1,in:
       box(16,12,40,48,{bg:IN,r:12,clip:1,in:box(8,12,24,24,{in:BTC})})
-      +tx(68,18,'YOUR GIFT IS',{f:5,s:10,ls:1.2,c:MU})
+      +tx(68,18,'YOUR GIFT IS',{f:5,s:12,ls:1.1,c:MU})
       +tx(68,36,'Bitcoin · $'+state.amt+' · '+A.btc+' BTC',{f:6,s:14})})}
   function cta(y,label,act){return box(28,y,(CW-56),56,{bg:IN,r:28,sh:SH2,led:1,attr:'data-act="'+act+'"'})+tx(CW/2,y+17,label,{f:6,s:16,c:CR,w:(CW-56),a:'c',np:1})}
 
@@ -283,16 +283,16 @@ window.GIFTY_PROTOTYPES={"commentsUrl": "https://script.google.com/macros/s/AKfy
       +tx(28,650,'Minimum ≈$51  ·  Maximum ≈$10,373',{s:11,op:.65,w:(CW-56)})+cta(716,'Continue','next')+menu()}}
   function fieldBox(x,y,w,hc,txt,ph,okb){return box(x,y,w,46,{bg:FD,r:14,b:okb?'#3f7d58':null})+'<div class="t" contenteditable="true" spellcheck="false" style="left:'+(x+16)+'px;top:'+(y+11)+'px;width:'+(w-26)+'px;font-size:16px;color:'+IN+';white-space:nowrap;overflow:hidden">'+txt+'</div>'}
   function s02(){
-    return {h:986,html:logo()+prog(2)+head('WHO IS THE','LUCKY PERSON?',48,(CW-60))+sub("They don't need a Bitcoin app, just an email.")+hrow(2)+strip()
-      +box(28,400,(CW-56),198,{bg:CR,r:24,sh:SH1,led:1})
-      +tx(52,426,'RECIPIENT NAME',{f:5,s:10,ls:1.2,c:MU,w:(CW-104)})+fieldBox(52,446,(CW-104),0,'Jamie')
-      +tx(52,508,'RECIPIENT EMAIL',{f:5,s:10,ls:1.2,c:MU,w:(CW-104)})+fieldBox(52,528,(CW-104),0,'jamie.okafor@gmail.com',0,1)
-      +box(28,613.9,(CW-56),168,{bg:CR,r:24,sh:SH1,led:1})
-      +tx(52,640,'YOUR NAME',{f:5,s:10,ls:1.2,c:MU,w:(CW-104)})
-      +fieldBox(52,660,(CW-104),0,'Chip')
-      +tx(52,712,'Use the name Jamie knows you by: your full name, or what Jamie calls you, like “Uncle Tommy.”',{s:11,c:MU,w:(CW-104),wrap:1})
-      +cta(802,'Continue','next')
-      +tx(CW/2,878,'Sending to a team?',{s:13,c:MU,w:(CW-56),a:'c'})+box(28,899,(CW-56),48,{bg:'rgba(0,0,0,.05)',r:24,b:'rgba(20,18,16,.28)',dash:1,attr:'data-act="toast" data-id="Sending to a team is coming soon."'})+tx(50,913,'Send multiple gifts',{f:6,s:15,c:MU,w:200})+soonPill(296,910,52,26,10)+menu()}}
+    return {h:1024,html:logo()+prog(2)+head('WHO IS THE','LUCKY<br>PERSON?',50,(CW-60))+tx(28,304,"They don't need a Bitcoin app, just an email.",{s:14,w:(CW-60),wrap:1})+hrow(2)+strip(360)
+      +box(28,448,(CW-56),197,{bg:CR,r:24,sh:SH1,led:1})
+      +tx(52,474,'RECIPIENT NAME',{f:5,s:12,ls:1.1,c:MU,w:(CW-104)})+fieldBox(52,494,(CW-104),0,'Jamie')
+      +tx(52,556,'RECIPIENT EMAIL',{f:5,s:12,ls:1.1,c:MU,w:(CW-104)})+fieldBox(52,576,(CW-104),0,'jamie.okafor@gmail.com',0,1)
+      +box(28,662,(CW-56),168,{bg:CR,r:24,sh:SH1,led:1})
+      +tx(52,688,'YOUR NAME',{f:5,s:12,ls:1.1,c:MU,w:(CW-104)})
+      +fieldBox(52,708,(CW-104),0,'Uncle Chip')
+      +tx(52,764,'Use the name Jamie knows you by: your full name, or what Jamie calls you, like “Uncle Tommy.”',{s:12,lh:17,c:MU,w:(CW-104),wrap:1})
+      +cta(850,'Continue','next')
+      +tx(CW/2,927,'Sending to a team?',{s:13,c:MU,w:(CW-56),a:'c'})+box(28,953,(CW-56),48,{bg:'rgba(0,0,0,.05)',r:24,b:'rgba(20,18,16,.28)',dash:1,attr:'data-act="toast" data-id="Sending to a team is coming soon."'})+tx(50,967,'Send multiple gifts',{f:6,s:15,c:MU,w:200})+soonPill(296,964,52,26,10)+menu()}}
   function s03(){
     var chips=[['Just because',0,125],['Birthday',135,93],['Graduation',238,112],['Wedding',360,96],['Holiday',466,87],['Christmas',563,106]].map(function(c){var on=state.occName===c[0];
       return '<div style="left:'+c[1]+'px;top:4px;width:'+c[2]+'px;height:44px;border-radius:22px;background:'+(on?IN:CR)+';'+(on?'':'box-shadow:'+SH2+';')+'cursor:pointer" data-act="occ" data-v="'+c[0]+'"></div>'
