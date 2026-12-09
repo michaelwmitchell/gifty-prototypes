@@ -20,7 +20,7 @@ sub1(r"var state=\{flow:'send',step:0,amt:100,occ:'because',occName:'Just becaus
 sub1(r"function logo\(\)\{return tx","function logo(){if(WIDE)return '';return tx")
 sub1(r"function menu\(\)\{return box\(322,22,40,40,\{bg:CR,r:20,sh:SH2,clip:1,in:","function menu(){if(WIDE)return '';return box(322,22,40,40,{attr:'data-act=\"menu\"',bg:CR,r:20,sh:SH2,clip:1,in:")
 # S01b carousel -> shared edge-to-edge carousel
-sub1(r"var car=box\(0,309,390,124,\{clip:1,in:.*?\n(?=    return \{h:844,html:logo\(\)\+prog\(1\))","var car=assetCarousel(309,true);\n",re.S)
+sub1(r"var car=box\(0,312,390,124,\{clip:1,in:.*?\n(?=    return \{h:844,html:logo\(\)\+prog\(1\))","var car=assetCarousel(312,true);\n",re.S)
 # S03 occasion chips
 sub1(re.escape("""'<div class="cs" id="cs" style="left:28px;top:424px;width:362px;height:52px"><div style="position:relative;left:0;top:0;width:760px;height:52px">'+chips+'</div></div>'"""),"occCarousel(chips)")
 # physics hooks that used the old registry

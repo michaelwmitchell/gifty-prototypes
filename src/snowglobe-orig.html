@@ -189,20 +189,20 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   function carCard(x,y,s,bg,sh,inner){return box(x,y,s,s,{bg:bg,r:s*.232,sh:sh,clip:1,in:inner})}
   function s01b(){
     var chips=[[54,100],[152,250],[250,500]].map(function(c){var on=state.amt===c[1];
-      return box(c[0],590,86,34,{bg:on?IN:'#efe9dc',r:17,attr:'data-act="amt" data-v="'+c[1]+'"'})+tx(c[0]+43,597,'$'+c[1],{f:6,s:13,c:on?CR:MD,w:86,a:'c',np:1})}).join('');
+      return box(c[0],595,86,34,{bg:on?IN:'#efe9dc',r:17,attr:'data-act="amt" data-v="'+c[1]+'"'})+tx(c[0]+43,602,'$'+c[1],{f:6,s:14,c:on?CR:MD,w:86,a:'c',np:1})}).join('');
     var soon=function(x,y,w,h,s){return box(x,y,w,h,{bg:'#e0dbd0',r:h/2,in:tx(w/2,(h-s*1.5)/2,'Soon',{f:5,s:s,c:MU,w:w,a:'c'})})};
-    var car=box(0,309,390,124,{clip:1,in:
+    var car=box(0,312,390,124,{clip:1,in:
       box(133,0,124,124,{bg:IN,r:28.8,clip:1,in:box(19.9,18.8,44.3,44.3,{in:BTC})+tx(19.9,66.4,'Bitcoin',{f:6,s:16.6,c:CR})+box(19.9,90.8,73,24.4,{bg:CR,r:12.2,in:tx(36.5,5,'Selected',{f:6,s:10,w:0}).replace('left:36.5px','left:0;width:73px;text-align:center')})})
       +carCard(267,14,96,CR,'0 5px 14px -2px rgba(0,0,0,.1)',box(13.7,11.1,44.6,44.6,{bg:'#3E5A75',r:22.3})+box(22.3,18.9,27.4,27.4,{in:ETHG})+tx(13.7,57.4,'Ethereum',{f:6,s:11.1,c:MD})+soon(13.7,73.7,44.6,18.9,7.7))
       +carCard(373,26,72,CR,'0 4px 10px -1px rgba(0,0,0,.1)',box(10.3,8.4,33.4,33.4,{bg:'rgba(232,200,110,.35)',r:17})+box(16.7,14.1,20.6,20.6,{bg:'#D4AF37',r:11})+tx(10.3,43.1,'Gold',{f:6,s:8.4,c:MD})+soon(10.3,55.3,33.4,14.1,5.8))
       +carCard(27,14,96,CR,'0 5px 14px -2px rgba(0,0,0,.1)',box(13.7,11.1,44.6,44.6,{bg:'#E1E4E8',r:22.3})+tx(13.7,57.4,'XRP',{f:6,s:11.1,c:MD})+soon(13.7,73.7,44.6,18.9,7.7)+box(22.3,18.9,27.4,27.4,{in:XRPG}))
       +carCard(-55,26,72,CR,'0 4px 10px -1px rgba(0,0,0,.1)',box(10.3,8.4,33.4,33.4,{bg:'#e6e0f0',r:17})+tx(10.3,43.1,'Solana',{f:6,s:8.4,c:MD})+soon(10.3,55.3,33.4,14.1,5.8))});
     return {h:844,html:logo()+prog(1)+head('HOW MUCH','BITCOIN?',50,320)+sub('You see dollars. Jamie receives bitcoin.',320)
-      +tx(28,447,'Other assets coming later · Bitcoin only for now',{s:11,c:MU})+car
+      +tx(28,452,'Other assets coming later · Bitcoin only for now',{s:12,c:MU})+car
       +tx(195,84,'SEND A GIFT',{f:7,s:10,ls:1.4,w:160,a:'c'})+tx(364,84,'STEP 01 / 04',{f:5,s:10,ls:1.4,w:160,a:'r'})
-      +box(28,484,334,150,{bg:CR,r:26,sh:SH1,led:1})+box(54,514,38,38,{in:BTC})
-      +tx(104,509.9,'$'+state.amt,{f:6,s:36,lh:44,w:232})+tx(106,558,AMT[state.amt].btc+' BTC',{s:12,c:MU,w:200})+chips
-      +tx(28,650,'Minimum ≈$51  ·  Maximum ≈$10,373',{s:11,op:.65,w:334})+cta(716,'Continue','next')+menu()}}
+      +box(28,489,334,150,{bg:CR,r:26,sh:SH1,led:1})+box(54,519,38,38,{in:BTC})
+      +tx(104,514.9,'$'+state.amt,{f:6,s:36,lh:44,w:232})+tx(106,563,AMT[state.amt].btc+' BTC',{s:12,c:MU,w:200})+chips
+      +tx(28,655,'Minimum ≈$51  ·  Maximum ≈$10,373',{s:11,op:.65,w:334})+cta(723,'Continue','next')+menu()}}
   function fieldBox(x,y,w,hc,txt,ph,okb){return box(x,y,w,46,{bg:FD,r:14,b:okb?'#3f7d58':null})+'<div class="t" contenteditable="true" spellcheck="false" style="left:'+(x+16)+'px;top:'+(y+11)+'px;width:'+(w-26)+'px;font-size:16px;color:'+IN+';white-space:nowrap;overflow:hidden">'+txt+'</div>'}
   function s02(){
     return {h:1024,html:logo()+prog(2)+head('WHO IS THE','LUCKY<br>PERSON?',50,330)+tx(28,304,"They don't need a Bitcoin app, just an email.",{s:14,w:330,wrap:1})+hrow(2)+strip(360)

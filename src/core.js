@@ -55,13 +55,13 @@
   function occCarousel(chips){var m=WIDE?fadeMask(FADE):'';
     return '<div class="cs" id="cs" style="left:'+(-B)+'px;top:418px;width:'+SW+'px;height:52px;'+(WIDE?'-webkit-mask-image:'+m+';mask-image:'+m+';':'')+'"><div style="position:relative;left:0;top:0;width:'+(28+B+680+28+B)+'px;height:52px"><div style="left:'+(28+B)+'px;top:0;width:680px;height:52px">'+stagChips(chips)+'</div></div></div>'+glass(-B,418,SW,52)}
   function s01a(){
-    var chips=[[54,100],[152,250],[250,500]].map(function(c){return box(c[0],590,86,34,{bg:'#efe9dc',r:17,attr:'data-act="need"'})+tx(c[0]+43,597,'$'+c[1],{f:6,s:13,c:MD,w:86,a:'c',np:1})}).join('');
+    var chips=[[54,100],[152,250],[250,500]].map(function(c){return box(c[0],595,86,34,{bg:'#efe9dc',r:17,attr:'data-act="need"'})+tx(c[0]+43,602,'$'+c[1],{f:6,s:14,c:MD,w:86,a:'c',np:1})}).join('');
     return {h:844,html:logo()+prog(1)+head('CHOOSE','YOUR GIFT',50,(CW-70))+sub("Pick what you'd like to give. You'll see everything in dollars.",(CW-56))
       +tx(CW/2,84,'SEND A GIFT',{f:7,s:10,ls:1.4,w:160,a:'c'})+tx(CW-26,84,'STEP 01 / 04',{f:5,s:10,ls:1.4,w:160,a:'r'})
-      +tx(28,447,'Other assets coming later · Bitcoin only for now',{s:11,c:MD})+assetCarousel(309,false)
-      +box(28,484,(CW-56),150,{bg:CR,r:26,sh:SH1,led:1})+box(54,514,38,38,{bg:'#ece6d6',r:19})
-      +tx(104,509.9,'$',{f:6,s:36,lh:44})+tx(126,509.9,'Amount',{f:6,s:36,lh:44,c:'#e6dfcb'})+chips
-      +box(28,716,(CW-56),56,{bg:'#c6a200',r:28,attr:'data-act="need"'})+tx(CW/2,733,'Choose a gift to continue',{f:6,s:16,c:'#dcc03a',w:(CW-56),a:'c',np:1})+menu()}}
+      +tx(28,452,'Other assets coming later · Bitcoin only for now',{s:12,c:MD})+assetCarousel(312,false)
+      +box(28,489,(CW-56),150,{bg:CR,r:26,sh:SH1,led:1})+box(54,519,38,38,{bg:'#ece6d6',r:19})
+      +tx(104,514.9,'$',{f:6,s:36,lh:44})+tx(126,514.9,'Amount',{f:6,s:36,lh:44,c:'#e6dfcb'})+chips
+      +box(28,723,(CW-56),56,{bg:'#c6a200',r:28,attr:'data-act="need"'})+tx(CW/2,740,'Choose a gift to continue',{f:6,s:16,c:'#d9c24a',w:(CW-56),a:'c',np:1})+menu()}}
   function ph(ent){return function(){return {h:844,html:logo()+menu()
       +'<div class="hl" style="left:28px;top:130px;font-size:56px;line-height:56px;width:334px">'+ent.id+'</div>'+tx(28,200,ent.name,{f:6,s:16,w:334,wrap:1,lh:22})
       +box(28,286,334,150,{bg:CR,r:24,sh:SH1,in:tx(24,24,'This screen isn’t in the prototype yet. Use the screen list to jump to one that is, or keep going.',{s:13,c:MD,w:286,wrap:1,lh:20})})+cta(716,'Next screen','next')}}}
