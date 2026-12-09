@@ -21,6 +21,10 @@
   function openComments(force){var o=force?true:cpop.hidden;cpop.hidden=!o;cfab.setAttribute('aria-expanded',o);
     if(o){setTarget();var n=document.getElementById('cn');try{if(!n.value)n.value=localStorage.getItem('gifty_cname')||''}catch(e){}setTimeout(function(){document.getElementById('cc').focus()},60)}}
   cfab.addEventListener('click',function(){openComments(false)});
+  function closeComments(){if(!cpop.hidden){cpop.hidden=true;cfab.setAttribute('aria-expanded',false)}}
+  document.getElementById('cx').addEventListener('click',closeComments);
+  document.addEventListener('pointerdown',function(e){if(!cpop.hidden&&!e.target.closest('#cpop,#cfab'))closeComments()},true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeComments()});
   function trySync(show){var url=CFG.commentsUrl,a=cLoad(),todo=a.filter(function(r){return !r.sent});
     if(!todo.length){if(show)cst.textContent='Saved.';return}
     if(!url){if(show)cst.textContent='Saved on this device. Sheet sync is not set up yet.';return}
@@ -30,7 +34,7 @@
     if(!txt){cst.textContent='Write a comment first.';return}
     var nm=document.getElementById('cn').value.trim();try{localStorage.setItem('gifty_cname',nm)}catch(e){}
     var row={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),flow:state.flow,screenId:ent.id,screenName:ent.name,figmaNode:ent.node||'',breakpoint:state.bp,occasion:state.occName,amount:state.amt,name:nm,type:document.getElementById('ct').value,comment:txt,page:location.href.split('#')[0],sent:false};
-    var a=cLoad();a.push(row);cSave(a);document.getElementById('cc').value='';buildList();trySync(true)});
+    var a=cLoad();a.push(row);cSave(a);document.getElementById('cc').value='';buildList();trySync(true);setTimeout(closeComments,900);toast('Comment saved')});
   document.getElementById('csync').addEventListener('click',function(){trySync(true)});
   function csvAll(){var cols=['ts','flow','screenId','screenName','figmaNode','breakpoint','occasion','amount','name','type','comment','page'],a=cLoad();
     return [cols.join(',')].concat(a.map(function(r){return cols.map(function(c){return '"'+String(r[c]==null?'':r[c]).replace(/"/g,'""')+'"'}).join(',')})).join('\n')}
