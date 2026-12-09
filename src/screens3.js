@@ -3,8 +3,8 @@ function SIMP(o){var y=157,L='# T h=844\nB 0 0 390 844 c='+(o.bg||'#fbefd2')+' r
  (o.p||[]).forEach(function(p){var n=Math.ceil(p.length/46),h=n*21;L+='X 24 '+y+' 342 '+h+' L P4 15 #141210 0 21 - | '+p+'\n';y+=h+16});
  (o.b||[]).forEach(function(b,i){var h=i?58:55;L+=i?'B 24 '+y+' 342 '+h+' r=29 l=#000000/1.5\nX 24 '+(y+17)+' 342 23 C P6 16 #000000 0 0 - | '+b+'\n':'B 24 '+y+' 342 '+h+' c=#000000 r=28\nX 24 '+(y+16)+' 342 23 C P6 16 #ffffff 0 0 - | '+b+'\n';y+=h+16});
  return {nochrome:1,acts:o.acts,lines:L}}
-FIGDATA.T01=SIMP({eb:'YOUR GIFT FOR JAMIE',t:'Top up',p:['Your gift is [amount] short. Top it up by [date], or it closes and you can take back what you paid.','{P6 15 #141210}Pay from your balance{P4 15 #141210}: settles in seconds. Or deposit Bitcoin above the minimum shown.'],b:['Pay from your balance','Deposit Bitcoin'],acts:{'Pay from your balance':'goid:S07e','Deposit Bitcoin':'goid:S06'}});
-FIGDATA.T02=SIMP({eb:'YOUR GIFT FOR JAMIE',t:'Fund your gift now',p:['If it isn’t funded by [date], this gift closes.','Nobody can open it until it is fully funded. Once it is, the gift stays open for 90 days.'],b:['Pay from your balance','Show deposit address'],acts:{'Pay from your balance':'goid:S07e','Show deposit address':'goid:S06'}});
+FIGDATA.T01=SIMP({eb:'YOUR GIFT FOR JAMIE',t:'Top up',p:['Your gift is [amount] short. Top it up by [date], or it closes and you can take back what you paid.','{P6 15 #141210}Pay from your balance{P4 15 #141210}: settles in seconds. Or deposit Bitcoin above the minimum shown.'],b:['Pay from your balance','Deposit Bitcoin'],acts:{'Pay from your balance':'goid:S07','Deposit Bitcoin':'goid:S06'}});
+FIGDATA.T02=SIMP({eb:'YOUR GIFT FOR JAMIE',t:'Fund your gift now',p:['If it isn’t funded by [date], this gift closes.','Nobody can open it until it is fully funded. Once it is, the gift stays open for 90 days.'],b:['Pay from your balance','Show deposit address'],acts:{'Pay from your balance':'goid:S07','Show deposit address':'goid:S06'}});
 FIGDATA.T03=SIMP({eb:'YOUR GIFT FOR JAMIE',t:'Closed',p:['This gift wasn’t funded in full by the deadline, so it closed. A late payment can’t reopen it.'],b:['Take back what’s in the gift','Start a new gift'],acts:{'Take back what’s in the gift':'toast:Your bitcoin is back in your balance.','Start a new gift':'goid:S01a'}});
 FIGDATA.T04=SIMP({eb:'YOUR GIFTS',t:'Too many gifts waiting',p:['Fund one of your waiting gifts, or let one close, before you start another.'],b:['View my gifts','Close'],acts:{'View my gifts':'goid:S08','Close':'back'}});
 FIGDATA.T05=SIMP({bg:'#e4eaf8',eb:'GIFTY EMAILS',t:'Stop Gifty emails?',p:['One tap stops reminders and any later ‘Send by Gifty’ email to this address, from any sender.'],b:['Stop emails'],acts:{'Stop emails':'toast:Emails stopped.'}});
@@ -177,7 +177,7 @@ FIGDATA.L02=SIMP({bg:'#e4eaf8',eb:'LESSON 1 · CHECK',t:'Quick check',p:['Questi
 FIGDATA.L02.lines+='X 24 335 342 42 L P4 15 #141210 0 21 - | Not quite. Have another look at the lesson, then try again.\n';
 FIGDATA.S08z={title:'SENT GIFT',acts:{'Take back what’s in the gift':'toast:Your bitcoin is back in your balance.'},lines:FIGDATA.S08y.lines.replace('# S08y','# S08z').replace('You can take back what’s in it after {date}.\n','').replace(/X 28 282 334 22 L P4 15 #6e6459 0 0 - \| .*\n/,'').replace('{date}','Available now')+'\nB 28 440 334 58 c=#141210 r=29\nX 28 457 334 24 C P6 16 #fbf7ee 0 0 - | Take back what’s in the gift'};
 FIGDATA.S08z.lines=FIGDATA.S08z.lines.replace('| TAKE BACK AFTER','| TAKE BACK').replace('| {date}','| Available now');
-FIGDATA.S06cs={nochrome:1,acts:{'Copy link':'toast:Link copied. Nothing was sent in this prototype.','Text':'goid:S07e','WhatsApp':'goid:S07e','Email':'goid:S07e'},hits:[[24,590,342,60,'toast:Link copied. Nothing was sent in this prototype.'],[40,500,80,80,'goid:S07e'],[155,500,80,80,'goid:S07e'],[270,500,80,80,'goid:S07e'],[0,0,390,300,'back']],lines:`# S06cs h=844
+FIGDATA.S06cs={nochrome:1,acts:{'Copy link':'toast:Link copied. Nothing was sent in this prototype.','Text':'goid:S07','WhatsApp':'goid:S07','Email':'goid:S07'},hits:[[24,590,342,60,'toast:Link copied. Nothing was sent in this prototype.'],[40,500,80,80,'goid:S07'],[155,500,80,80,'goid:S07'],[270,500,80,80,'goid:S07'],[0,0,390,300,'back']],lines:`# S06cs h=844
 B 0 0 390 980 c=#14120f o=0.55
 B 0 487 390 493 c=#fbf7ee r=28
 B 173 499 44 5 c=#d9d2bf r=3
@@ -195,4 +195,32 @@ X 266 696 96 20 C P5 14 #141210 0 0 - | Email
 B 24 728 342 58 r=29 l=#141210/1.5
 X 24 745 342 24 C P6 16 #141210 0 0 - | Copy link
 X 24 800 342 20 C P4 12 #6e6459 0 0 - | Gifty hasn’t emailed Jamie. You choose who gets it.`};
-FIGDATA.S06cs.hits=[[24,728,342,58,'toast:Link copied. Nothing was sent in this prototype.'],[48,634,56,80,'goid:S07e'],[167,634,56,80,'goid:S07e'],[286,634,56,80,'goid:S07e']];
+FIGDATA.S06cs.hits=[[24,728,342,58,'toast:Link copied. Nothing was sent in this prototype.'],[48,634,56,80,'goid:S07'],[167,634,56,80,'goid:S07'],[286,634,56,80,'goid:S07']];
+/* ---- S07 on its way (Figma 1646:1401 / no email 3296:1063) and S07b overlay (2670:2) ---- */
+function S07L(noMail){var d=noMail?-20:0,L='# S07 h='+(1062+d)+'\n',Y=function(y){return +(y+d).toFixed(1)};
+ L+='X 28 96 334 100 L OB 50 #141210 0 48 - | ON ITS\\nWAY.\n';
+ L+='X 28 208 334 '+(noMail?63:84)+' L P4 15 #141210 0 21 - | We’re wrapping your gift and sending it to Jamie. This can take about an hour, so feel free to close this page.'+(noMail?'':' We’ll email you when it lands, and again when Jamie opens it.')+'\n';
+ L+='B 28 '+Y(310)+' 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1\nB 44 '+Y(322)+' 40 48 c=#141210 r=12\nV 52 '+Y(334)+' 24 24 BTC #f7931a\nX 96 '+Y(328)+' 160 15 L P5 10 #62594f 1.2 0 - | YOUR GIFT IS\nX 96 '+Y(346)+' 230 21 L P6 14 #141210 0 0 - | Bitcoin · $100 · 0.00120 BTC\n';
+ L+='B 28 '+Y(398)+' 334 217 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1\n';
+ L+='V 52 '+Y(424)+' 22 22 ok #4a7c59\nX 84 '+Y(423)+' 254 21 L P6 14 #141210 0 0 - | Seen on the network\nX 84 '+Y(443)+' 254 17 L P4 11 #62594f 0 0 - | 126,620 sat from your balance, 2 min ago\nB 52 '+Y(469)+' 286 1 c=#e3dccb\n';
+ L+='V 52 '+Y(488)+' 22 22 clock #141210\nX 84 '+Y(487)+' 254 21 L P6 14 #141210 0 0 - | Confirming and converting\nX 84 '+Y(507)+' 254 17 L P4 11 #62594f 0 0 - | Confirming · 1 of 4\nB 52 '+Y(533)+' 286 1 c=#e3dccb\n';
+ L+='B 52 '+Y(552)+' 20 20 r=10 l=#a09888/1.5\nX 84 '+Y(551)+' 254 21 L P6 14 #141210 0 0 - | Gift email sent to Jamie\nX 84 '+Y(571)+' 254 17 L P4 11 #62594f 0 0 - | Sent the moment it lands.\n';
+ L+='B 28 '+Y(631)+' 334 283 c=#fbf7ee r=26 d=0,10,28,-4,#000000/0.1\nX 48 '+Y(653)+' 294 15 L P5 10 #141210 1.2 0 - | SHARE THE MOMENT\nB 48 '+Y(681)+' 294 156 c=#141210 r=20\nX 68 '+Y(693)+' 100 28 L P7 20 #ffd000 -0.5 0 - | gifty\nX 68 '+Y(722)+' 260 44 L OB 30 #fbf7ee 0 0 - | I JUST GIFTED BITCOIN.\nX 68 '+Y(766)+' 260 40 L P4 12 #fbf7ee 0 18 - | All it took was an email address.\\napp.giftylabs.io\n';
+ [[48,94,'Post to X'],[149,92,'Instagram'],[250,92,'More']].forEach(function(b){L+='B '+b[0]+' '+Y(851)+' '+b[1]+' 40 r=20 l=#141210/1.5\nX '+b[0]+' '+Y(861)+' '+b[1]+' 20 C P6 12 #141210 0 0 - | '+b[2]+'\n'});
+ L+='B 28 '+Y(934)+' 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1\nX 28 '+Y(950)+' 334 24 C P6 16 #fbf7ee 0 0 - | View your gifts';
+ return {acts:{'View your gifts':'goid:S08'},hits:[[48,Y(851),94,40,'toast:Opens a ready-to-post note. No names or amounts.'],[149,Y(851),92,40,'toast:Opens a ready-to-post note. No names or amounts.'],[250,Y(851),92,40,'toast:Opens your share options.']],lines:L}}
+FIGDATA.S07=S07L(0);FIGDATA.S07n=S07L(1);
+FIGDATA.S07bs={nochrome:1,acts:{'Use my verified address':'goid:S07','Send me updates':'goid:S07'},hits:[[24,972,342,34,'goid:S07n']],lines:`# S07bs h=1034
+B 0 563 390 471 c=#fbf7ee rr=28,28,0,0 d=0,-10,30,0,#000000/0.18
+B 171 575 48 5 c=#141210 r=3
+X 24 603 342 15 L P5 10 #62594f 0.6 0 - | YOUR GIFT FOR JAMIE
+X 24 630 342 32 L P6 22 #141210 0 0 - | Want to follow your gift?
+X 24 676 342 63 L P4 15 #141210 0 21 - | You probably want to know the status of your gift. Please give us your email. You can opt out later in settings.
+B 24 749 342 56 c=#141210 r=28
+X 24 767 342 24 C P6 16 #fbf7ee 0 0 - | Use my verified address
+X 24 819 342 17 C P4 12 #62594f 0 0 - | Or type an email
+B 24 850 342 46 c=#f1ebde r=14
+X 40 862 300 22 L P4 15 #62594f 0 0 - | Your email
+B 24 910 342 56 r=28 l=#141210/1.5
+X 24 928 342 24 C P6 16 #141210 0 0 - | Send me updates
+X 24 980 342 20 C P6 14 #141210 0 0 - | Not now`};

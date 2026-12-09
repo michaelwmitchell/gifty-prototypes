@@ -46,4 +46,4 @@
     if(!state.bgf||state.bgf==='off')state.bgf='r5';bgSync();bgGo()});
   document.getElementById('bggal').addEventListener('click',bgGallery);
   document.getElementById('occ').addEventListener('click',function(){setTimeout(function(){bgSync();if(state.bgf&&state.bgf!=='off'){var e=curEnt();if(e&&/^(R03|P03)/.test(e.id))render()}},0)});
-  state.bgf='off';state.bgv='main';state.bgd=false;bgSync();
+  state.bgf='r5';state.bgv='main';state.bgd=false;bgSync();

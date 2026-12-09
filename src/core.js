@@ -89,8 +89,9 @@
     {id:'S06',name:'Deposit on phone',fn:function(){return S06X(0)},group:SEND,node:'1646:553'},
     {id:'S06s',name:'Pay sheet · Pay with a Bitcoin app',fn:function(){var b=S06X(0),sh=figScreen('S06s')();return {h:844,html:b.html+sh.html}},group:SEND,node:'1651:230'},
     {id:'S06h',name:'Deposit on phone · after handoff',fn:function(){return S06X(147,1)},group:SEND,node:'2409:706'},
-    {id:'S07',name:'On its way',fn:s07,next:'S07e',group:SEND,node:'1646:590'},
-    {id:'S07e',name:'On its way · email field',fn:figScreen('S07e'),group:SEND,node:'1657:247'},
+    {id:'S07',name:'On its way',fn:figScreen('S07'),group:SEND,node:'1646:1401',next:'S08'},
+    {id:'S07b',name:'Add your email · only when no email on file',fn:function(){var b=figScreen('S07')(),sh=figScreen('S07bs')();return {h:1034,html:'<div style="position:absolute;left:0;top:0;width:100%;height:100%;filter:blur(5px)">'+b.html+'</div><div style="position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(20,18,16,.38)"></div>'+sh.html}},group:SEND,node:'2670:2'},
+    {id:'S07n',name:'On its way · no email on file',fn:figScreen('S07n'),group:SEND,node:'3296:1063',next:'S08'},
     {id:'T01',name:'Top up · gift paid short',fn:figScreen('T01'),group:SEND,node:'1646:1594'},
     {id:'T02',name:'Fund your gift now',fn:figScreen('T02'),group:SEND,node:'1646:1608'},
     {id:'T03',name:'Gift closed · not funded',fn:figScreen('T03'),group:SEND,node:'1646:1622'},
@@ -114,7 +115,7 @@
     {id:'S06d',name:'Variant · funded gift preview',fn:figScreen('S06d'),group:PB,node:'1646:1354'},
     {id:'S08B',name:'Your gifts · Self sent filter',fn:figScreen('S08B'),group:PB,node:'1646:1290'}],
   recv:[
-    {id:'R01',name:'Gift email',fn:emailScreen({trigger:'E01 · RECIPIENT · TRIGGER: Gift is fully paid and the sender chose Send by Gifty.',sender:'Chip',to:'set by the protocol (never a variable)',subject:'Chip sent you a birthday gift',pre:'See your gift right away. You only sign in when you open it.',head:'Chip sent you a birthday gift.',note:'Happy birthday! Start small, see where it goes.',lessons:'Unlocks after 1 short lesson',ret:'Open it by Dec 14. After that, Chip can take it back.',btn:'View gift',h:848}),nochrome:1,next:'R02',group:RECV,node:'1646:1647'},
+    {id:'R01',name:'Gift email',fn:emailScreen({trigger:'E01 · RECIPIENT · TRIGGER: Gift is fully paid and the sender chose Send by Gifty.',inbox:1,sender:'Uncle Chip',to:'set by the protocol (never a variable)',subject:'Uncle Chip sent you a birthday gift',pre:'See your gift right away. You only sign in when you open it.',head:'Uncle Chip sent you a gift.',note:'Happy birthday, Jamie! Hope this one kicks off something big.',lessons:'Unlocks after 1 short lesson',ret:'',btn:'View gift',h:848}),nochrome:1,next:'R02',group:RECV,node:'1646:1647'},
     {id:'R02',name:'Gift preview · identity steps explained',fn:figScreen('R02'),nochrome:1,group:RECV,node:'1646:3191',next:'R02c'},
     {id:'R02b',name:'Internet Identity (non-Gmail)',fn:figScreen('R02b'),nochrome:1,next:'R03',group:RECV,node:'1646:3265'},
     {id:'R02c',name:'Welcome back · sign in the way you did last time',fn:r02c,group:RECV,node:'1646:1677',next:'R03'},
@@ -157,10 +158,21 @@
     {id:'R07c',name:'Bitcoin · Deposit',fn:figScreen('R07c'),group:BAL,node:'1646:3773'},
     {id:'R08',name:'Your gifts · Received',fn:function(){FIGDATA.R08=buildR08(state.r8f||'All');return figScreen('R08')()},group:BAL,node:'1646:3393'}]};
   REG.menu=[
-    {id:'M01',name:'Settings',fn:m01,group:MENU,node:''},{id:'M02',name:'Privacy',fn:m02,group:MENU,node:''},{id:'M03',name:'Terms of service',fn:m03,group:MENU,node:''},
-    {id:'M04',name:'Report an issue',fn:m04,group:MENU,node:'',next:'M04b'},{id:'M04b',name:'Report sent',fn:m04b,group:MENU,node:''},{id:'M04n',name:'Report an issue · new',fn:figScreen('M04n'),group:MENU,node:'1657:416'},{id:'M01e',name:'Settings · Your email',fn:figScreen('M01e'),group:MENU,node:'1657:277'},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:''}];
+    {id:'M01',name:'Settings',fn:function(){return m01()},group:MENU,node:'2502:824'},{id:'M01b',name:'Settings · updates off · no email on file',fn:function(){return m01('b')},group:MENU,node:'2696:1037'},{id:'M01r',name:'Settings · recipient',fn:function(){return m01('r')},group:MENU,node:'2516:876'},{id:'M02',name:'Privacy',fn:m02,group:MENU,node:''},{id:'M03',name:'Terms of service',fn:m03,group:MENU,node:''},
+    {id:'M04n',name:'Report an issue · new',fn:figScreen('M04n'),group:MENU,node:'1657:416'},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:''}];
   REG.recv.forEach(function(e){if(e.id==='W01')e.fn=figScreen('W01')});
   REG.send.concat(REG.recv,REG.menu).forEach(function(e){if(!e.fn)e.tag='to build'});
+  /* ---- per-occasion copy: note text follows Behrad's backend examples (Figma 3267:41164); Holiday + Christmas lines are placeholders, not in Figma ---- */
+  var OCCD={because:{eb:'JUST BECAUSE',h:'THINKING\\nOF YOU,\\nJAMIE!',pill:'JUST BECAUSE',noun:'',note:'Thinking of you, Jamie. Hope this one kicks off something big.'},
+   birthday:{eb:'FOR YOUR BIRTHDAY',h:'HAPPY\\nBIRTHDAY,\\nJAMIE!',pill:'HAPPY BIRTHDAY!',noun:'birthday ',note:'Happy birthday, Jamie! Hope this one kicks off something big.'},
+   graduation:{eb:'FOR YOUR GRADUATION',h:'CONGRATS,\\nGRADUATE\\nJAMIE!',pill:'CONGRATS, GRAD!',noun:'graduation ',note:'Congratulations on graduating, Jamie! Hope this one kicks off something big.'},
+   wedding:{eb:'FOR YOUR WEDDING',h:'CONGRATS\\nON YOUR\\nWEDDING!',pill:'HAPPY WEDDING!',noun:'wedding ',note:'Congratulations on your wedding, Jamie! Here\u2019s to the two of you.'},
+   holiday:{eb:'FOR THE HOLIDAYS',h:'HAPPY\\nHOLIDAYS,\\nJAMIE!',pill:'HAPPY HOLIDAYS!',noun:'holiday ',note:'Happy holidays, Jamie! Hope this one kicks off something big.'},
+   christmas:{eb:'FOR CHRISTMAS',h:'MERRY\\nCHRISTMAS,\\nJAMIE!',pill:'MERRY CHRISTMAS!',noun:'Christmas ',note:'Merry Christmas, Jamie! Hope this one kicks off something big.'}};
+  function occD(){return OCCD[state.occ]||OCCD.because}
+  function occSub(t){var O=occD();if(state.occ==='birthday'&&0)return t;
+   return t.replace(/FOR YOUR BIRTHDAY/g,O.eb).replace(/HAPPY\\nBIRTHDAY,\\nJAMIE!/g,O.h).replace(/HAPPY BIRTHDAY, JAMIE\./g,O.h.replace(/\\n/g,' ').replace(/!$/,'.')).replace(/HAPPY BIRTHDAY!/g,O.pill)
+    .replace(/Happy birthday, Jamie! Hope this one kicks off something big\./g,O.note).replace(/a birthday gift/g,'a '+O.noun+'gift').replace(/a  gift/g,'a gift').replace(/\b(FROM|NOTE FROM) CHIP\b/g,'$1 UNCLE CHIP').replace(/^Chip$/,'Uncle Chip').replace(/^Chip sent you/,'Uncle Chip sent you')}
   var state_defaults={amt:100,occ:'because',occName:'Just because'};
   state.id='S01a';state.bp='mobile';
   var phone=document.getElementById('phone'),scr=document.getElementById('scr'),stage=document.getElementById('stage'),chrome=document.getElementById('chrome'),listEl=document.getElementById('list'),stCol=document.getElementById('sc');
@@ -218,7 +230,7 @@
     else if(k==='soon')toast((a.dataset.n||'That asset')+' is coming soon. Bitcoin only for now.');
     else if(k==='need')toast('Choose a gift first.');
     else if(k==='amt'){state.amt=+a.dataset.v;render()}
-    else if(k==='occ'){state.occName=a.dataset.v;var m={'Just because':'because','Birthday':'birthday','Graduation':'graduation','Wedding':'wedding','Holiday':'holiday','Christmas':'christmas'}[a.dataset.v];var cs=document.getElementById('cs'),sl=cs?cs.scrollLeft:0;render();var c2=document.getElementById('cs');if(c2){c2.style.scrollBehavior='auto';c2.scrollLeft=sl;c2.getBoundingClientRect();c2.style.scrollBehavior='smooth';var on=c2.querySelector('[data-v="'+a.dataset.v+'"]');if(on){var tgt=on.offsetLeft+on.offsetWidth/2-c2.clientWidth/2+(on.parentNode.offsetLeft||0);c2.scrollLeft=Math.max(0,tgt)}}setOcc(m,true)}
+    else if(k==='occ'){state.occName=a.dataset.v;var m={'Just because':'because','Birthday':'birthday','Graduation':'graduation','Wedding':'wedding','Holiday':'holiday','Christmas':'christmas'}[a.dataset.v];state.occ=m;var cs=document.getElementById('cs'),sl=cs?cs.scrollLeft:0;render();var c2=document.getElementById('cs');if(c2){c2.style.scrollBehavior='auto';c2.scrollLeft=sl;c2.getBoundingClientRect();c2.style.scrollBehavior='smooth';var on=c2.querySelector('[data-v="'+a.dataset.v+'"]');if(on){var tgt=on.offsetLeft+on.offsetWidth/2-c2.clientWidth/2+(on.parentNode.offsetLeft||0);c2.scrollLeft=Math.max(0,tgt)}}setOcc(m,true)}
     else if(k==='toast')toast(a.dataset.id||'');
     else if(k==='goid')go(state.flow,a.dataset.id,1);
     else if(k==='chk'){state.chk=state.chk||{g:1,n:0};var kk2=a.dataset.v;state.chk[kk2]=state.chk[kk2]?0:1;render()}

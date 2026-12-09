@@ -202,25 +202,19 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       +tx(195,84,'SEND A GIFT',{f:7,s:10,ls:1.4,w:160,a:'c'})+tx(364,84,'STEP 01 / 04',{f:5,s:10,ls:1.4,w:160,a:'r'})
       +box(28,484,334,150,{bg:CR,r:26,sh:SH1,led:1})+box(54,514,38,38,{in:BTC})
       +tx(104,509.9,'$'+state.amt,{f:6,s:36,lh:44,w:232})+tx(106,558,AMT[state.amt].btc+' BTC',{s:12,c:MU,w:200})+chips
-      +tx(28,650,'Minimum $50  ·  Maximum $10,000',{s:11,op:.65,w:334})+cta(716,'Continue','next')+menu()}}
+      +tx(28,650,'Minimum ≈$51  ·  Maximum ≈$10,373',{s:11,op:.65,w:334})+cta(716,'Continue','next')+menu()}}
   function fieldBox(x,y,w,hc,txt,ph,okb){return box(x,y,w,46,{bg:FD,r:14,b:okb?'#3f7d58':null})+'<div class="t" contenteditable="true" spellcheck="false" style="left:'+(x+16)+'px;top:'+(y+11)+'px;width:'+(w-26)+'px;font-size:16px;color:'+IN+';white-space:nowrap;overflow:hidden">'+txt+'</div>'}
   function s02(){
-    return {h:1176,html:logo()+prog(2)+head('WHO IS THE','LUCKY PERSON?',48,330)+sub("They don't need a Bitcoin app, just an email.")+hrow(2)+strip()
+    return {h:986,html:logo()+prog(2)+head('WHO IS THE','LUCKY PERSON?',48,330)+sub("They don't need a Bitcoin app, just an email.")+hrow(2)+strip()
       +box(28,400,334,198,{bg:CR,r:24,sh:SH1,led:1})
       +tx(52,426,'RECIPIENT NAME',{f:5,s:10,ls:1.2,c:MU,w:286})+fieldBox(52,446,286,0,'Jamie')
       +tx(52,508,'RECIPIENT EMAIL',{f:5,s:10,ls:1.2,c:MU,w:286})+fieldBox(52,528,286,0,'jamie.okafor@gmail.com',0,1)
-      +box(28,613.9,334,346,{bg:CR,r:24,sh:SH1,led:1})
+      +box(28,613.9,334,168,{bg:CR,r:24,sh:SH1,led:1})
       +tx(52,640,'YOUR NAME',{f:5,s:10,ls:1.2,c:MU,w:286})
-      +box(284,636,57,20,{bg:IN,r:9,in:tx(7,3,'CO-003',{f:5,s:9,ls:1.2,c:'#ffd000'})})
       +fieldBox(52,660,286,0,'Chip')
-      +tx(52,712,'Use the name Jamie knows you by: your full name, or what Jamie calls you, like “Uncle Tom.”',{s:11,c:MU,w:286,wrap:1})
-      +tx(52,764,'YOUR EMAIL',{f:5,s:10,ls:1.2,c:MU,w:200})+tx(285,766,'OPTIONAL',{f:5,s:9,ls:1.2,c:MD})
-      +fieldBox(52,784,286,0,'chip@gmail.com',0,1)
-      +box(52,846,18,18,{in:CHK})+tx(80,846,'Email me about my gifts',{s:12})
-      +box(52,874,18,18,{r:5,b:IN})+tx(80,874,'Send me news from Gifty',{s:12})
-      +tx(52,904,'Used for all your gifts until you change or clear it. Never shown to a recipient.',{s:11,c:MU,w:286,wrap:1})
-      +cta(992,'Continue','next')
-      +tx(195,1068,'Sending to a team?',{s:13,c:MU,w:334,a:'c'})+box(28,1089,334,48,{bg:'rgba(0,0,0,.05)',r:24,b:'rgba(20,18,16,.28)',dash:1,attr:'data-act="toast" data-id="Sending to a team is coming soon."'})+tx(50,1103,'Send multiple gifts',{f:6,s:15,c:MU,w:200})+soonPill(296,1100,52,26,10)+menu()}}
+      +tx(52,712,'Use the name Jamie knows you by: your full name, or what Jamie calls you, like “Uncle Tommy.”',{s:11,c:MU,w:286,wrap:1})
+      +cta(802,'Continue','next')
+      +tx(195,878,'Sending to a team?',{s:13,c:MU,w:334,a:'c'})+box(28,899,334,48,{bg:'rgba(0,0,0,.05)',r:24,b:'rgba(20,18,16,.28)',dash:1,attr:'data-act="toast" data-id="Sending to a team is coming soon."'})+tx(50,913,'Send multiple gifts',{f:6,s:15,c:MU,w:200})+soonPill(296,910,52,26,10)+menu()}}
   function s03(){
     var chips=[['Just because',0,125],['Birthday',135,93],['Graduation',238,112],['Wedding',360,96],['Holiday',466,87],['Christmas',563,106]].map(function(c){var on=state.occName===c[0];
       return '<div style="left:'+c[1]+'px;top:4px;width:'+c[2]+'px;height:44px;border-radius:22px;background:'+(on?IN:CR)+';'+(on?'':'box-shadow:'+SH2+';')+'cursor:pointer" data-act="occ" data-v="'+c[0]+'"></div>'
@@ -229,7 +223,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       +tx(28,400,'OCCASION',{f:5,s:10,ls:1.2,w:200})
       +'<div class="cs" id="cs" style="left:28px;top:418px;width:362px;height:52px"><div style="position:relative;left:0;top:0;width:680px;height:52px">'+chips+'</div></div>'
       +box(28,482,334,128,{bg:CR,r:24,sh:SH1,led:1})+tx(52,508,'MESSAGE',{f:5,s:10,ls:1.2,c:MU,w:286})
-      +'<div class="t w" contenteditable="true" spellcheck="false" style="left:52px;top:532px;width:286px;font-size:16px;line-height:24px;height:72px;overflow:hidden">Happy birthday, Jamie! Hope this one kicks off something big.</div>'
+      +'<div class="t w" contenteditable="true" spellcheck="false" style="left:52px;top:532px;width:286px;font-size:16px;line-height:24px;height:72px;overflow:hidden">'+occD().note+'</div>'
       +tx(28,618,'Message is encrypted in your browser. Anyone with the gift link can read it.',{s:11,c:MU,w:334,wrap:1})
       +cta(772,'Continue','next')+menu()}}
   function s04(){var A=AMT[state.amt];

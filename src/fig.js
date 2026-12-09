@@ -3,7 +3,8 @@
   function fcol(s){if(!s)return 'transparent';var a=1,i=s.indexOf('/');if(i>0){a=+s.slice(i+1);s=s.slice(0,i)}var n=parseInt(s.slice(1),16);return a<1?'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')':'#'+('000000'+n.toString(16)).slice(-6)}
   function fadapt(x,w){var d=CW-390;if(!d)return [x,w];var L=x,R=390-x-w;
     if(R<=62&&w>=150&&L<=110)return [x,w+d];if(R<=62)return [x+d,w];if(Math.abs(L-R)<=8)return [x+d/2,w];return [x,w]}
-  function ftxt(t){var A=AMT[state.amt]||AMT[100];return t.replace(/\$100\b/g,'$'+state.amt).replace(/0\.00120 BTC/g,A.btc+' BTC').replace(/\\n/g,'<br>')}
+  function approx(t){if(/^(S0[1-7]|T0[1-3])/.test(state.id||''))return t;return t.replace(/(^|[^≈\w.,])(\$\d)/g,'$1≈$2')}
+  function ftxt(t){var A=AMT[state.amt]||AMT[100];t=occSub(approx(t));return t.replace(/\$100\b/g,'$'+state.amt).replace(/0\.00120 BTC/g,A.btc+' BTC').replace(/\\n/g,'<br>')}
   function fkv(tok,k){for(var i=0;i<tok.length;i++)if(tok[i].indexOf(k+'=')===0)return tok[i].slice(k.length+1);return null}
   function ficon(name,x,y,w,h,c){var s='';
     if(/BTC/.test(name))s=BTC;else if(/warning/.test(name))s=IC.warn;else if(/arrow-ri/.test(name))s=IC.arr;else if(/qr/.test(name))s=IC.qr;else if(/check|ok/.test(name))s=IC.ok;else if(/clock|time/.test(name))s=IC.clk;

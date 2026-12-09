@@ -1,6 +1,6 @@
   /* ================= menu popover + menu pages (new screens, built here) ================= */
   var MENUITEMS=[{t:'Your gifts',f:'recv',id:'R08'},{t:'Your balance',f:'recv',id:'W01'},{t:'Send a gift',f:'send',id:'S01a',div:1},
-    {t:'Settings',f:'menu',id:'M01',div:1},{t:'Privacy',f:'menu',id:'M02'},{t:'Terms of service',f:'menu',id:'M03'},{t:'Report an issue',f:'menu',id:'M04',div:1},{t:'Sign out',f:'menu',id:'M05'}];
+    {t:'Settings',f:'menu',id:'M01',div:1},{t:'Privacy',f:'menu',id:'M02'},{t:'Terms of service',f:'menu',id:'M03'},{t:'Report an issue',f:'menu',id:'M04n',div:1},{t:'Sign out',f:'menu',id:'M05'}];
   var menuOpen=false;
   function menuHTML(){return MENUITEMS.map(function(m){return '<button type="button" class="mi" data-mf="'+m.f+'" data-mid="'+m.id+'">'+m.t+'</button>'+(m.div?'<i class="md"></i>':'')}).join('')}
   function placeMenu(){var el=document.getElementById('mpop');if(!el)return;var ent=curEnt(),cap=ent.tag==='capture',lx=K>1.28?92:32,mr;
@@ -21,22 +21,22 @@
   var CARD=function(y,h,inner){return box(28,y,CW-56,h,{bg:CR,r:24,sh:SH1})+inner};
   function sett(){var s=state.set=state.set||{g:1,r:1,rd:1,n:0,anim:1,dol:1};return s}
   /* ---------- Settings (long page, grouped cards) ---------- */
-  function m01(){var s=sett(),y=196,o='',W=CW-104;
-    function group(label,rows){var pit=rows.map(function(w){return w.t==='tog'?68:60}),tot=pit.reduce(function(a,b){return a+b},0),h=24+18+tot+6,r='',yy=y+22+24,acc=0;r+=tx(52,y+20,label,{f:5,s:10,ls:1.2,c:MU});
+  function m01(v){var s0=sett(),s=v==='b'?{g:0,n:0,dol:s0.dol,anim:s0.anim,_x:1}:s0,y=196,o='',W=CW-104;
+    function group(label,rows){var pit=rows.map(function(w){return w.p||(w.t==='tog'?68:60)}),tot=pit.reduce(function(a,b){return a+b},0),h=24+18+tot+6,r='',yy=y+22+24,acc=0;r+=tx(52,y+20,label,{f:5,s:10,ls:1.2,c:MU});
       rows.forEach(function(w,i){var ry=yy+acc;acc+=pit[i];
-        if(w.t==='tog')r+=tx(52,ry+2,w.l,{f:6,s:14,w:W-60})+tx(52,ry+24,w.sub,{s:11,c:MU,w:W-60,wrap:1,lh:15})+toggle(CW-96,ry+8,s[w.k],w.k);
-        else if(w.t==='val')r+=tx(52,ry+2,w.l,{f:6,s:14})+tx(52,ry+24,w.v,{s:12,c:MU,w:W-60})+(w.act?tx(CW-52,ry+10,w.act,{f:6,s:13,w:100,a:'r',attr:'data-act="toast" data-id="'+w.l+' opens in the real app."'}):'');
+        if(w.t==='tog')r+=tx(52,ry+2,w.l,{f:6,s:14,w:W-60})+tx(52,ry+24,w.sub,{s:11,c:MU,w:W-60,wrap:1,lh:15})+toggle(CW-96,ry+8,s[w.k],s._x&&w.k!=='dol'&&w.k!=='anim'?'x':w.k);
+        else if(w.t==='val')r+=tx(52,ry+2,w.l,{f:6,s:14})+tx(52,ry+24,w.v,{s:12,c:MU,w:W-60})+(w.act?tx(CW-52,ry+10,w.act,{f:6,s:13,w:w.aw||100,a:'r',c:w.dis?'#8a8077':IN,attr:'data-act="toast" data-id="'+w.l+' opens in the real app."'}):'');
         else r+=tx(52,ry+10,w.l,{f:6,s:14,c:w.danger?'#b3261e':IN,w:W-40})+chev(CW-62,ry+4).replace('np:1','')+box(28,ry-8,CW-56,52,{attr:w.go?'data-act="gomenu" data-id="'+w.go+'"':'data-act="toast" data-id="'+w.l+' opens in the real app."'});
         if(i<rows.length-1)r+=box(52,ry+pit[i]-10,W,1,{bg:DV})});
       o+=CARD(y,h,r);y+=h+16}
-    group('ACCOUNT',[{t:'val',l:'Name Jamie sees',v:'Chip',act:'Edit'},{t:'val',l:'Email for gift updates',v:'jamie.okafor@gmail.com',act:'Change'},{t:'val',l:'Sign-in',v:'Google, on this device',act:''}]);
-    group('NOTIFICATIONS',[{t:'tog',k:'g',l:'Gift updates by email',sub:'When a gift is funded, opened or claimed.'},{t:'tog',k:'r',l:'Return date reminders',sub:'A heads-up before a gift can come back to you.'},{t:'tog',k:'n',l:'News from Gifty',sub:'Occasional product news. Off unless you turn it on.'}]);
-    group('SECURITY',[{t:'val',l:'Protect your gift',v:'Recovery set up on 2 ways in',act:'Review'},{t:'link',l:'Where you are signed in'}]);
+    if(v==='r')group('ACCOUNT',[{t:'val',l:'Your email',v:'jamie.okafor@gmail.com · Where your gift was sent',act:'Change',dis:1,p:72},{t:'val',l:'Sign-in',v:'Google, on this device',act:''}]);
+    else group('ACCOUNT',[{t:'val',l:'Name Jamie sees',v:'Uncle Chip',act:'Edit'},v==='b'?{t:'val',l:'Email for gift updates',v:'No email on file',act:'Add your email',aw:150}:{t:'val',l:'Email for gift updates',v:'jamie.okafor@gmail.com',act:'Change'},{t:'val',l:'Sign-in',v:'Google, on this device',act:''}]);
+    if(v==='r')group('NOTIFICATIONS',[{t:'link',l:'Stop reminder emails'},{t:'tog',k:'n',l:'News from Gifty',sub:'Occasional product news. Off unless you turn it on.'}]);
+    else group('NOTIFICATIONS',[{t:'tog',k:'g',l:'Gift updates by email',sub:v==='b'?'Off. Gifty keeps no email address, so nothing is sent.':'When a gift is funded, opened or claimed.',p:v==='b'?76:0},{t:'tog',k:'n',l:'News from Gifty',sub:'Occasional product news. Off unless you turn it on.'}]);
+    group('SECURITY',[{t:'val',l:'Protect your gift',v:'Recovery set up on 2 ways in',act:'Review'}]);
     group('PREFERENCES',[{t:'tog',k:'dol',l:'Show amounts in dollars first',sub:'Bitcoin amounts stay on every receipt.'},{t:'tog',k:'anim',l:'Celebration animations',sub:'The snow globe. Turn off to keep things still.'},{t:'val',l:'Display currency',v:'US dollars (USD)',act:''}]);
-    group('YOUR DATA',[{t:'link',l:'Download my details'},{t:'link',l:'Delete my details',danger:1,go:'M06'}]);
-    group('HELP AND LEGAL',[{t:'link',l:'Your reports',go:'M04b'},{t:'link',l:'Privacy',go:'M02'},{t:'link',l:'Terms of service',go:'M03'}]);
-    var ab=CARD(y,92,tx(52,y+20,'ABOUT',{f:5,s:10,ls:1.2,c:MU})+tx(52,y+44,'Gifty prototype · build 0.9 · Nov 2026',{s:12,c:MU})+tx(52,y+64,'Prototype build, nothing here moves real money.',{s:11,c:MU}));
-    o+=ab;y+=92+16;
+    group('YOUR DATA',[{t:'link',l:'Delete my details',danger:1,go:'M06'}]);
+    group('HELP AND LEGAL',[{t:'link',l:'Report an issue',go:'M04n'},{t:'link',l:'Privacy',go:'M02'},{t:'link',l:'Terms of service',go:'M03'}]);
     o+=box(28,y,CW-56,56,{bg:'transparent',r:28,b:IN,attr:'data-act="signout"'})+tx(CW/2,y+17,'Sign out',{f:6,s:16,w:CW-56,a:'c',np:1});
     return {h:y+56+60,html:mhead('SETTINGS')+o}}
   /* ---------- Privacy and Terms: accordion docs ---------- */

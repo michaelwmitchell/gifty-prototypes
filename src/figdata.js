@@ -192,7 +192,7 @@ V 52 658 20 20 warning-circle #141210
 X 84 652 254 34 L P4 11 #8a8077 0 17 - | Bitcoin only, exact amount. A send below the minimum shown here never converts.
 B 28 716 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
 X 28 733 334 23 C P6 15 #fbf7ee 0 0 - | Pay with a Bitcoin app`};
-FIGDATA.S06c={acts:{'Text':'goid:S07e','WhatsApp':'goid:S07e','Email':'goid:S07e','More':'toast:Opens your phone share sheet.','Copy link':'toast:Link copied. Nothing was sent in this prototype.'},lines:`# S06c h=980
+FIGDATA.S06c={acts:{'Text':'goid:S07','WhatsApp':'goid:S07','Email':'goid:S07','More':'toast:Opens your phone share sheet.','Copy link':'toast:Link copied. Nothing was sent in this prototype.'},lines:`# S06c h=980
 X 28 96 334 48 L OB 50 #141210 0 48 - | IT’S FUNDED.
 X 28 156 334 42 L P4 14 #141210 0 21 - | Now it’s yours to deliver. Choose how to send it to Jamie.
 B 28 232 334 72 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
@@ -215,7 +215,7 @@ X 48 706 294 15 L P5 10 #141210 0 0 - | HOW THIS WORKS
 X 48 731 294 80 L P4 13 #141210 0 0 - | 1. Tap Text, WhatsApp or Email. That app opens with the gift image and link already in a new message. More opens your phone’s own share sheet.
 X 48 821 294 20 L P4 13 #141210 0 0 - | 2. You choose who it goes to, and you send it.
 X 48 851 294 100 L P6 13 #141210 0 0 - | 3. Gifty hasn’t emailed Jamie and won’t send reminders, unless you switch to Gifty before it’s opened. We’ll email you when it’s funded and opened. Following up with Jamie is up to you.`};
-FIGDATA.S06d={acts:{'Send via email':'goid:S07e','Send via text':'goid:S07e','Send via WhatsApp':'goid:S07e'},lines:`# S06d h=978
+FIGDATA.S06d={acts:{'Send via email':'goid:S07','Send via text':'goid:S07','Send via WhatsApp':'goid:S07'},lines:`# S06d h=978
 B 0 0 390 978 c=#efece6
 X 28 76 334 48 L OB 50 #141210 0 48 - | IT’S FUNDED.
 X 28 130 334 34 L P4 11 #8a8077 0 0 - | Here’s what Jamie will see. The gift image and link are copied into your message.
