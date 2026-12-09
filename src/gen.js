@@ -407,3 +407,92 @@ B 28 459 334 56 c=#141210 r=999
 X 28 475 334 24 C P6 16 #fbf7ee 0 0 - | Email support@giftylabs.io
 B 28 531 334 58 r=999 l=#141210/1
 X 29 548 332 24 C P6 16 #141210 0 0 - | Copy address`;
+FIGGEN['R07']=`# h=941
+X 28 130 182 46 L OB 50 #141210 0 46 - | BITCOIN.
+X 28 186 253 18 L P5 12 #141210 1.1 0 - | YOUR BALANCE · UPDATED JUST NOW
+B 28 304 334 196 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+V 52 328 43.5 43.5 BTC #f7931a
+X 108 332 51 18 L P6 14 #141210 0 17.5 - | Bitcoin
+X 108 354 104 18 L P5 12 #62594f 1.1 0 - | YOUR BALANCE
+X 52 392 157 60 L P7 40 #141210 0 0 - | 0.01245
+X 52 444 121 21 L P5 16 #62594f 0 20.8 - | ≈$1,033.50 USD
+B 258 442 85 26 c=#d9f0d9 r=999
+X 269 446 63 18 C P6 12 #2f6b47 0 0 - | + 1.8% · 7D
+X 215 423 26 18 L P6 12 #141210 0 0 - | BTC
+B 28 732 159 120 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+B 83.5 752 48 48 c=#141210 r=9999
+V 95.5 764 24 24 arrdn #ffffff
+X 28 812 159 21 C P6 16 #141210 0 20.8 - | Deposit
+B 203 732 159 120 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+B 258.5 752 48 48 c=#ffd000 r=9999
+V 270.5 764 24 24 arrup #141210
+X 203 812 159 21 C P6 16 #141210 0 20.8 - | Withdraw
+X 28 868 334 51 C P4 12 #141210 0 16.8 - | Deposits arrive after a few network confirmations. Withdrawals go to any bitcoin address, above the network’s minimum.
+B 28 220 334 68 c=#141210 r=20
+X 46 234 116 18 L P6 14 #fbf7ee 0 17.5 - | Protect your gift
+X 46 256 174 17 L P4 12 #fbf7ee 0 16.8 - | Add a backup way to sign in.
+B 231 238 119 32 c=#ffd000 r=999
+X 246 245 89 18 C P6 14 #141210 0 17.5 - | Add backup
+B 28 516 334 196 c=#fbf7ee r=24 d=0,12,30,-4,#000000/0.2
+V 52 584 300 90.9 Chart_·_area #000
+V 52 584 300 62.9 Chart_·_lineD #000
+B 335 550 10 10 c=#141210 r=9999 l=#fbf7ee/2
+X 50 661 44 18 C P6 12 #62594f 0 0 - | 24H
+X 98 661 44 18 C P6 12 #62594f 0 0 - | 7D
+X 146 661 44 18 C P6 12 #62594f 0 0 - | 1M
+B 194 654 44 28 c=#141210 r=999
+X 194 661 44 18 C P6 12 #fbf7ee 0 0 - | 1Y
+X 50 688 176 18 L P5 12 #62594f 0 0 - | Data provided by CoinGecko`;
+FIGGEN['R07b']=`# h=934
+X 28 130 236 46 L OB 50 #141210 0 46 - | WITHDRAW.
+X 28 186 253 18 L P5 12 #141210 1.1 0 - | AVAILABLE · 0.01245 BTC · ≈$1,033.50
+B 28 220 334 176 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+X 52 242 60 18 L P5 12 #62594f 1.1 0 - | AMOUNT
+B 286 236 52 26 c=#efe9dc r=999
+X 286 241 52 18 C P6 12 #141210 1.1 0 - | MAX
+X 52 276 212 66 L P7 44 #141210 0 0 - | ≈$250.00
+X 52 332 186 18 L P5 14 #62594f 0 17.5 - | ≈ 0.00301 BTC · 301,000 sat
+B 298 328 40 24 c=#efe9dc r=999
+X 298 332 40 18 C P6 12 #141210 0 0 - | ⇅
+X 52 366 199 17 L P4 12 #62594f 0 16.8 - | Available 0.01245 BTC · ≈$1,033.50
+X 270 311 27 18 L P6 12 #141210 0 0 - | USD
+B 28 412 334 150 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+X 52 434 145 18 L P5 12 #62594f 1.1 0 - | TO BITCOIN ADDRESS
+B 52 458 286 48 c=#ffffff r=14 l=#e4dccb/1
+X 68 472 103 20 L P4 14 #62594f 0 20.3 - | bc1q… address
+B 212 468 57 28 c=#efe9dc r=999
+X 222 473 37 18 C P6 12 #141210 0 0 - | Paste
+B 277 468 53 28 c=#141210 r=999
+X 287 473 33 18 C P6 12 #fbf7ee 0 0 - | Scan
+X 52 516 286 34 L P4 12 #141210 0 16.8 - | Bitcoin main network only. Withdrawals can’t be reversed, so double-check it.
+B 28 766 334 56 c=#141210 r=999 d=0,8,18,-4,#14120f/0.2
+X 28 782 334 24 C P6 16 #fbf7ee 0 0 - | Review withdrawal
+X 28 838 334 68 C P4 12 #141210 0 16.8 - | The minimum is read live from the network (50,000 sat today). It moves with Bitcoin fees, and the fee comes off what you send. A smaller balance can still go out as ckBTC.
+B 28 578 334 100 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 600 27 20 L P4 14 #62594f 0 20.3 - | Fee
+X 213 601 129 18 R P6 14 #141210 0 17.5 - | ≈ 1,200 sat · ≈$1.00
+B 48 627 294 1 c=#e4dccb
+X 48 636 90 20 L P4 14 #62594f 0 20.3 - | Arrives (est.)
+X 164 637 178 18 R P6 14 #141210 0 17.5 - | ≈ 0.00300 BTC · ≈$249.00`;
+FIGGEN['R07c']=`# h=910
+X 28 130 334 18 L P5 12 #141210 1.1 0 - | ADD BITCOIN TO YOUR BALANCE
+X 28 152 334 46 L P6 38 #141210 0 46 - | Deposit Bitcoin
+X 28 206 334 40 L P4 14 #141210 0 20.3 - | Send any amount from another app or an exchange.
+B 28 310 334 104 c=#fbf7ee r=24 d=0,1,2,0,#14120f/0.1
+X 52 334 286 18 L P5 12 #62594f 1.1 0 - | DEPOSIT ADDRESS
+X 52 354 286 48 L MM 14 #141210 0 24 - | bc1q 8f2k 9x0v 4mzp 7wq3\\nh5rt e2ly n6cu d8sa jk4t
+B 28 434 135 44 c=#fbf7ee r=999 d=0,1,2,0,#14120f/0.1
+X 28 449 135 18 C P6 12 #141210 1.1 0 - | COPY ADDRESS
+B 28 782 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 799 334 21 C P6 16 #fbf7ee 0 20.8 - | Open a Bitcoin app on this phone
+B 28 506 334 58 c=#efe9dc r=24 d=0,1,2,0,#14120f/0.1
+V 52 525 20 20 warning-circle #0a0a0a
+X 84 518 254 34 L P4 12 #62594f 0 16.8 - | Bitcoin only. Very small sends can’t be credited; the live minimum shows here.
+B 318 434 44 44 c=#fbf7ee r=9999 d=0,6,16,-2,#000000/0.1
+V 330 446 20 20 qr-code #0a0a0a
+X 28 250 334 40 L P4 14 #141210 0 20.3 - o=0.6 | It shows up in {P6 14 #141210}your balance{P4 14 #141210} once the network confirms it.
+B 28 576 334 186 c=#fbf7ee r=24
+X 48 592 294 18 L P5 12 #62594f 1.1 0 - | EMAIL WHEN IT ARRIVES
+X 48 618 294 60 L P4 14 #141210 0 20.3 - | Get an email when your deposit arrives. Internet Identity shares your verified address, so there’s nothing to type.
+B 48 686 294 56 c=#141210 r=999
+X 48 702 294 24 C P6 16 #fbf7ee 0 0 - | Email me when it arrives`;

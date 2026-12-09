@@ -57,7 +57,7 @@
 /* floating main button (phones only). Turn off: drawer > Floating button > Off, or set FLOAT_CTA=false */
 var FLOAT_CTA=true;
 (function(){
-  try{var sv=localStorage.getItem('gp_float');if(sv==='0')state.fl=0;else state.fl=1}catch(e){state.fl=1}
+  try{var sv=localStorage.getItem('gp_float');state.fl=sv==='1'?1:0}catch(e){state.fl=0}
   var grp=[],shift=0,raf=0;
   function clear(){grp.forEach(function(e){e.style.transform='';e.style.boxShadow=e.dataset.fsh||'';e.style.zIndex='';delete e.dataset.fsh});grp=[];shift=0}
   function dark(e){var c=getComputedStyle(e).backgroundColor,m=/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(c);return !!m&&(m[4]===undefined||+m[4]>.5)&&+m[1]<70&&+m[2]<70&&+m[3]<70}

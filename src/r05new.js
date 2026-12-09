@@ -39,3 +39,7 @@
   FIGDATA['R05'+v]={nochrome:1,acts:{'Claim your ≈$100':'next','View all lessons':'toast:All lessons open in the real app.','Delete my details':'goid:D02'},hits:hits,lines:L}}
  build('a');build('b');build('c');build('d');FIGDATA.R05=FIGDATA.R05a;
 })();
+
+/* hit-area fixes after Dec 9 refresh (R07 family) */
+FIGDATA.R07.hits=[[231,238,119,32,'goid:R06d'],[28,732,159,120,'goid:R07c'],[203,732,159,120,'goid:R07b']];
+FIGDATA.R07b.hits=[[286,236,52,26,'toast:Set_to_your_full_available_balance.'],[212,468,57,28,'toast:Pasted_a_sample_address.'],[277,468,53,28,'toast:Scanning_opens_the_camera_in_the_real_app.'],[298,328,40,24,'toast:Switched_between_dollars_and_bitcoin.']];
