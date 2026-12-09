@@ -630,7 +630,7 @@ var FIGDATA={};
       if(k==='B'){if(y===118&&hh===4){barT++;if(op==null)barN++;continue}
         ad=fadapt1(x,w);var c=fkv(tok,'c'),g=fkv(tok,'g'),r=fkv(tok,'r'),rr=fkv(tok,'rr'),l=fkv(tok,'l'),d=fkv(tok,'d');
         st='left:'+ad[0]+'px;top:'+y+'px;width:'+ad[1]+'px;height:'+hh+'px;';
-        if(c)st+='background:'+fcol(c)+';'+(c==='#5b4a3a'&&y===0&&hh===540&&heroBG()?'background-image:url(&quot;'+heroBG()+'&quot;);background-size:cover;background-position:center;':'');else if(g){var gs=g.split(',').map(function(s){var p=s.split('@');return fcol(p[0])+' '+(+p[1]*100)+'%'});st+='background:linear-gradient(180deg,'+gs.join(',')+');'}else if(tok.indexOf('img')>0)st+='background:#d8cfbb;';
+        if(c)st+='background:'+fcol(c)+';'+(c==='#5b4a3a'&&y===0&&hh===540?(heroBG()?'background-image:url(&quot;'+heroBG()+'&quot;);background-size:cover;background-position:center;':(state.bgf&&state.bgf!=='off'&&bgBad?heroFB():'')):'');else if(g){var gs=g.split(',').map(function(s){var p=s.split('@');return fcol(p[0])+' '+(+p[1]*100)+'%'});st+='background:linear-gradient(180deg,'+gs.join(',')+');'}else if(tok.indexOf('img')>0)st+='background:#d8cfbb;';
         if(r)st+='border-radius:'+(+r>=9999?'50%':r+'px')+';';else if(rr)st+='border-radius:'+rr.split(',').map(function(v){return v+'px'}).join(' ')+';';
         if(l){var lp=l.split('/');st+='border:'+lp[1]+'px solid '+fcol(lp[0])+';box-sizing:border-box;'}
         if(d){var dp=d.split(',');st+='box-shadow:'+dp[0]+'px '+dp[1]+'px '+dp[2]+'px '+dp[3]+'px '+fcol(dp[4])+';'}
@@ -2115,7 +2115,9 @@ function ledgerWide(kind,f){var S=kind==='S',x0=(CW-616)/2,IN2='#141210',MU2='#6
   var BGBP=[['mobile','Mobile',390],['tablet','Tablet',576],['desktop','Desktop',584.6]];
   var BGW={because:'Yellow world. Warm gold sprites should sit on yellow without vanishing.',birthday:'Sky blue world. Confetti needs colors that pop on blue, avoid blue sprites.',graduation:'Deep navy + gold. Gold and white sprites read best, keep it calm.',wedding:'Blush pink world. Soft petals and rings, keep sprites pale and slow.',holiday:'Icy blue world. Snow and sparks, nothing religious.',christmas:'Deep red world. Gold and white sprites, avoid red on red.',default:'Brand yellow. Same rules as Just because.'};
   function bgPick(fk,ok,alt){var f=BGF[fk];if(!f)return '';if(alt&&f.alt[ok])return f.alt[ok];return f.img[ok]||f.img['default']||''}
-  function heroBG(){var fk=state.bgf;if(!fk||fk==='off'||!BGF[fk])return '';return bgPick(fk,state.bgd?'default':state.occ,state.bgv==='alt')}
+  function heroBG(){var fk=state.bgf;if(!fk||fk==='off'||!BGF[fk])return '';var u=bgPick(fk,state.bgd?'default':state.occ,state.bgv==='alt');if(u&&typeof bgProbe==='function')bgProbe(u);return bgBad?'':u}
+  var BGC={because:['#f2c200','#c99600'],birthday:['#5aa9e6','#2f6fa8'],graduation:['#1b2a4a','#0d1424'],wedding:['#f3c9d2','#d99aab'],holiday:['#bcd8ee','#7fa9cc'],christmas:['#a3231f','#5c0f0d'],'default':['#f2c200','#c99600']};
+  function heroFB(){var c=BGC[state.occ]||BGC['default'];return 'background:linear-gradient(180deg,'+c[0]+','+c[1]+');'}
   function bgSync(){
     [].forEach.call(document.querySelectorAll('#bgf button'),function(b){b.setAttribute('aria-pressed',(b.dataset.bgf||'off')===(state.bgf||'off'))});
     [].forEach.call(document.querySelectorAll('#bgv button[data-bgv]'),function(b){b.setAttribute('aria-pressed',b.dataset.bgv===(state.bgv||'main'))});
@@ -2125,7 +2127,7 @@ function ledgerWide(kind,f){var S=kind==='S',x0=(CW-616)/2,IN2='#141210',MU2='#6
     if(h)h.textContent=f?(f.label+': '+f.note+'. '+(BGN[state.bgf]?BGN[state.bgf]+' ':'')+(state.bgv==='alt'&&!f.alt[ok]?'No alternate for this occasion, showing the main picture. ':'')+(BGW[ok]||'')):'Off shows the flat placeholder the design has now. Pick a family to see the picture in place on the gift page, with the animation running over it.';
   }
   var bgBad=false,bgProbed={};
-  function bgProbe(u){if(!u||bgProbed[u])return;bgProbed[u]=1;var i=new Image();i.onerror=function(){bgBad=true;bgSync()};i.onload=function(){if(bgBad){bgBad=false;bgSync()}};i.src=u}
+  function bgProbe(u){if(!u||bgProbed[u])return;bgProbed[u]=1;var i=new Image();i.onerror=function(){bgBad=true;bgSync();var e=curEnt();if(e&&/^(R03|P03)/.test(e.id))render()};i.onload=function(){if(bgBad){bgBad=false;bgSync()}};i.src=u}
   function bgGo(){bgProbe(heroBG());var e=curEnt();if(!(e&&/^(R03|P03)/.test(e.id)))go(state.flow==='send'?'send':'recv',state.flow==='send'?'P03a':'R03',0);else render();bgSync()}
   function bgApply(fk,alt,dflt){state.bgf=fk;state.bgv=alt?'alt':'main';state.bgd=!!dflt;bgSync()}
   var bgPicks={};try{bgPicks=JSON.parse(localStorage.getItem('gp_bgpicks')||'{}')}catch(e){}

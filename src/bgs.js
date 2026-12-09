@@ -6,7 +6,9 @@
   var BGBP=[['mobile','Mobile',390],['tablet','Tablet',576],['desktop','Desktop',584.6]];
   var BGW={because:'Yellow world. Warm gold sprites should sit on yellow without vanishing.',birthday:'Sky blue world. Confetti needs colors that pop on blue, avoid blue sprites.',graduation:'Deep navy + gold. Gold and white sprites read best, keep it calm.',wedding:'Blush pink world. Soft petals and rings, keep sprites pale and slow.',holiday:'Icy blue world. Snow and sparks, nothing religious.',christmas:'Deep red world. Gold and white sprites, avoid red on red.',default:'Brand yellow. Same rules as Just because.'};
   function bgPick(fk,ok,alt){var f=BGF[fk];if(!f)return '';if(alt&&f.alt[ok])return f.alt[ok];return f.img[ok]||f.img['default']||''}
-  function heroBG(){var fk=state.bgf;if(!fk||fk==='off'||!BGF[fk])return '';return bgPick(fk,state.bgd?'default':state.occ,state.bgv==='alt')}
+  function heroBG(){var fk=state.bgf;if(!fk||fk==='off'||!BGF[fk])return '';var u=bgPick(fk,state.bgd?'default':state.occ,state.bgv==='alt');if(u&&typeof bgProbe==='function')bgProbe(u);return bgBad?'':u}
+  var BGC={because:['#f2c200','#c99600'],birthday:['#5aa9e6','#2f6fa8'],graduation:['#1b2a4a','#0d1424'],wedding:['#f3c9d2','#d99aab'],holiday:['#bcd8ee','#7fa9cc'],christmas:['#a3231f','#5c0f0d'],'default':['#f2c200','#c99600']};
+  function heroFB(){var c=BGC[state.occ]||BGC['default'];return 'background:linear-gradient(180deg,'+c[0]+','+c[1]+');'}
   function bgSync(){
     [].forEach.call(document.querySelectorAll('#bgf button'),function(b){b.setAttribute('aria-pressed',(b.dataset.bgf||'off')===(state.bgf||'off'))});
     [].forEach.call(document.querySelectorAll('#bgv button[data-bgv]'),function(b){b.setAttribute('aria-pressed',b.dataset.bgv===(state.bgv||'main'))});
@@ -16,7 +18,7 @@
     if(h)h.textContent=f?(f.label+': '+f.note+'. '+(BGN[state.bgf]?BGN[state.bgf]+' ':'')+(state.bgv==='alt'&&!f.alt[ok]?'No alternate for this occasion, showing the main picture. ':'')+(BGW[ok]||'')):'Off shows the flat placeholder the design has now. Pick a family to see the picture in place on the gift page, with the animation running over it.';
   }
   var bgBad=false,bgProbed={};
-  function bgProbe(u){if(!u||bgProbed[u])return;bgProbed[u]=1;var i=new Image();i.onerror=function(){bgBad=true;bgSync()};i.onload=function(){if(bgBad){bgBad=false;bgSync()}};i.src=u}
+  function bgProbe(u){if(!u||bgProbed[u])return;bgProbed[u]=1;var i=new Image();i.onerror=function(){bgBad=true;bgSync();var e=curEnt();if(e&&/^(R03|P03)/.test(e.id))render()};i.onload=function(){if(bgBad){bgBad=false;bgSync()}};i.src=u}
   function bgGo(){bgProbe(heroBG());var e=curEnt();if(!(e&&/^(R03|P03)/.test(e.id)))go(state.flow==='send'?'send':'recv',state.flow==='send'?'P03a':'R03',0);else render();bgSync()}
   function bgApply(fk,alt,dflt){state.bgf=fk;state.bgv=alt?'alt':'main';state.bgd=!!dflt;bgSync()}
   var bgPicks={};try{bgPicks=JSON.parse(localStorage.getItem('gp_bgpicks')||'{}')}catch(e){}
