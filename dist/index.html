@@ -305,16 +305,16 @@ window.GIFTY_PROTOTYPES={"commentsUrl": "https://script.google.com/macros/s/AKfy
       +tx(28,618,'Message is encrypted in your browser. Anyone with the gift link can read it.',{s:11,c:MU,w:(CW-56),wrap:1})
       +box(28,700,(CW-56),56,{r:28,b:IN,attr:'data-act=\"goid\" data-id=\"P03a\"'})+tx(CW/2,717,'Preview your gift',{f:6,s:16,w:(CW-56),a:'c',np:1})+cta(772,'Continue','next')+menu()}}
   function s04(){var A=AMT[state.amt];
-    var rows=[['Asset','Bitcoin',339],['Amount','$'+state.amt+'  ·  '+A.sat+' sat',383],['To','Jamie · jamie.okafor@gmail.com',427],['Occasion',state.occName,471],['Processing fee',A.fee,515],['Network fees',A.net,563],['You send',A.tot,611]];
-    var h=rows.map(function(r){return tx(52,r[2],r[0],{f:r[0]==='You send'?6:4,s:13,c:MU,w:130})+tx(CW-52,r[0]==='To'?r[2]+1:r[2],r[1],{f:6,s:r[0]==='To'?11:13,w:r[0]==='To'?206:168,a:'r'})}).join('');
-    var dv=[369,413,457,501,549,597,645].map(function(y){return box(52,y,(CW-104),1,{bg:DV})}).join('');
-    return {h:972,html:logo()+prog(4)+head('REVIEW','YOUR GIFT',50,(CW-60))+sub('Last look before you fund it.')+hrow(4)
-      +box(28,311,(CW-56),363,{bg:CR,r:24,sh:SH1,led:1})+h+dv
-      +box(28,689,18,18,{in:CHK})
-      +tx(56,690,'I agree to Gifty\'s <u>Terms</u> and <u>Privacy Policy</u>.',{s:12})
-      +box(28,726,18,18,{in:CHK})+tx(56,725,'I ask Gifty to email this gift link, including my message, to Jamie on my behalf.',{s:12,w:306,wrap:1})
-      +cta(784,'Send this gift through Gifty','next')
-      +box(28,852,(CW-56),56,{r:28,b:IN,led:1,attr:'data-act="next"'})+tx(CW/2,869,'Send this gift myself',{f:6,s:16,w:(CW-56),a:'c',np:1})+menu()}}
+    var rows=[['Asset','Bitcoin',337],['Amount','$'+state.amt+'  ·  '+A.sat+' sat',381],['To','Jamie · jamie.okafor@gmail.com',425],['Occasion',state.occName,469],['Processing fee',A.fee,513],['Network fees',A.net,557],['You send',A.tot,601]];
+    var h=rows.map(function(r){return tx(48,r[2],r[0],{f:r[0]==='You send'?6:4,s:14,c:MU,w:130})+tx(342,r[2],r[1],{f:6,s:14,w:r[0]==='To'?250:190,a:'r'})}).join('');
+    var dv=[367,411,455,499,543,587].map(function(y){return box(48,y,294,1,{bg:DV})}).join('');
+    return {h:942,html:logo()+prog(4)+head('REVIEW','YOUR GIFT',50,(CW-60))+sub('Last look before you fund it.')+hrow(4)
+      +box(28,314,(CW-56),328,{bg:CR,r:24,sh:SH1,led:1})+h+dv
+      +box(28,658,18,18,{in:CHK})
+      +tx(56,658,'I agree to Gifty\'s Terms and Privacy policy.',{s:12})
+      +box(28,696,18,18,{in:CHK})+tx(56,696,'I ask Gifty to email this gift link, including my message, to Jamie on my behalf.',{s:12,w:306,wrap:1})
+      +cta(754,'Send this gift through Gifty','next')
+      +box(28,822,(CW-56),56,{r:28,b:IN,led:1,attr:'data-act="next"'})+tx(CW/2,839,'Send this gift myself',{f:6,s:16,w:(CW-56),a:'c',np:1})+menu()}}
   var IC={
     warn:'<svg viewBox="0 0 22 22" width="100%" height="100%"><path d="M12 2.25C10.0716 2.25 8.18657 2.82183 6.58319 3.89317C4.97982 4.96452 3.73013 6.48726 2.99218 8.26884C2.25422 10.0504 2.06114 12.0108 2.43735 13.9021C2.81355 15.7934 3.74215 17.5307 5.10571 18.8943C6.46928 20.2579 8.20656 21.1865 10.0979 21.5627C11.9892 21.9389 13.9496 21.7458 15.7312 21.0078C17.5127 20.2699 19.0355 19.0202 20.1068 17.4168C21.1782 15.8134 21.75 13.9284 21.75 12C21.7473 9.41498 20.7192 6.93661 18.8913 5.10872C17.0634 3.28084 14.585 2.25273 12 2.25ZM12 20.25C10.3683 20.25 8.77326 19.7661 7.41655 18.8596C6.05984 17.9531 5.00242 16.6646 4.378 15.1571C3.75358 13.6496 3.5902 11.9908 3.90853 10.3905C4.22685 8.79016 5.01259 7.32015 6.16637 6.16637C7.32016 5.01259 8.79017 4.22685 10.3905 3.90852C11.9909 3.59019 13.6497 3.75357 15.1571 4.37799C16.6646 5.00242 17.9531 6.05984 18.8596 7.41655C19.7662 8.77325 20.25 10.3683 20.25 12C20.2475 14.1873 19.3775 16.2843 17.8309 17.8309C16.2843 19.3775 14.1873 20.2475 12 20.25ZM11.25 12.75V7.5C11.25 7.30109 11.329 7.11032 11.4697 6.96967C11.6103 6.82902 11.8011 6.75 12 6.75C12.1989 6.75 12.3897 6.82902 12.5303 6.96967C12.671 7.11032 12.75 7.30109 12.75 7.5V12.75C12.75 12.9489 12.671 13.1397 12.5303 13.2803C12.3897 13.421 12.1989 13.5 12 13.5C11.8011 13.5 11.6103 13.421 11.4697 13.2803C11.329 13.1397 11.25 12.9489 11.25 12.75ZM13.125 16.125C13.125 16.3475 13.059 16.565 12.9354 16.75C12.8118 16.935 12.6361 17.0792 12.4305 17.1644C12.225 17.2495 11.9988 17.2718 11.7805 17.2284C11.5623 17.185 11.3618 17.0778 11.2045 16.9205C11.0472 16.7632 10.94 16.5627 10.8966 16.3445C10.8532 16.1262 10.8755 15.9 10.9606 15.6945C11.0458 15.4889 11.19 15.3132 11.375 15.1896C11.56 15.066 11.7775 15 12 15C12.2984 15 12.5845 15.1185 12.7955 15.3295C13.0065 15.5405 13.125 15.8266 13.125 16.125Z" fill="#0A0A0A"/></svg>',
     arr:'<svg viewBox="0 0 21 20" width="100%" height="100%"><path d="M20.7806 12.5306L14.0306 19.2806C13.8899 19.4213 13.699 19.5003 13.5 19.5003C13.301 19.5003 13.1101 19.4213 12.9694 19.2806C12.8286 19.1398 12.7496 18.949 12.7496 18.7499C12.7496 18.5509 12.8286 18.36 12.9694 18.2193L18.4397 12.7499H3.75C3.55109 12.7499 3.36032 12.6709 3.21967 12.5303C3.07902 12.3896 3 12.1988 3 11.9999C3 11.801 3.07902 11.6103 3.21967 11.4696C3.36032 11.3289 3.55109 11.2499 3.75 11.2499H18.4397L12.9694 5.78055C12.8286 5.63982 12.7496 5.44895 12.7496 5.24993C12.7496 5.05091 12.8286 4.86003 12.9694 4.7193C13.1101 4.57857 13.301 4.49951 13.5 4.49951C13.699 4.49951 13.8899 4.57857 14.0306 4.7193L20.7806 11.4693C20.8504 11.539 20.9057 11.6217 20.9434 11.7127C20.9812 11.8038 21.0006 11.9014 21.0006 11.9999C21.0006 12.0985 20.9812 12.1961 20.9434 12.2871C20.9057 12.3782 20.8504 12.4609 20.7806 12.5306Z" fill="#0A0A0A"/></svg>',
@@ -2341,7 +2341,6 @@ FIGDATA.C06={title:"MULTIPLE GIFTS",acts:{"Export per-person values": "toast:Per
     {id:'S01b',name:'How much Bitcoin? · asset selected',fn:s01b,group:SEND,node:'1646:345'},
     {id:'S02',name:'Who is the lucky person?',fn:s02,group:SEND,node:'1646:426',next:'S02c'},
     {id:'S02b',name:'That address cannot open a gift',fn:figScreen('S02b'),group:SEND,node:'1646:467'},
-    {id:'S02v',name:'Want updates · one-click verified',fn:figScreen('S02v'),next:'S03',group:SEND,node:'1657:311'},
     {id:'S02c',name:'Confirm this address',fn:figScreen('S02c'),next:'S03',group:SEND,node:'1646:507'},
     {id:'S03',name:'Personalize your gift',fn:s03,mode:'full',group:SEND,node:'1646:681',next:'S03b'},
     {id:'P03a',mode:'hero',name:'Preview · lessons only',fn:figScreen('P03a'),nochrome:1,group:SEND,node:'2420:810',next:'S03'},
@@ -2351,8 +2350,7 @@ FIGDATA.C06={title:"MULTIPLE GIFTS",acts:{"Export per-person values": "toast:Per
     {id:'S03b',name:'Learn & Unlock · open right away',fn:function(){FIGDATA.S03b=FIGDATA.__S03b();return figScreen('S03b')()},next:'S04',group:SEND,node:'1646:757'},
     {id:'S03c',name:'Learn & Unlock · claim date set',fn:function(){FIGDATA.S03c=FIGDATA.__S03c();return figScreen('S03c')()},next:'S04',group:SEND,node:'1646:961'},
     {id:'S04',name:'Review your gift',fn:s04,group:SEND,node:'1646:715'},
-    {id:'S05',name:'Send your gift',fn:s05,group:SEND,node:'1646:534',next:'S06v'},
-    {id:'S06v',name:'Deposit · one-click verified address',fn:figScreen('S06v'),next:'S06',group:SEND,node:'1657:341'},
+    {id:'S05',name:'Send your gift',fn:s05,group:SEND,node:'1646:534',next:'S06'},
     {id:'S06',name:'Deposit on phone',fn:function(){return S06X(0)},group:SEND,node:'1646:553'},
     {id:'S06s',name:'Pay sheet · Pay with a Bitcoin app',fn:function(){var b=S06X(0),sh=figScreen('S06s')();return {h:844,html:b.html+sh.html}},group:SEND,node:'1651:230'},
     {id:'S06h',name:'Deposit on phone · after handoff',fn:function(){return S06X(147,1)},group:SEND,node:'2409:706'},
