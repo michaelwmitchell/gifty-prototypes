@@ -17,12 +17,24 @@
   function cLoad(){try{return JSON.parse(localStorage.getItem(CK)||'[]')}catch(e){return memC}}
   function cSave(a){memC=a;try{localStorage.setItem(CK,JSON.stringify(a))}catch(e){}}
   function cCount(flow,id){return cLoad().filter(function(r){return r.flow===flow&&r.screenId===id}).length}
-  function setTarget(){var e=curEnt();document.getElementById('cph').textContent='Comment on '+e.id+' · '+e.name;cst.textContent=''}
+  var pin=null;
+  function clearPin(){pin=null;var m=document.getElementById('pinmk');if(m)m.remove();var o=document.getElementById('pinov');if(o)o.remove();document.getElementById('cpst').textContent='';document.getElementById('cpin').textContent='Pin to a spot on the screen'}
+  function setTarget(){var e=curEnt();if(pin&&(pin.id!==e.id||pin.bp!==state.bp))clearPin();document.getElementById('cph').textContent='Comment on '+e.id+' · '+e.name;cst.textContent=''}
   function openComments(force){var o=force?true:cpop.hidden;cpop.hidden=!o;cfab.setAttribute('aria-expanded',o);
     if(o){setTarget();var n=document.getElementById('cn');try{if(!n.value)n.value=localStorage.getItem('gifty_cname')||''}catch(e){}setTimeout(function(){document.getElementById('cc').focus()},60)}}
   cfab.addEventListener('click',function(){openComments(false)});
   function closeComments(){if(!cpop.hidden){cpop.hidden=true;cfab.setAttribute('aria-expanded',false)}}
   document.getElementById('cx').addEventListener('click',closeComments);
+  /* pin mode: tap the screen to attach the comment to a spot (stored in Figma px from the frame's top-left) */
+  document.getElementById('cpin').addEventListener('click',function(){var st=document.getElementById('stage');closeComments();clearPin();
+    var o=document.createElement('div');o.id='pinov';st.appendChild(o);toast('Tap the spot you mean. Esc to cancel.');
+    function cancel(){var x=document.getElementById('pinov');if(x)x.remove();openComments(true)}
+    o.addEventListener('pointerdown',function(e){e.stopPropagation()});
+    o.addEventListener('click',function(e){e.stopPropagation();var r=st.getBoundingClientRect(),f=r.width/(BPS[state.bp]||BPS.mobile).W,x=(e.clientX-r.left)/f,y=(e.clientY-r.top)/f,ent=curEnt();
+      pin={id:ent.id,bp:state.bp,x:Math.round(x*10)/10,y:Math.round(y*10)/10};o.remove();
+      var m=document.createElement('div');m.id='pinmk';m.style.left=(e.clientX-r.left)+'px';m.style.top=(e.clientY-r.top)+'px';st.appendChild(m);
+      document.getElementById('cpst').textContent='Pinned at '+Math.round(x)+', '+Math.round(y);document.getElementById('cpin').textContent='Move the pin';openComments(true)});
+    document.addEventListener('keydown',function k(e){if(e.key==='Escape'&&document.getElementById('pinov')){document.removeEventListener('keydown',k);cancel()}})});
   document.addEventListener('pointerdown',function(e){if(!cpop.hidden&&!e.target.closest('#cpop,#cfab'))closeComments()},true);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeComments()});
   function trySync(show){var url=CFG.commentsUrl,a=cLoad(),todo=a.filter(function(r){return !r.sent});
@@ -33,10 +45,10 @@
   document.getElementById('cs-send').addEventListener('click',function(){var ent=curEnt(),txt=document.getElementById('cc').value.trim();
     if(!txt){cst.textContent='Write a comment first.';return}
     var nm=document.getElementById('cn').value.trim();try{localStorage.setItem('gifty_cname',nm)}catch(e){}
-    var row={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),flow:state.flow,screenId:ent.id,screenName:ent.name,figmaNode:ent.node||'',breakpoint:state.bp,occasion:state.occName,amount:state.amt,name:nm,type:document.getElementById('ct').value,comment:txt,page:location.href.split('#')[0],sent:false};
-    var a=cLoad();a.push(row);cSave(a);document.getElementById('cc').value='';buildList();trySync(true);setTimeout(closeComments,900);toast('Comment saved')});
+    var row={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),flow:state.flow,screenId:ent.id,screenName:ent.name,figmaNode:ent.node||'',breakpoint:state.bp,occasion:state.occName,amount:state.amt,name:nm,type:document.getElementById('ct').value,comment:txt,page:location.href.split('#')[0],pinX:(pin&&pin.id===ent.id&&pin.bp===state.bp)?pin.x:'',pinY:(pin&&pin.id===ent.id&&pin.bp===state.bp)?pin.y:'',sent:false};
+    var a=cLoad();a.push(row);cSave(a);document.getElementById('cc').value='';clearPin();buildList();trySync(true);setTimeout(closeComments,900);toast('Comment saved')});
   document.getElementById('csync').addEventListener('click',function(){trySync(true)});
-  function csvAll(){var cols=['ts','flow','screenId','screenName','figmaNode','breakpoint','occasion','amount','name','type','comment','page'],a=cLoad();
+  function csvAll(){var cols=['ts','flow','screenId','screenName','figmaNode','breakpoint','occasion','amount','name','type','comment','page','pinX','pinY'],a=cLoad();
     return [cols.join(',')].concat(a.map(function(r){return cols.map(function(c){return '"'+String(r[c]==null?'':r[c]).replace(/"/g,'""')+'"'}).join(',')})).join('\n')}
   document.getElementById('cexp').addEventListener('click',function(){var t=csvAll();
     function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();toast('Comments copied as CSV.')}
