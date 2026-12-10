@@ -67,12 +67,14 @@ sub1(r"width:390px;height:'\+h\+'px;display:block;pointer-events:none","width:39
 sub1(r"function imgScr\(k,h,hits\)\{return \{h:h,html:'","function imgScr(k,h,hits){return {h:h,html:'<div style=\"left:'+((CW-390)/2)+'px;top:0;width:390px;height:'+h+'px\">")
 sub1(r"\+\(hits\|\|''\)\}\}","+(hits||'')+hit(322,22,40,40,'menu')+'</div>'}}")
 # physics: column width
-for pat,rep in [(r"pile\.width=390\*PS","pile.width=CW*PS"),(r"pctx\.clearRect\(0,0,390,CH\)","pctx.clearRect(0,0,CW,CH)"),
-  (r"cv\.width=Math\.round\(390\*SC\*e\)","cv.width=Math.round(CW*SC*e)"),(r"cv\.style\.width=\(390\*SC\)\+'px'","cv.style.width=(CW*SC)+'px'"),
+for pat,rep in [(r"pile\.width=390\*PS","pile.width=CVW*PS"),(r"pctx\.clearRect\(0,0,390,CH\)","pctx.clearRect(0,0,CVW,CH)"),
+  (r"cv\.width=Math\.round\(390\*SC\*e\)","cv.width=Math.round(CVW*SC*e)"),(r"cv\.style\.width=\(390\*SC\)\+'px'","cv.style.width=(CVW*SC)+'px'"),
   (r"\(390\+240\)","(CW+240)")]:
     sub1(pat,rep)
 js=re.sub(r"mkZone\(\{x:0,y:0,w:390,","mkZone({x:0,y:0,w:CW,",js)
-js=js.replace("ctx.clearRect(0,0,390,CH)","ctx.clearRect(0,0,CW,CH)").replace("ctx.drawImage(pile,0,0,390,CH)","ctx.drawImage(pile,0,0,CW,CH)")
+js=js.replace("ctx.clearRect(0,0,390,CH)","ctx.clearRect(0,0,CVW,CH)").replace("ctx.drawImage(pile,0,0,390,CH)","ctx.drawImage(pile,0,0,CVW,CH)")
+js=js.replace("var CH=844,","var CVW=390,HR=null,CH=844,",1)
+js=js.replace("zones.push(mkZone({x:0,y:0,w:CW,h:540,occ:o,sc:1,T:full,dur:7,clip:1,fl:540,maxH:38}))","(function(){var hr=HR||{x:0,y:0,w:CW,h:540};zones.push(mkZone({x:hr.x,y:hr.y,w:hr.w,h:hr.h,occ:o,sc:1,T:full,dur:7,clip:1,r:hr.r||0,fl:hr.y+hr.h,maxH:38}))})()")
 
 # core block replaces old registry/render/handlers
 a=js.index("  var FL={send:")

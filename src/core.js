@@ -76,10 +76,10 @@
     {id:'S02b',name:'That address cannot open a gift',fn:figScreen('S02b'),group:SEND,node:'1646:467'},
     {id:'S02c',name:'Confirm this address',fn:figScreen('S02c'),next:'S03',group:SEND,node:'1646:507'},
     {id:'S03',name:'Personalize your gift',fn:s03,mode:'full',group:SEND,node:'1646:681',next:'S03b'},
-    {id:'P03a',name:'Preview · lessons only',fn:prevFn('a'),mode:'full',wnc:1,nochrome:1,group:SEND,node:'2420:810',next:'S03'},
-    {id:'P03b',name:'Preview · sealed + lessons',fn:prevFn('b'),mode:'full',wnc:1,nochrome:1,group:SEND,node:'2420:1006',next:'S03'},
-    {id:'P03c',name:'Preview · no lessons, claimable',fn:prevFn('c'),mode:'full',wnc:1,nochrome:1,group:SEND,node:'2420:1216',next:'S03'},
-    {id:'P03d',name:'Preview · sealed, lessons optional',fn:prevFn('d'),mode:'full',wnc:1,nochrome:1,group:SEND,node:'2420:1386',next:'S03'},
+    {id:'P03a',name:'Preview · lessons only',fn:prevFn('a'),mode:'hero',hero:prevHero,wnc:1,nochrome:1,group:SEND,node:'2420:810',next:'S03'},
+    {id:'P03b',name:'Preview · sealed + lessons',fn:prevFn('b'),mode:'hero',hero:prevHero,wnc:1,nochrome:1,group:SEND,node:'2420:1006',next:'S03'},
+    {id:'P03c',name:'Preview · no lessons, claimable',fn:prevFn('c'),mode:'hero',hero:prevHero,wnc:1,nochrome:1,group:SEND,node:'2420:1216',next:'S03'},
+    {id:'P03d',name:'Preview · sealed, lessons optional',fn:prevFn('d'),mode:'hero',hero:prevHero,wnc:1,nochrome:1,group:SEND,node:'2420:1386',next:'S03'},
     {id:'S03b',name:'Learn & Unlock · open right away',fn:function(){FIGDATA.S03b=FIGDATA.__S03b();return figScreen('S03b')()},next:'S04',group:SEND,node:'1646:757'},
     {id:'S03c',name:'Learn & Unlock · claim date set',fn:function(){FIGDATA.S03c=FIGDATA.__S03c();return figScreen('S03c')()},next:'S04',group:SEND,node:'1646:961'},
     {id:'S04',name:'Review your gift',fn:s04,group:SEND,node:'1646:715'},
@@ -214,7 +214,7 @@
     document.getElementById('bpg').style.display=isNarrow()?'none':'';
     document.getElementById('cfl').textContent='Comment · '+state.id;
     buildList()}
-  function render(){applyBP();if(menuOpen)setMenu(false);ledges=[];var ent=curEnt(),s=(ent.fn||ph(ent))();H=s.h;mode=ent.mode||'';CH=mode==='hero'?540:H;
+  function render(){applyBP();if(menuOpen)setMenu(false);ledges=[];var ent=curEnt(),s=(ent.fn||ph(ent))();H=s.h;mode=ent.mode||'';HR=ent.hero?ent.hero():null;CVW=HR&&HR.cw?HR.cw:390;CH=mode==='hero'?(HR?HR.y+HR.h:540):H;
   var ACTW=/^(copy|edit|change|delete|resend|skip|later|choose|view|send|continue|open|share|done|cancel|add|set up|text|whatsapp|email|more|paste|scan|max|claim|re-gift|spend|stake|plan|learn|watch|try|stop|report|sign|get|see|yes|use|pay|top up|deposit|withdraw|review|mark|next|\d+[hdmy]\b|24h|7d|1m|1y|5y|opened|sealed|claimed|expired|needs action|all\b|sent|received|self sent|continue lessons)/i,ACTX=/^(send a gift|deposit|withdraw\.|back|learn & unlock|fund this gift|sent gift|gift states|bitcoin\.|your balance|mark as completed|deposit bitcoin|deposit fees|deposit address|sent · \d|opened sep|claimed sep|claimed aug|claimed\b.*\d)$/i;
   function deadFix(){var scr=document.querySelector('.scr');if(!scr)return;scr.querySelectorAll('div').forEach(function(d){if(d.childElementCount||d.closest('[data-act]'))return;var t=(d.textContent||'').trim();if(!t||t.length>34||ACTX.test(t))return;var fs=parseFloat(getComputedStyle(d).fontSize)||0;if(fs>=30)return;var ul=getComputedStyle(d).textDecorationLine==='underline';if(!ACTW.test(t)&&!ul)return;d.setAttribute('data-act','toast');d.setAttribute('data-id',(t.length>24?t.slice(0,22)+'…':t)+' isn’t wired up in this prototype yet.')})}
   var __r0=render;render=function(){__r0();deadFix()};

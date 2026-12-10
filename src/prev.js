@@ -124,3 +124,4 @@ function pvMobile(v){var bd=s03(),m=figScreen('P03'+v)(),T0=44,h=T0+m.h;
   +'<div class="pscrim" data-act="pclose" style="position:absolute;left:0;top:0;width:390px;height:'+h+'px;background:rgba(0,0,0,.45)"></div>'
   +'<div class="psheet" style="position:absolute;left:0;top:'+T0+'px;width:390px;height:'+m.h+'px;border-radius:28px 28px 0 0;overflow:hidden;background:#ffd000;box-shadow:0 -8px 40px rgba(0,0,0,.35)">'+m.html+'<div style="position:absolute;left:175px;top:8px;width:40px;height:5px;border-radius:3px;background:rgba(251,247,238,.8);z-index:5;pointer-events:none"></div></div>'}}
 function prevFn(v){return function(){return WIDE?pvWide(v):pvMobile(v)}}
+function prevHero(){if(!WIDE)return {x:0,y:44,w:390,h:540,r:0};var Wp=K>1.27?1280:834,M=Wp===1280?PV_D:PV_T;return {x:M.cx/K-B,y:48/K,w:M.W/K,h:M.hh/K,r:28/K,cw:SW}}
