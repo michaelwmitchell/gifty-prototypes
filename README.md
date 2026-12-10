@@ -31,3 +31,8 @@ Single self-contained HTML (`dist/index.html`) built by `python3 build.py` from 
 
 ## Corporate tablet/desktop (Dec 9)
 C01–C06 and W01c are drawn from the Figma wide frames: `figma-export/w_tablet.txt` and `w_desktop.txt` (keys `C01T`…`W01cD`, generated into FIGGEN by gen.py). `src/wide.js` (`corpFn`) renders them 1:1 inside the K-scaled shell and derives tap targets from the dark buttons/pills (`wideHits`). Registry entries carry `wnc:1` so the shell hides its own logo/menu in wide mode. Tablet CW is 672 and desktop CW 702 so the generic layouts hit Figma's 32/220 margins. M05, M05b and M04b have explicit wide branches in `src/menu.js`. R01 uses `emailInbox()` in `src/email.js`. Oswald: `npm i @fontsource/oswald`, convert the 700 woff2 to ttf with fonttools into `~/.fonts`, run `fc-cache -f` (otherwise screenshots use a wider fallback font).
+
+## Dec 10
+- Preview screens (P03a-d) are overlays on S03: mobile bottom sheet with handle; tablet/desktop modal card (28px radius, 45% scrim) built by src/prev.js from Figma measurements.
+- Close returns straight to S03 (no stacking of variants).
+- Hero card USD label moved clear of the approx sign; Send multiple gifts row matches Figma.

@@ -76,10 +76,10 @@
     {id:'S02b',name:'That address cannot open a gift',fn:figScreen('S02b'),group:SEND,node:'1646:467'},
     {id:'S02c',name:'Confirm this address',fn:figScreen('S02c'),next:'S03',group:SEND,node:'1646:507'},
     {id:'S03',name:'Personalize your gift',fn:s03,mode:'full',group:SEND,node:'1646:681',next:'S03b'},
-    {id:'P03a',mode:'hero',name:'Preview · lessons only',fn:figScreen('P03a'),nochrome:1,group:SEND,node:'2420:810',next:'S03'},
-    {id:'P03b',mode:'hero',name:'Preview · sealed + lessons',fn:figScreen('P03b'),nochrome:1,group:SEND,node:'2420:1006',next:'S03'},
-    {id:'P03c',mode:'hero',name:'Preview · no lessons, claimable',fn:figScreen('P03c'),nochrome:1,group:SEND,node:'2420:1216',next:'S03'},
-    {id:'P03d',mode:'hero',name:'Preview · sealed, lessons optional',fn:figScreen('P03d'),nochrome:1,group:SEND,node:'2420:1386',next:'S03'},
+    {id:'P03a',name:'Preview · lessons only',fn:prevFn('a'),mode:'full',wnc:1,nochrome:1,group:SEND,node:'2420:810',next:'S03'},
+    {id:'P03b',name:'Preview · sealed + lessons',fn:prevFn('b'),mode:'full',wnc:1,nochrome:1,group:SEND,node:'2420:1006',next:'S03'},
+    {id:'P03c',name:'Preview · no lessons, claimable',fn:prevFn('c'),mode:'full',wnc:1,nochrome:1,group:SEND,node:'2420:1216',next:'S03'},
+    {id:'P03d',name:'Preview · sealed, lessons optional',fn:prevFn('d'),mode:'full',wnc:1,nochrome:1,group:SEND,node:'2420:1386',next:'S03'},
     {id:'S03b',name:'Learn & Unlock · open right away',fn:function(){FIGDATA.S03b=FIGDATA.__S03b();return figScreen('S03b')()},next:'S04',group:SEND,node:'1646:757'},
     {id:'S03c',name:'Learn & Unlock · claim date set',fn:function(){FIGDATA.S03c=FIGDATA.__S03c();return figScreen('S03c')()},next:'S04',group:SEND,node:'1646:961'},
     {id:'S04',name:'Review your gift',fn:s04,group:SEND,node:'1646:715'},
@@ -232,6 +232,7 @@
   scr.addEventListener('click',function(e){var a=e.target.closest('[data-act]');if(!a)return;var k=a.dataset.act;
     if(k==='next')goNext();
     else if(k==='back')goBack();
+    else if(k==='pclose'){hist=hist.filter(function(q){return !/^P03/.test(q.id)});go('send','S03',0)}
     else if(k==='pick'){state.dock=0;state.id='S01b';render()}
     else if(k==='soon')toast((a.dataset.n||'That asset')+' is coming soon. Bitcoin only for now.');
     else if(k==='need')toast('Choose a gift first.');

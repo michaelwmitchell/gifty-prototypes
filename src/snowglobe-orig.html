@@ -214,7 +214,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       +fieldBox(52,708,286,0,'Uncle Chip')
       +tx(52,764,'Use the name Jamie knows you by: your full name, or what Jamie calls you, like “Uncle Tommy.”',{s:12,lh:17,c:MU,w:286,wrap:1})
       +cta(850,'Continue','next')
-      +tx(195,927,'Sending to a team?',{s:13,c:MU,w:334,a:'c'})+box(28,953,334,48,{bg:'rgba(0,0,0,.05)',r:24,b:'rgba(20,18,16,.28)',dash:1,attr:'data-act="toast" data-id="Sending to a team is coming soon."'})+tx(50,967,'Send multiple gifts',{f:6,s:15,c:MU,w:200})+soonPill(296,964,52,26,10)+menu()}}
+      +tx(195,926.1,'Sending to a team?',{f:5,s:12,c:MU,w:334,a:'c'})+box(28,952.1,334,48,{attr:'data-act="toast" data-id="Sending to a team is coming soon."',in:'<svg width="334" height="48" viewBox="0 0 334 48" style="position:absolute;left:0;top:0;pointer-events:none"><rect x="0.5" y="0.5" width="333" height="47" rx="23.5" fill="rgba(20,18,16,0.06)" stroke="rgba(20,18,16,0.2)" stroke-width="1" stroke-dasharray="6 4"/></svg>'+tx(22,13.5,'Send multiple gifts',{f:6,s:16,lh:20.8,c:MU,w:200,np:1})+box(268,12,52,24,{bg:'rgba(20,18,16,.1)',r:12})+tx(278.5,15.2,'Soon',{f:5,s:12,c:'#4d463e',w:40,np:1})})+menu()}}
   function s03(){
     var chips=[['Just because',0,134],['Birthday',144,98],['Graduation',252,122],['Wedding',384,106],['Holiday',500,96],['Christmas',606,116]].map(function(c){var on=state.occName===c[0];
       return '<div style="left:'+c[1]+'px;top:4px;width:'+c[2]+'px;height:44px;border-radius:22px;background:'+(on?IN:CR)+';'+(on?'':'box-shadow:'+SH2+';')+'cursor:pointer" data-act="occ" data-v="'+c[0]+'"></div>'
