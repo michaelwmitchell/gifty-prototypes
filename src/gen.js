@@ -149,6 +149,350 @@ X 116 542.5 103 17 L P4 12 #8a8077 0 16.8 - | Not available yet
 B 279 525 55 26 c=#e0dbd0 r=999
 X 279 529.5 55 17 C P4 12 #4d463e 0 16.8 - | Soon
 X 28 606 334 34 C P4 12 #141210 0 16.8 - | Shows Bitcoin from gifts you’ve claimed. More assets later, Bitcoin only for now.`;
+FIGGEN['R06a']=`# h=2182
+B 0 0 390 540 c=#5b4a3a
+B 0 0 390 540 g=#14120f/0.3@0,#14120f/0.2@0.4,#14120f/0.9@1
+X 28 262 274 18 L P5 12 #fbf7ee 1.1 0 - | FOR YOUR BIRTHDAY · FROM UNCLE CHIP
+X 28 284 334 156 L OB 56 #fbf7ee 0 51.5 - | HAPPY\\nBIRTHDAY,\\nJAMIE!
+X 28 448 334 48 L P4 16 #fbf7ee 0 0 - | 0.001205 BTC (≈$112) is now in Your Balance.
+B 28 224 83 26 c=#ffd000 r=999
+X 40 228 61 18 L P6 12 #141210 1.1 0 - | Claimed
+B 28 560 334 148 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 586 286 18 L P5 12 #62594f 1.1 0 - | BALANCE TO DATE
+X 52 608 171 60 L P7 40 #141210 0 0 - | ≈$112.00
+X 52 666 275 17 L P4 12 #62594f 0 16.8 - | 0.001205 BTC · Up ≈$12 since Uncle Chip sent it
+B 28 728 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 745 334 21 C P6 16 #fbf7ee 0 20.8 - | Go to your balance
+B 28 796 334 56 r=999 l=#141210/1.5
+X 28 813 334 21 C P6 16 #141210 0 20.8 - | Re-gift
+X 28 2113 334 21 C P6 14 #141210 0 0 u | Delete my details
+X 229 638.9 27 18 L P6 12 #141210 0 0 - | USD
+X 28 884 142 18 L P5 12 #141210 1.1 0 - | WHAT YOU RECEIVED
+X 28 1566 117 18 L P5 12 #141210 1.1 0 - | LEARN & UNLOCK
+X 28 1588 334 74 L OB 40 #141210 0 36.8 - | YOU FINISHED\\nALL THREE!
+X 28 1674 334 20 L P4 14 #141210 0 20.3 - | Rewatch any of them whenever you like.
+B 28 912 334 290 c=#fbf7ee r=24 d=0,12,30,-4,#000000/0.2
+B 46 930 104 140 c=#141210 r=16
+X 56 940 37 18 L P5 12 #fbf7ee 0 0 - | No. 01
+V 70 964 56 56 BTC #f7931a
+X 56 1042 44 18 L P6 12 #fbf7ee 0 0 - | Bitcoin
+B 220 930 124 24 c=#ffd000 r=999
+X 232 933 102 18 L P6 12 #141210 0 0 - | Happy birthday!
+X 168 962 123 18 L P5 12 #62594f 1.1 0 - | FROM UNCLE CHIP
+X 46 1078 139 69 L P7 46 #141210 0 0 - | ≈$100
+X 232 1115.9 27 18 L P6 12 #141210 0 0 - | USD
+X 46 1149 80 18 L P4 12 #62594f 0 0 - | 0.001205 BTC
+X 46 1167 157 17 L P4 12 #62594f 0 16.8 - | 120,500 sat at today's rate
+B 28 1384 334 150 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 50 1406 73 18 L P5 12 #62594f 1.1 0 - | UNLOCKED
+X 50 1426 165 23 L P6 18 #141210 0 22.5 - | All 3 lessons done
+X 50 1490 181 17 L P4 12 #62594f 0 16.8 - | 3 of 3 done. It's yours to claim.
+S 1718 273
+B 28 1718 250 273 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+B 40 1730 230 140 c=#141210 r=16
+B 75 1720 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 133 1778 44 44 c=#ffd000 r=9999
+V 146 1790 20 20 play #141210
+B 50 1740 83 24 c=#fbf7ee r=999
+X 63 1745 59 18 L P6 12 #141210 0 0 - | Lesson 01
+X 236 1844 24 18 L P4 12 #fbf7ee 0 0 - | 4:10
+X 48 1886 218 21 L P6 16 #141210 0 20.8 - | What is bitcoin, really?
+X 48 1915 218 34 L P4 12 #62594f 0 16.8 - | A plain-English look at what you now own.
+X 44 1959 224 18 L P5 12 #2f6b47 1.1 0 - | DONE
+B 290 1718 250 273 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+B 302 1730 230 140 c=#141210 r=16
+B 337 1720 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 395 1778 44 44 c=#ffd000 r=9999
+V 408 1790 20 20 play #141210
+B 312 1740 86 24 c=#fbf7ee r=999
+X 325 1745 62 18 L P6 12 #141210 0 0 - | Lesson 02
+X 495 1844 27 18 L P4 12 #fbf7ee 0 0 - | 3:45
+X 310 1886 218 21 L P6 16 #141210 0 20.8 - | Why only 21 million exist
+X 310 1915 218 34 L P4 12 #62594f 0 16.8 - | Why a fixed supply matters, in a few minutes.
+X 306 1959 224 18 L P5 12 #2f6b47 1.1 0 - | DONE
+B 552 1718 250 273 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+B 564 1730 230 140 c=#141210 r=16
+B 599 1720 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 657 1778 44 44 c=#ffd000 r=9999
+V 670 1790 20 20 play #141210
+B 574 1740 86 24 c=#fbf7ee r=999
+X 587 1745 62 18 L P6 12 #141210 0 0 - | Lesson 03
+X 757 1844 27 18 L P4 12 #fbf7ee 0 0 - | 5:02
+X 572 1886 218 21 L P6 16 #141210 0 20.8 - | Keys, not accounts
+X 572 1915 218 34 L P4 12 #62594f 0 16.8 - | How holding bitcoin works, and how to keep it safe.
+X 568 1959 224 18 L P5 12 #2f6b47 1.1 0 - | DONE
+E
+B 28 2017 334 56 r=999 l=#141210/1.5
+X 28 2033 334 24 C P6 16 #141210 0 0 - | View all lessons
+B 28 1218 334 150 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 52 1244 286 18 L P5 12 #62594f 1.1 0 - | A NOTE FROM UNCLE CHIP
+X 52 1268 286 46 L P4 16 #141210 0 23.2 - | Happy birthday, Jamie! Hope this one kicks off something big.
+X 52 1328 79 18 L P6 14 #141210 0 17.5 - | Uncle Chip`;
+FIGGEN['R06c']=`# h=1061
+X 28 134 334 37 L OB 40 #141210 0 36.8 - | ALL LESSONS
+X 28 183 334 40 L P4 14 #141210 0 20.3 - | Short videos about how bitcoin works. Watch any of them, any time.
+X 28 251 334 18 L P5 12 #141210 1.1 0 - | IN YOUR GIFT
+B 28 281 334 104 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
+B 40 293 116 80 c=#141210 r=16
+B 18 253 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 81 316 34 34 c=#ffd000 r=9999
+V 89 323 20 20 play #141210
+X 126 349 24 18 L P4 12 #fbf7ee 0 0 - | 4:10
+X 168 293 182 18 L P6 14 #141210 0 18.2 - | What is bitcoin, really?
+X 168 313 182 15 L P4 11 #62594f 0 15.4 - | Rob Wolff · Digital Asset News
+X 168 330 182 17 L P5 11 #2f6b47 1 0 - | DONE
+B 28 397 334 104 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
+B 40 409 116 80 c=#141210 r=16
+B 18 369 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 81 432 34 34 c=#ffd000 r=9999
+V 89 439 20 20 play #141210
+X 126 465 24 18 L P4 12 #fbf7ee 0 0 - | 3:45
+X 168 409 182 18 L P6 14 #141210 0 18.2 - | Why only 21 million exist
+X 168 429 182 15 L P4 11 #62594f 0 15.4 - | Rob Wolff · Digital Asset News
+X 168 446 182 17 L P5 11 #2f6b47 1 0 - | DONE
+B 28 513 334 104 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
+B 40 525 116 80 c=#141210 r=16
+B 18 485 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 81 548 34 34 c=#ffd000 r=9999
+V 89 555 20 20 play #141210
+X 126 581 24 18 L P4 12 #fbf7ee 0 0 - | 5:02
+X 168 525 182 18 L P6 14 #141210 0 18.2 - | Keys, not accounts
+X 168 545 182 15 L P4 11 #62594f 0 15.4 - | Rob Wolff · Digital Asset News
+X 168 562 182 17 L P5 11 #2f6b47 1 0 - | DONE
+X 28 647 334 18 L P5 12 #141210 1.1 0 - | MORE LESSONS
+B 28 677 334 104 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
+B 40 689 116 80 c=#141210 r=16
+B 18 649 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 81 712 34 34 c=#ffd000 r=9999
+V 89 719 20 20 play #141210
+X 126 745 24 18 L P4 12 #fbf7ee 0 0 - | 5:32
+X 168 689 182 18 L P6 14 #141210 0 18.2 - | How wallets really work
+X 168 709 182 15 L P4 11 #62594f 0 15.4 - | Rob Wolff · Digital Asset News
+X 168 726 182 17 L P5 11 #62594f 1 0 - | NOT WATCHED
+B 28 793 334 104 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
+B 40 805 116 80 c=#141210 r=16
+B 18 765 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 81 828 34 34 c=#ffd000 r=9999
+V 89 835 20 20 play #141210
+X 126 861 24 18 L P4 12 #fbf7ee 0 0 - | 6:05
+X 168 805 182 18 L P6 14 #141210 0 18.2 - | What an exchange does
+X 168 825 182 15 L P4 11 #62594f 0 15.4 - | Rob Wolff · Digital Asset News
+X 168 842 182 17 L P5 11 #62594f 1 0 - | NOT WATCHED
+B 28 909 334 104 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
+B 40 921 116 80 c=#141210 r=16
+B 18 881 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 81 944 34 34 c=#ffd000 r=9999
+V 89 951 20 20 play #141210
+X 126 977 24 18 L P4 12 #fbf7ee 0 0 - | 4:48
+X 168 921 182 36 L P6 14 #141210 0 18.2 - | Staking, without the jargon
+X 168 941 182 15 L P4 11 #62594f 0 15.4 - | Rob Wolff · Digital Asset News
+X 168 958 182 17 L P5 11 #62594f 1 0 - | NOT WATCHED`;
+FIGGEN['S06f']=`# h=844
+B 0 0 390 844 c=#000000/0.4
+B 0 404 390 440 c=#fbf7ee rr=28,28,0,0
+B 173 416 44 5 c=#141210 r=999
+X 24 472 342 33 L P6 22 #141210 0 0 - | Fund from Your Balance
+X 24 514 342 40 L P4 14 #62594f 0 20.3 - | Funds leave Your Balance right away. The gift settles in seconds.
+X 24 794 342 18 C P6 14 #141210 0 17.5 - | Not now
+X 24 570 160 18 L P5 12 #62594f 1.1 0 - | INTO THE GIFT
+X 206 566 160 18 R P6 14 #141210 0 17.5 - | 126,520 sat
+B 24 594 342 1 c=#e4dccb
+X 24 604 160 18 L P5 12 #62594f 1.1 0 - | NETWORK FEE
+X 206 600 160 18 R P6 14 #141210 0 17.5 - | 10 sat
+B 24 628 342 1 c=#e4dccb
+X 24 638 160 18 L P5 12 #62594f 1.1 0 - | LEAVES YOUR BALANCE
+X 206 634 160 18 R P6 14 #141210 0 17.5 - | 126,530 sat
+B 24 662 342 1 c=#e4dccb
+X 24 672 160 18 L P5 12 #62594f 1.1 0 - | YOU HAVE
+X 206 668 160 18 R P6 14 #141210 0 17.5 - | 1,204,300 sat
+B 24 722 342 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 24 739 342 21 C P6 16 #fbf7ee 0 20.8 - | Fund this gift
+X 24 444 342 18 L P5 12 #62594f 0 0 - | YOUR GIFT FOR JAMIE`;
+FIGGEN['S08bf']=`# h=1081
+B 28 908 334 56 r=999 l=#141210/1.5 d=0,8,18,-4,#14120f/0.2
+X 28 924 334 24 C P6 16 #141210 0 0 - | Send through Gifty
+B 152 126 70 22 c=#efe9dc r=11
+X 164 128 48 18 L P6 12 #62594f 0 0 - | Funded
+X 152 171 54 33 L P6 22 #141210 0 0 - | Sam
+X 152 206 196 20 L P4 14 #141210 0 20.3 - | Graduation · Funded Sep 29
+B 28 118 104 104 c=#f1ebdf r=29
+V 54 144 52 52 BTC #f7931a
+B 28 634 334 104 c=#fbf7ee r=24
+X 48 650 294 18 L P5 12 #62594f 1.1 0 - | YOUR NOTE
+X 48 676 294 46 L P4 16 #141210 0 23.2 - | Congratulations, Sam! So proud of you. Spend it, save it or learn from it.
+B 28 750 334 94 c=#fbf7ee r=24
+X 48 766 181 18 L P5 12 #62594f 1.1 0 - | GIFT LINK
+X 48 788 181 40 L P4 14 #62594f 0 20.3 - | View only. Sam signs in to open it.
+B 241 779 101 36 r=999 l=#141210/1
+X 258 788 69 18 L P6 14 #141210 0 17.5 - | Copy link
+X 28 238 129 60 L P7 40 #141210 0 0 - | ≈$250
+X 163 268.9 27 18 L P6 12 #141210 0 0 - | USD
+B 28 374 334 244 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 396 19 20 L P4 14 #62594f 0 20.3 - | To
+X 307 397 35 18 R P6 14 #141210 0 17.5 - | Sam
+B 48 423.4 294 1.3 c=#e4dccb
+X 48 432 68 20 L P4 14 #62594f 0 20.3 - | Delivered
+X 235 433 107 18 R P6 14 #141210 0 17.5 - | Not shared yet
+B 48 459.4 294 1.3 c=#e4dccb
+X 48 468 59 20 L P4 14 #62594f 0 20.3 - | Opened
+X 289 469 53 18 R P6 14 #141210 0 17.5 - | Not yet
+B 48 495.4 294 1.3 c=#e4dccb
+X 48 504 57 20 L P4 14 #62594f 0 20.3 - | Lessons
+X 262 505 80 18 R P6 14 #141210 0 17.5 - | 0 of 3 done
+B 48 531.4 294 1.3 c=#e4dccb
+X 48 540 112 20 L P4 14 #62594f 0 20.3 - | Claimable from
+X 255 541 87 18 R P6 14 #141210 0 17.5 - | Jun 12, 2036
+B 48 567.4 294 1.3 c=#e4dccb
+X 48 576 116 20 L P4 14 #62594f 0 20.3 - | Name Sam sees
+X 263 577 79 18 R P6 14 #141210 0 17.5 - | Uncle Chip
+X 133 1028 126 21 L P6 14 #141210 0 0 u | Delete my details
+B 28 314 153 36 r=999 l=#141210/1
+X 45 323 121 18 L P6 14 #141210 0 17.5 - | Preview your gift
+X 28 992 334 21 C P6 14 #141210 0 0 u | Take back extra funds`;
+FIGGEN['S04t']=`# h=986
+X 28 150 330 92 L OB 50 #141210 0 46 - | REVIEW\\nGIFT DETAILS
+X 28 262 330 20 L P4 14 #141210 0 20.3 - | Last look before you fund it.
+B 28 752 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 769 334 21 C P6 16 #fbf7ee 0 20.8 - | Send this gift through Gifty
+B 28 710 18 18 c=#fbf7ee r=5 l=#a3331e/2
+X 56 711 314 17 L P4 12 #141210 0 16.8 - | I agree to Gifty's Terms of service and Privacy policy.
+B 28 866 334 56 r=999 l=#141210/1.5
+X 28 883 334 21 C P6 16 #141210 0 20.8 - | Send this gift myself
+B 28 314 334 328 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+X 48 336 40 20 L P4 14 #62594f 0 20.3 - | Asset
+X 291 337 51 18 R P6 14 #141210 0 17.5 - | Bitcoin
+B 48 367.4 294 1.3 c=#e4dccb
+X 48 380 58 20 L P4 14 #62594f 0 20.3 - | Amount
+X 218 381 124 18 R P6 14 #141210 0 17.5 - | $100 · 120,500 sat
+B 48 411.4 294 1.3 c=#e4dccb
+X 48 424 19 20 L P4 14 #62594f 0 20.3 - | To
+X 102 425 240 18 R P6 14 #141210 0 17.5 - | Jamie · jamie.okafor@gmail.com
+B 48 455.4 294 1.3 c=#e4dccb
+X 48 468 69 20 L P4 14 #62594f 0 20.3 - | Occasion
+X 279 469 63 18 R P6 14 #141210 0 17.5 - | Birthday
+B 48 499.4 294 1.3 c=#e4dccb
+X 48 512 104 20 L P4 14 #62594f 0 20.3 - | Processing fee
+X 237 513 105 18 R P6 14 #141210 0 17.5 - | ≈$5 · 6,000 sat
+B 48 543.4 294 1.3 c=#e4dccb
+X 48 556 92 20 L P4 14 #62594f 0 20.3 - | Network fees
+X 237 557 105 18 R P6 14 #141210 0 17.5 - | ≈$0.10 · 120 sat
+B 48 587.4 294 1.3 c=#e4dccb
+X 48 601 68 18 L P6 14 #62594f 0 17.5 - | You send
+X 211 601 131 18 R P6 14 #141210 0 17.5 - | ≈$105 · 126,620 sat
+B 119 658 153 36 r=999 l=#141210/1
+X 136 667 121 18 L P6 14 #141210 0 17.5 - | Preview your gift
+X 28 816 334 34 C P4 12 #141210 0 16.8 - | By sending through Gifty, you ask Gifty to email this gift link, including your message, to Jamie on your behalf.
+B 24 884 342 70 c=#141210 r=16
+B 44 914.8 8.4 8.4 c=#ffd100 r=9999
+X 62.4 898 283.6 42 L P5 14 #fbf7ee 0 0 - | You must agree to Gifty's Terms of service and Privacy policy to continue`;
+FIGGEN['S03d']=`# h=844
+X 28 150 334 92 L OB 50 #141210 0 46 - | LEARN &\\nUNLOCK.
+X 28 262 334 40 L P4 14 #141210 0 20.3 - | Add lessons to the gift. Jamie completes each one before claiming.
+X 28 330 160 18 L P5 12 #141210 1.1 0 - | LESSONS
+X 202 330 160 18 R P5 12 #141210 1.1 0 - o=0.7 | 3 OF 6 SELECTED
+X 28 652 160 18 L P5 12 #141210 1.1 0 - | CLAIM DATE
+X 202 652 160 18 R P5 12 #141210 1.1 0 - o=0.7 | OPTIONAL
+B 28 678 334 44 c=#efe9dc r=999
+B 197 680 163 40 c=#fbf7ee r=999 d=0,6,16,-2,#000000/0.1
+X 30 691 165 18 C P6 14 #62594f 0 17.5 - | Open right away
+X 197 691 163 18 C P6 14 #141210 0 17.5 - | Set a claim date
+B 28 901 334 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 28 918 334 21 C P6 16 #fbf7ee 0 20.8 - | Continue to review
+X 28 610 334 34 L P4 12 #141210 0 16.8 - o=0.6 | Your dashboard shows each lesson as Jamie completes it.
+B 28 356 334 246 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1
+B 48 368 294 53 l=#e4dccb/1
+V 48 384 20 20 check-circle #3f7d58
+X 76 376 194 18 L P5 12 #62594f 1.1 0 - | LESSON 1
+X 76 394 194 18 L P6 14 #141210 0 17.5 - | What is bitcoin, really?
+B 278 376 64 36 c=#1a1a1a r=6
+X 282 396 56 18 R P4 12 #ffffff 0 0 - | 4:10
+B 48 421 294 53 l=#e4dccb/1
+V 48 437 20 20 check-circle #3f7d58
+X 76 429 194 18 L P5 12 #62594f 1.1 0 - | LESSON 2
+X 76 447 194 18 L P6 14 #141210 0 17.5 - | Why only 21 million exist
+B 278 429 64 36 c=#1a1a1a r=6
+X 282 449 56 18 R P4 12 #ffffff 0 0 - | 3:45
+B 48 474 294 53 l=#e4dccb/1
+V 48 490 20 20 check-circle #3f7d58
+X 76 482 194 18 L P5 12 #62594f 1.1 0 - | LESSON 3
+X 76 500 194 18 L P6 14 #141210 0 17.5 - | Keys, not accounts
+B 278 482 64 36 c=#1a1a1a r=6
+X 282 502 56 18 R P4 12 #ffffff 0 0 - | 5:02
+B 48 527 294 53 l=#e4dccb/1
+B 48 543 20 20 r=9999 l=#8a8077/1.5
+X 76 535 194 18 L P5 12 #62594f 1.1 0 - | LESSON 4
+X 76 553 194 18 L P6 14 #141210 0 17.5 - | How wallets really work
+B 278 535 64 36 c=#1a1a1a r=6
+X 282 555 56 18 R P4 12 #ffffff 0 0 - | 4:20
+B 48 580 294 53 l=#e4dccb/1
+B 48 596 20 20 r=9999 l=#8a8077/1.5
+X 76 588 194 18 L P5 12 #62594f 1.1 0 - | LESSON 5
+X 76 606 194 18 L P6 14 #141210 0 17.5 - | What an exchange does
+B 278 588 64 36 c=#1a1a1a r=6
+X 282 608 56 18 R P4 12 #ffffff 0 0 - | 3:30
+B 48 633 294 53 l=#e4dccb/1
+B 48 649 20 20 r=9999 l=#8a8077/1.5
+X 76 641 194 18 L P5 12 #62594f 1.1 0 - | LESSON 6
+X 76 659 194 18 L P6 14 #141210 0 17.5 - | Staking, without the jargon
+B 278 641 64 36 c=#1a1a1a r=6
+X 282 661 56 18 R P4 12 #ffffff 0 0 - | 5:10
+B 28 780 334 44 c=#fbf7ee r=17 d=0,6,16,-2,#000000/0.1
+X 46 793 204 18 L P5 14 #141210 0 17.5 - | Claimable from Sep 24, 2027
+X 287 792 59 20 L P4 14 #62594f 0 20.3 - | Change
+X 28 734 334 34 L P4 12 #141210 0 16.8 - o=0.6 | Your gift will be sealed until a maturation date you select. Jamie can watch it while it matures.
+X 28 836 334 17 L P4 12 #141210 0 16.8 - o=0.6 | Jamie has 90 days from funding to open it.
+B 0 0 390 844 c=#000000/0.4
+B 0 225 390 619 c=#fbf7ee rr=28,28,0,0
+B 173 237 44 5 c=#141210 r=999
+X 24 293 342 33 L P6 22 #141210 0 0 - | Pick a claim date
+X 24 790 342 18 C P6 14 #141210 0 17.5 - | Not now
+B 24 718 342 56 c=#141210 r=999 d=0,6,16,-2,#000000/0.1
+X 24 735.5 342 21 C P6 16 #fbf7ee 0 20.8 - | Set claim date
+X 24 265 342 18 L P5 12 #62594f 0 0 - | YOUR GIFT FOR JAMIE
+V 35 349 22 22 caret-left #0a0a0a
+X 121 348.5 146 23 R P6 18 #141210 0 22.5 - | December 2026
+V 333 349 22 22 caret-right #0a0a0a
+X 47 390 14 18 L P5 12 #62594f 1.1 0 - | S
+X 93.5 390 14 18 L P5 12 #62594f 1.1 0 - | M
+X 143.5 390 14 18 L P5 12 #62594f 1.1 0 - | T
+X 189 390 14 18 L P5 12 #62594f 1.1 0 - | W
+X 239.5 390 14 18 L P5 12 #62594f 1.1 0 - | T
+X 287.5 390 14 18 L P5 12 #62594f 1.1 0 - | F
+X 335 390 14 18 L P5 12 #62594f 1.1 0 - | S
+X 136 429 24 18 C P5 14 #141210 0 17.5 - o=0.3 | 1
+X 184 429 24 18 C P5 14 #141210 0 17.5 - o=0.3 | 2
+X 232 429 24 18 C P5 14 #141210 0 17.5 - o=0.3 | 3
+X 280 429 24 18 C P5 14 #141210 0 17.5 - o=0.3 | 4
+X 328 429 24 18 C P5 14 #141210 0 17.5 - o=0.3 | 5
+X 40 477 24 18 C P5 14 #141210 0 17.5 - o=0.3 | 6
+X 88 477 24 18 C P5 14 #141210 0 17.5 - o=0.3 | 7
+X 136 477 24 18 C P5 14 #141210 0 17.5 - o=0.3 | 8
+X 184 477 24 18 C P5 14 #141210 0 17.5 - o=0.3 | 9
+X 232 477 24 18 C P5 14 #141210 0 17.5 - o=0.3 | 10
+B 272 466 40 40 r=20 l=#141210/1.5
+X 280 477 24 18 C P5 14 #141210 0 17.5 - | 11
+X 328 477 24 18 C P5 14 #141210 0 17.5 - | 12
+X 40 525 24 18 C P5 14 #141210 0 17.5 - | 13
+X 88 525 24 18 C P5 14 #141210 0 17.5 - | 14
+X 136 525 24 18 C P5 14 #141210 0 17.5 - | 15
+X 184 525 24 18 C P5 14 #141210 0 17.5 - | 16
+X 232 525 24 18 C P5 14 #141210 0 17.5 - | 17
+X 280 525 24 18 C P5 14 #141210 0 17.5 - | 18
+X 328 525 24 18 C P5 14 #141210 0 17.5 - | 19
+B 31 562 40 40 c=#141210 r=20
+X 40 573 24 18 C P6 14 #fbf7ee 0 17.5 - | 20
+X 88 573 24 18 C P5 14 #141210 0 17.5 - | 21
+X 136 573 24 18 C P5 14 #141210 0 17.5 - | 22
+X 184 573 24 18 C P5 14 #141210 0 17.5 - | 23
+X 232 573 24 18 C P5 14 #141210 0 17.5 - | 24
+X 280 573 24 18 C P5 14 #141210 0 17.5 - | 25
+X 328 573 24 18 C P5 14 #141210 0 17.5 - | 26
+X 40 621 24 18 C P5 14 #141210 0 17.5 - | 27
+X 88 621 24 18 C P5 14 #141210 0 17.5 - | 28
+X 136 621 24 18 C P5 14 #141210 0 17.5 - | 29
+X 184 621 24 18 C P5 14 #141210 0 17.5 - | 30
+X 232 621 24 18 C P5 14 #141210 0 17.5 - | 31
+X 24 664 342 34 L P4 12 #62594f 0 17.4 - | Jamie can claim from the start of this day, wherever they are.`;
 FIGGEN['S02b']=`# h=1074
 X 28 150 330 138 L OB 50 #141210 0 46 - | WHO IS THE\\nLUCKY PERSON?
 X 28 304 330 20 L P4 14 #141210 0 20.3 - | They don't need a Bitcoin app, just an email.

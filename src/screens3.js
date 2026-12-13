@@ -5,7 +5,7 @@ function SIMP(o){var y=157,L='# T h=844\nB 0 0 390 844 c='+(o.bg||'#fbefd2')+' r
  return {nochrome:1,acts:o.acts,lines:L}}
 FIGDATA.T01=SIMP({eb:'YOUR GIFT FOR JAMIE',t:'Top up',p:['Your gift is [amount] short. Top it up by [date], or it closes and you can take back what you paid.','{P6 15 #141210}Pay from your balance{P4 15 #141210}: settles in seconds. Or deposit Bitcoin above the minimum shown.'],b:['Pay from your balance','Deposit Bitcoin'],acts:{'Pay from your balance':'goid:S07','Deposit Bitcoin':'goid:S06'}});
 FIGDATA.T02=SIMP({eb:'YOUR GIFT FOR JAMIE',t:'Fund your gift now',p:['If it isn’t funded by [date], this gift closes.','Nobody can open it until it is fully funded. Once it is, the gift stays open for 90 days.'],b:['Pay from your balance','Show deposit address'],acts:{'Pay from your balance':'goid:S07','Show deposit address':'goid:S06'}});
-FIGDATA.T03=SIMP({eb:'YOUR GIFT FOR JAMIE',t:'Closed',p:['This gift wasn’t funded in full by the deadline, so it closed. A late payment can’t reopen it.'],b:['Take back what’s in the gift','Start a new gift'],acts:{'Take back what’s in the gift':'toast:Your bitcoin is back in your balance.','Start a new gift':'goid:S01a'}});
+FIGDATA.T03=SIMP({eb:'YOUR GIFT FOR JAMIE',t:'Closed',p:['This gift wasn’t funded in full by the deadline, so it closed. A late payment can’t reopen it.'],b:['Take back what’s in the gift','Start a new gift'],acts:{'Take back what’s in the gift':'toast:Your bitcoin is back in your balance.','Start a new gift':'goid:S01b'}});
 FIGDATA.T04=SIMP({eb:'YOUR GIFTS',t:'Too many gifts waiting',p:['Fund one of your waiting gifts, or let one close, before you start another.'],b:['View my gifts','Close'],acts:{'View my gifts':'goid:S08','Close':'back'}});
 FIGDATA.T05=SIMP({bg:'#e4eaf8',eb:'GIFTY EMAILS',t:'Stop Gifty emails?',p:['One tap stops reminders and any later ‘Send by Gifty’ email to this address, from any sender.'],b:['Stop emails'],acts:{'Stop emails':'toast:Emails stopped.'}});
 FIGDATA.S07e={acts:{'Save my email':'toast:Email saved. Check your inbox to confirm.','View your gifts':'goid:S08'},lines:`# S07e h=884
@@ -83,14 +83,14 @@ X 190 642 150 21 R P6 14 #141210 0 0 - | 255,400 sat
 B 28 696 334 58 c=#141210 r=29
 X 28 713 334 24 C P6 17 #fbf7ee 0 0 - | Send
 X 28 768 334 54 L P4 13 #141210 0 18 - | No minimum. It stays ckBTC and doesn’t go to a Bitcoin address. Check the account: sends can’t be reversed.`};
-FIGDATA.U01={acts:{'Try again':'goid:S01a','Need help? Report an issue':'gomenu:M04n'},hits:[[28,326,334,26,'gomenu:M04n']],lines:`# U01 h=844
+FIGDATA.U01={acts:{'Try again':'goid:S01b','Need help? Report an issue':'gomenu:M04n'},hits:[[28,326,334,26,'gomenu:M04n']],lines:`# U01 h=844
 X 28 88 334 100 L OB 50 #141210 0 48 - | GIFTY IS\\nUNAVAILABLE.
 X 28 205 334 63 L P4 15 #141210 0 21 - | Gifty isn’t responding right now. Please try again in a few minutes. If it keeps happening, report an issue.
 B 28 283 334 58 r=29 l=#141210/1.5
 X 28 300 334 24 C P6 16 #141210 0 0 - | Try again
 X 28 360 334 20 C P4 13 #141210 0 0 - | Need help? Report an issue
-H 28 283 334 58 goid:S01a`};
-FIGDATA.U01.hits=[[28,283,334,58,'goid:S01a'],[28,355,334,30,'gomenu:M04n']];
+H 28 283 334 58 goid:S01b`};
+FIGDATA.U01.hits=[[28,283,334,58,'goid:S01b'],[28,355,334,30,'gomenu:M04n']];
 FIGDATA.M04n={acts:{'Email support@giftylabs.io':'toast:Opens your email app.','Copy address':'toast:Address copied.'},hits:[[20,60,110,28,'back']],lines:`# M04n h=844
 X 28 66 100 17 L P5 11 #141210 1.2 0 - | ‹  BACK
 X 28 88 334 100 L OB 50 #141210 0 48 - | REPORT AN\\nISSUE.

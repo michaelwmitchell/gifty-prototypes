@@ -22,33 +22,26 @@
     return o}
   /* Figma: 'dock style, circular (XRP wraps left of Bitcoin)'. Order around Bitcoin: ETH, Gold, ICP, SOL, XRP, then it repeats. */
   var ORDER=[{n:'Bitcoin',k:'btc'},{n:'Ethereum',k:'eth'},{n:'Gold',k:'gold'},{n:'ICP',k:'icp'},{n:'Solana',k:'sol'},{n:'XRP',k:'xrp'}];
-  function aIcon(k,q){var s=44.6*q,x=13.7*q,y=11.1*q,gx=x+8.6*q,gy=y+7.8*q,gs=27.4*q;
+  function aIcon(k,q,xo){var s=44.6*q,x=xo==null?13.7*q:xo,y=11.1*q,gx=x+8.6*q,gy=y+7.8*q,gs=27.4*q;
     if(k==='btc')return box(x,y,s,s,{in:BTC});
     if(k==='xrp')return box(x,y,s,s,{bg:'#E1E4E8',r:s/2})+box(gx,gy,gs,gs,{in:XRPG});
     if(k==='eth')return box(x,y,s,s,{bg:'#3E5A75',r:s/2})+box(gx,gy,gs,gs,{in:ETHG});
     if(k==='gold')return box(x,y,s,s,{bg:'rgba(232,200,110,.35)',r:s/2})+box(gx,gy,gs,gs,{bg:'#D4AF37',r:gs/2});
-    if(k==='icp')return box(x,y,s,s,{bg:'#dff0fb',r:s/2})+tx(x,y+s*.18,'∞',{f:7,s:22*q,c:'#7a3cff',w:s,a:'c'});
+    if(k==='icp')return box(x,y,s,s,{bg:'#dff0fb',r:s/2})+tx(x+s/2,y+s*.18,'∞',{f:7,s:22*q,c:'#7a3cff',w:s,a:'c'});
     return box(x,y,s,s,{bg:'#e6e0f0',r:s/2})+box(gx+3*q,gy+4*q,gs-6*q,4*q,{bg:'#14c4a2',r:2*q})+box(gx+3*q,gy+11.5*q,gs-6*q,4*q,{bg:'#8a5cf0',r:2*q})+box(gx+3*q,gy+19*q,gs-6*q,4*q,{bg:'#14c4a2',r:2*q})}
   function soonPill(x,y,w,h,s){return box(x,y,w,h,{bg:'#e0dbd0',r:h/2,in:tx(0,(h-s*1.5)/2,'Soon',{f:5,s:s,c:MU,w:w,a:'c'})})}
-  /* Dock-style circular asset picker. Bitcoin is the centre card, cards shrink away from it, and the strip repeats to reach both edges of the screen. */
+  /* Dock-style circular asset picker, driven live by initDock() in drawer.js: drag, fling, tap-to-centre, snap, and it glides back to Bitcoin. Every layer is centred in its tile. */
+  var DKBIG='0 8px 20px -3px rgba(0,0,0,.14)',DKSM='0 5px 14px -2px rgba(0,0,0,.1)';
+  function dkCard(a,selected,i,c){
+    var btc=a.k==='btc',att=btc?(selected?'':'data-act="pick" data-n="Bitcoin"'):'data-act="soon" data-n="'+a.n+'"';
+    var big=btc&&selected?box(0,0,124,124,{bg:IN,r:28.8,clip:1,in:box(39.9,18.8,44.3,44.3,{in:BTC})+tx(0,66.4,'Bitcoin',{f:6,s:16.6,c:CR,w:124,a:'c'})})
+      :box(0,0,124,124,{bg:CR,r:28.8,sh:DKBIG,clip:1,in:aIcon(a.k,1,39.7)+tx(0,66.4,a.n,{f:6,s:16.6,c:IN,w:124,a:'c'})+(btc?'':soonPill(25.5,92,73,22,10)),attr:att});
+    var sm=box(14,14,96,96,{bg:selected&&btc?IN:CR,r:22.3,sh:DKSM,clip:1,in:(btc&&selected?box(25.7,11.1,44.6,44.6,{in:BTC})+tx(0,57.4,'Bitcoin',{f:6,s:11.1,c:CR,w:96,a:'c'}):aIcon(a.k,1,25.7)+tx(0,57.4,a.n,{f:6,s:11.1,c:MD,w:96,a:'c'})+(btc?'':soonPill(22,73.7,52,19,7.7))),attr:att});
+    return '<div class="dk2" data-i="'+i+'" data-c="'+c+'" style="left:0;top:0;width:124px;height:124px;will-change:transform"><div class="vb" style="left:0;top:0;width:124px;height:124px">'+big+'</div><div class="vs" style="left:0;top:0;width:124px;height:124px">'+sm+'</div></div>'}
   function assetCarousel(y,selected){
-    var SZ=[124,96,72,72,64,64,56,56,48],G=10,lo=-B-30,hi=CW+B+30,items=[],d,x,s,e;
-    function size(d){return SZ[Math.min(Math.abs(d),SZ.length-1)]}
-    var cx=(CW-124)/2;items.push({d:0,x:cx,s:124});
-    e=cx+124;for(d=1;d<16&&e<hi;d++){s=size(d);items.push({d:d,x:e+G,s:s});e=e+G+s}
-    x=cx;for(d=-1;d>-16&&x>lo;d--){s=size(d);items.push({d:d,x:x-G-s,s:s});x=x-G-s}
-    var out='';
-    items.sort(function(a,b){return Math.abs(a.d)-Math.abs(b.d)});var ord=0;
-    items.forEach(function(p){var off=selected?0:(state.dock||0),a=ORDER[(((p.d+off)%6)+6)%6],s=p.s,q=s/96,y0=(124-s)/2,x0=p.x+B;
-      if(p.d===0&&a.k!=='btc'){out+=box(x0,y0,s,s,{bg:CR,r:28.8,sh:'0 8px 20px -3px rgba(0,0,0,.14)',clip:1,in:box(6.3,7.7,s,s,{in:aIcon(a.k,1)})+tx(19.9,66.4,a.n,{f:6,s:16.6,c:IN})+soonPill(19.9,92,73,22,10),attr:'data-act="soon" data-n="'+a.n+'"'})}
-      else if(p.d===0){
-        if(selected)out+=box(x0,y0,s,s,{bg:IN,r:28.8,clip:1,in:box(19.9,18.8,44.3,44.3,{in:BTC})+tx(19.9,66.4,'Bitcoin',{f:6,s:16.6,c:CR})+box(19.9,90.8,73,24.4,{bg:CR,r:12.2,in:tx(0,4.5,'Selected',{f:6,s:10,w:73,a:'c'})}),attr:'data-act="pick" data-n="Bitcoin"'});
-        else out+=box(x0,y0,s,s,{bg:CR,r:28.8,sh:'0 8px 20px -3px rgba(0,0,0,.14)',clip:1,in:box(19.9,18.8,44.3,44.3,{in:BTC})+tx(19.9,66.4,'Bitcoin',{f:6,s:16.6,c:IN}),attr:'data-act="pick" data-n="Bitcoin"'});
-      }else if(a.k==='btc'){
-        out+=box(x0,y0,s,s,{bg:CR,r:s*.232,sh:'0 5px 14px -2px rgba(0,0,0,.1)',clip:1,in:aIcon('btc',q)+tx(13.7*q,57.4*q,'Bitcoin',{f:6,s:11.1*q,c:MD}),attr:'data-act="pick" data-n="Bitcoin"'});
-      }else out+=box(x0,y0,s,s,{bg:CR,r:s*.232,sh:'0 5px 14px -2px rgba(0,0,0,.1)',clip:1,in:aIcon(a.k,q)+tx(13.7*q,57.4*q,a.n,{f:6,s:11.1*q,c:MD})+soonPill(13.7*q,73.7*q,44.6*q,18.9*q,7.7*q),attr:'data-act="soon" data-n="'+a.n+'"'})});
-    var m=WIDE?fadeMask(FADE):'';
-    return '<div data-dock="1" style="left:'+(-B)+'px;top:'+y+'px;width:'+SW+'px;height:124px;overflow:hidden;touch-action:pan-y;'+(WIDE?'-webkit-mask-image:'+m+';mask-image:'+m+';':'')+'">'+stagDock(out)+'</div>'+glass(-B,y,SW,124)}
+    var out='',i,c,m=WIDE?fadeMask(FADE):'';
+    for(c=0;c<3;c++)for(i=0;i<6;i++)out+=dkCard(ORDER[i],selected,i,c);
+    return '<div data-dock="1" data-sel="'+(selected?1:0)+'" data-sw="'+SW+'" style="left:'+(-B)+'px;top:'+y+'px;width:'+SW+'px;height:124px;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;'+(WIDE?'-webkit-mask-image:'+m+';mask-image:'+m+';':'')+'">'+out+'</div>'+glass(-B,y,SW,124)}
   /* Occasion chips: scrolls from the very edge of the screen; first chip still lines up with the 28px margin */
   function stagDock(h){var i=0,lv=0;return h.replace(/<div style="left:/g,function(){return '<div class="cc dk" style="--d:'+Math.min(i++*35,420)+'ms;left:'})}
   function stagChips(h){var seen=[];return h.replace(/<div (class="t" )?style="left:([\d.]+)px/g,function(m,c,l){var i=seen.indexOf(l);if(i<0){seen.push(l);i=seen.length-1}return '<div class="'+(c?'t ':'')+'cc" style="--d:'+(i*55)+'ms;left:'+l+'px'})}
@@ -70,8 +63,8 @@
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)',CORP='Corporate gifting · concept, outside MVP (switch in drawer)';
   var REG={send:[
-    {id:'S01a',name:'Choose your gift · on load',fn:s01a,group:SEND,node:'1646:817',next:'S01b'},
-    {id:'S01b',name:'How much Bitcoin? · asset selected',fn:s01b,group:SEND,node:'1646:345'},
+    {id:'S01b',name:'START · How much Bitcoin? · Bitcoin preselected',fn:s01b,group:SEND,node:'1646:345'},
+    {id:'S01a',name:'Choose your gift · reference only (not the entry)',fn:s01a,group:SEND,node:'1646:817',next:'S01b'},
     {id:'S02',name:'Who is the lucky person?',fn:s02,group:SEND,node:'1646:426',next:'S02c'},
     {id:'S02b',name:'That address cannot open a gift',fn:figScreen('S02b'),group:SEND,node:'1646:467'},
     {id:'S02c',name:'Confirm this address',fn:figScreen('S02c'),next:'S03',group:SEND,node:'1646:507'},
@@ -168,6 +161,7 @@
     {id:'M04n',name:'Report an issue',fn:m04,group:MENU,node:'2504:821',next:'M04b'},{id:'M04b',name:'Report sent',fn:m04b,group:MENU,node:'2504:889',next:'R08'},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'2504:933',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:'2504:915'},{id:'M05b',name:'Signed out',fn:m05b,group:MENU,node:'3349:1123',next:'M05'}];
   REG.recv.forEach(function(e){if(e.id==='W01')e.fn=figScreen('W01')});
   REG.send.concat(REG.recv,REG.menu).forEach(function(e){if(!e.fn)e.tag='to build'});
+  postReg();
   /* ---- per-occasion copy: note text follows Behrad's backend examples (Figma 3267:41164); Holiday + Christmas lines are placeholders, not in Figma ---- */
   var OCCD={because:{eb:'JUST BECAUSE',h:'THINKING\\nOF YOU,\\nJAMIE!',pill:'JUST BECAUSE',noun:'',note:'Thinking of you, Jamie. Hope this one kicks off something big.'},
    birthday:{eb:'FOR YOUR BIRTHDAY',h:'HAPPY\\nBIRTHDAY,\\nJAMIE!',pill:'HAPPY BIRTHDAY!',noun:'birthday ',note:'Happy birthday, Jamie! Hope this one kicks off something big.'},
@@ -180,7 +174,7 @@
    return t.replace(/FOR YOUR BIRTHDAY/g,O.eb).replace(/HAPPY\\nBIRTHDAY,\\nJAMIE!/g,O.h).replace(/HAPPY BIRTHDAY, JAMIE\./g,O.h.replace(/\\n/g,' ').replace(/!$/,'.')).replace(/HAPPY BIRTHDAY!/g,O.pill)
     .replace(/Happy birthday, Jamie! Hope this one kicks off something big\./g,O.note).replace(/a birthday gift/g,'a '+O.noun+'gift').replace(/a  gift/g,'a gift').replace(/\b(FROM|NOTE FROM) CHIP\b/g,'$1 UNCLE CHIP').replace(/^Chip$/,'Uncle Chip').replace(/^Chip sent you/,'Uncle Chip sent you')}
   var state_defaults={amt:100,occ:'because',occName:'Just because'};
-  state.id='S01a';state.bp='mobile';
+  state.id='S01b';state.bp='mobile';
   var phone=document.getElementById('phone'),scr=document.getElementById('scr'),stage=document.getElementById('stage'),chrome=document.getElementById('chrome'),listEl=document.getElementById('list'),stCol=document.getElementById('sc');
   var W=390,H=844,SC=1,hist=[];
   var narrowMq=window.matchMedia&&matchMedia('(max-width:820px)');
@@ -223,7 +217,7 @@
     var cap=ent.tag==='capture'||ent.nochrome||(ent.wnc&&WIDE),lx=K>1.28?92:32,ly=K>1.28?26:22;
     chrome.innerHTML=(WIDE&&!cap)?'<div class="t" style="left:'+lx+'px;top:'+(ly+2)+'px;font-weight:700;font-size:24px;color:#141210">gifty</div>'+menuBtn(SW-lx-40):'';
     chrome.style.display=(WIDE&&!cap)?'block':'none';
-    syncUI();fit();onScreen();
+    syncUI();fit();onScreen();try{window.initDock&&window.initDock()}catch(e){console.error('dock',e)}
     try{var hh='#'+state.flow+'/'+state.id;if(location.hash!==hh)history.replaceState(null,'',hh)}catch(e){}}
   function go(flow,id,push){if(push)hist.push({flow:state.flow,id:state.id});state.flow=flow;state.id=id;render();if(!isNarrow())window.scrollTo(0,0);if(cpop&&!cpop.hidden)setTarget()}
   function goNext(){var ent=curEnt(),t=ent.next||nextBuilt();if(t)go(state.flow,t,1);else toast('That is the last screen in this flow.')}
@@ -259,7 +253,7 @@
     else if(k==='doc')toast('The full document opens in the real app.');
     else if(k==='rpt'){state.rep=state.rep||{k:0,sev:1,shot:0,ctx:1,gift:0};state.rep[a.dataset.f]=+a.dataset.v;var ys3=window.scrollY;render();window.scrollTo(0,ys3)}
     else if(k==='sendrpt')goNext();
-    else if(k==='tosend')go('send','S01a',1);
+    else if(k==='tosend')go('send','S01b',1);
     else if(k==='copy')toast('Copied. This is a prototype, nothing was sent.');
     e.stopPropagation()});
   document.getElementById('flows').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;hist=[];var f=REG[b.dataset.f].filter(function(x){return x.fn})[0];go(b.dataset.f,f.id,0)});

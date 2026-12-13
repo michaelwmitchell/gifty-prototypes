@@ -9,7 +9,7 @@
   if(narrowMq&&narrowMq.addEventListener)narrowMq.addEventListener('change',function(){setDrawer(!isNarrow());render()});
   document.addEventListener('visibilitychange',function(){hidden=document.hidden});
   window.addEventListener('resize',fit);
-  (function(){var m=/^#(send|recv|menu)\/(\w+)/.exec(location.hash||'');if(m&&findEnt(m[1],m[2])){state.flow=m[1];state.id=m[2]}else{state.flow='send';state.id='S01a'}})();
+  (function(){var m=/^#(send|recv|menu)\/(\w+)/.exec(location.hash||'');if(m&&findEnt(m[1],m[2])){state.flow=m[1];state.id=m[2]}else{state.flow='send';state.id='S01b'}})();
   setDrawer(!isNarrow());
 
   /* comments: saved on this device, and posted to a Google Sheet when GIFTY_PROTOTYPES.commentsUrl is set (see apps-script/) */
@@ -54,17 +54,41 @@
     function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();toast('Comments copied as CSV.')}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Comments copied as CSV.')},fb);else fb()});
 
-  /* asset dock: swipe or drag sideways to move through the assets */
-  (function(){var st=document.getElementById('stage'),x0=null,moved=0,dk=null,busy=0,STEP=106;
-    function slide(px,anim){if(!dk)return;[].forEach.call(dk.children,function(c){c.style.transition=anim?'transform .3s cubic-bezier(.2,.8,.2,1)':'none';c.style.transform='translateX('+px+'px)'})}
-    st.addEventListener('pointerdown',function(e){if(busy)return;dk=e.target.closest('[data-dock]');if(dk){x0=e.clientX;moved=0}});
-    window.addEventListener('pointermove',function(e){if(dk&&x0!=null&&!busy){moved=e.clientX-x0;if(Math.abs(moved)>6)slide(moved/SC,0)}});
-    function end(){if(!dk||x0==null){dk=null;x0=null;return}var d=dk,m=moved;x0=null;
-      if(Math.abs(m)<=24){slide(0,1);dk=null;return}
-      var n=Math.max(1,Math.round(Math.abs(m)/(STEP*SC))),dir=m<0?-1:1;busy=1;slide(dir*n*STEP,1);
-      setTimeout(function(){state.dock=((state.dock||0)+(dir<0?n:-n)+60)%6;state._dd=Date.now();var ys=window.scrollY;render();window.scrollTo(0,ys);busy=0;dk=null},300)}
-    window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
-    st.addEventListener('click',function(e){if(Date.now()-(state._dd||0)<350&&e.target.closest('[data-dock]')){e.stopPropagation();e.preventDefault()}},true)})();
+  /* asset dock: live drag, fling with momentum, spring snap, tap a card to bring it to the centre, glides back to Bitcoin */
+  var DKP=[0],DKS=[124,96,72,72,64,64,56,56,48,48,48,48,48,48,48];(function(){for(var k=1;k<14;k++)DKP[k]=DKP[k-1]+DKS[k-1]/2+10+DKS[k]/2})();
+  function dkX(d){var s=d<0?-1:1,a=Math.abs(d),k=Math.min(12,Math.floor(a)),f=a-k;return s*(DKP[k]+(DKP[k+1]-DKP[k])*f)}
+  function dkS(d){var a=Math.min(12,Math.abs(d)),k=Math.floor(a),f=a-k;return DKS[k]+(DKS[k+1]-DKS[k])*f}
+  function initDock(){var box=document.querySelector('[data-dock]');if(!box||box._ok)return;box._ok=1;
+    var cards=[].slice.call(box.querySelectorAll('.dk2')),sel=box.dataset.sel==='1',SWd=+box.dataset.sw||390,UNIT=100;
+    var p=0,v=0,T=0,drag=0,x0=0,p0=0,moved=0,raf=0,last=0,hist=[],idle=0,lastR=0,pid=-1,cap=0;
+    function draw(){var cx=SWd/2;cards.forEach(function(el){var u=(+el.dataset.i)+6*(+el.dataset.c),d=((u-p+9)%18+18)%18-9,ad=Math.abs(d);
+        if(ad>8.4){el.style.display='none';return}el.style.display='';
+        var sz=dkS(d),vb=el.children[0],vs=el.children[1],ob=Math.max(0,1-ad*2),os=Math.min(1,ad*2.2),lift=drag&&ad<.5?1.03:1;
+        el.style.transform='translate('+(cx+dkX(d)-62).toFixed(2)+'px,0)';el.style.zIndex=String(100-Math.round(ad*10));
+        el.style.opacity=ad>7.4?String(Math.max(0,(8.4-ad))):'1';
+        vb.style.transform='scale('+(sz/124*lift).toFixed(4)+')';vb.style.opacity=ob.toFixed(3);vs.style.transform='scale('+(sz/96*lift).toFixed(4)+')';vs.style.opacity=os.toFixed(3);
+        vb.style.pointerEvents=ob>.5?'auto':'none';vs.style.pointerEvents=ob>.5?'none':'auto'});
+      var r=Math.round(p);if(r!==lastR){lastR=r;try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}}}
+    function alive(){return document.body.contains(box)}
+    function tick(t){if(!alive()){raf=0;return}var dt=Math.min(.032,(t-last)/1000||.016);last=t;
+      if(!drag){var K=210,D=2*Math.sqrt(K)*.78;v+=((T-p)*K-v*D)*dt;p+=v*dt;
+        if(Math.abs(T-p)<.0015&&Math.abs(v)<.02){p=T;v=0;draw();raf=0;settled();return}}
+      draw();raf=requestAnimationFrame(tick)}
+    function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+    function settled(){clearTimeout(idle);if(!sel)return;var home=Math.round(p/6)*6;if(home!==Math.round(p))idle=setTimeout(function(){if(alive()&&!drag){T=home;run()}},1700)}
+    function glideTo(n){clearTimeout(idle);T=n;run()}
+    box.addEventListener('pointerdown',function(e){if(e.button>0)return;clearTimeout(idle);drag=1;moved=0;x0=e.clientX;p0=p;v=0;hist=[[performance.now(),e.clientX]];pid=e.pointerId;cap=0;run()});
+    box.addEventListener('pointermove',function(e){if(!drag)return;var dx=(e.clientX-x0)/SC;moved=Math.max(moved,Math.abs(dx));if(moved>5){if(!cap){cap=1;try{box.setPointerCapture(pid)}catch(er){}}p=p0-dx/UNIT;hist.push([performance.now(),e.clientX]);if(hist.length>6)hist.shift()}});
+    function end(e){if(!drag)return;drag=0;try{box.releasePointerCapture(pid)}catch(er){}
+      if(moved<=5){var el=e&&e.target&&e.target.closest?e.target.closest('.dk2'):null;
+        if(el){var u=(+el.dataset.i)+6*(+el.dataset.c),d=Math.round(((u-p+9)%18+18)%18-9);if(d!==0){state._dd=Date.now();glideTo(Math.round(p)+d);return}}
+        T=Math.round(p);run();return}
+      state._dd=Date.now();var h0=hist[0],h1=hist[hist.length-1],vel=0;if(h1&&h0&&h1[0]>h0[0])vel=-((h1[1]-h0[1])/SC/UNIT)/((h1[0]-h0[0])/1000);
+      vel=Math.max(-14,Math.min(14,vel));v=vel;T=Math.round(p+vel*.2);T=Math.max(Math.round(p)-6,Math.min(Math.round(p)+6,T));run()}
+    box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+    draw();settled()}
+  window.initDock=initDock;try{initDock()}catch(e){console.error(e)}
+  document.addEventListener('click',function(e){if(Date.now()-(state._dd||0)<350&&e.target.closest&&e.target.closest('[data-dock]')){e.stopPropagation();e.preventDefault()}},true);
 
 /* floating main button (phones only). Turn off: drawer > Floating button > Off, or set FLOAT_CTA=false */
 var FLOAT_CTA=true;

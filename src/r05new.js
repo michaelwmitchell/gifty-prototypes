@@ -36,7 +36,7 @@
    L+='X '+(x+16)+' '+(y+70)+' 131 '+(t==='Transfer to exchange'?36:18)+' L P6 14 #141210 0 17.5 - | '+t+'\nX '+(x+16)+' '+(y+(t==='Transfer to exchange'?112:96))+' 131 '+c[6]+' L P4 12 #62594f 0 16.8 - | '+c[1]+'\n'});
   L+='X 28 '+ft+' 334 34 C P7 12 #141210 0 17.4 - | New to this? \\n{P4 12 #141210}The Gifty welcome video covers it in two minutes.\nX 28 '+(ft+50)+' 334 17 C P4 12 #14120f 0 16.8 - | Uncle Chip via Gifty · app.giftylabs.io\nX 28 '+(ft+95)+' 334 21 C P6 14 #141210 0 0 - | Delete my details\n';
   var hits=[[28,c1+166,163,154,'next'],[28,c1,163,154,'tosend'],[199,c1+166,163,154,'toast:Spending at partner stores is coming soon.'],[28,c1+332,163,154,'toast:Staking is coming soon.'],[199,c1+332,163,154,'toast:Planning is coming soon.'],[199,c1,163,154,'toast:Transfers to an exchange are coming soon.'],[28,cy,820,273,'goid:R04'],[28,482,190,36,'toast:The welcome video plays in the real app.'],[28,ft+95,334,21,'goid:D02']];
-  FIGDATA['R05'+v]={nochrome:1,acts:{'Claim your ≈$100':'next','View all lessons':'toast:All lessons open in the real app.','Delete my details':'goid:D02'},hits:hits,lines:L}}
+  FIGDATA['R05'+v]={nochrome:1,acts:{'Claim your ≈$100':'next','View all lessons':'goid:R06c','Delete my details':'goid:D02'},hits:hits,lines:L}}
  build('a');build('b');build('c');build('d');FIGDATA.R05=FIGDATA.R05a;
 })();
 

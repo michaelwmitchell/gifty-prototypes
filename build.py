@@ -79,7 +79,7 @@ js=js.replace("zones.push(mkZone({x:0,y:0,w:CW,h:540,occ:o,sc:1,T:full,dur:7,cli
 # core block replaces old registry/render/handlers
 a=js.index("  var FL={send:")
 b=js.index("stepsEl.addEventListener('click'"); b=js.index("\n",b)+1
-core=open(os.path.join(here,'src/core.js')).read().replace('/*__MENU__*/',open(os.path.join(here,'src/menu.js')).read()).replace('/*__FIG__*/','var FIGDATA={};\n'+open(os.path.join(here,'src/fig.js')).read()+open(os.path.join(here,'src/email.js')).read()+open(os.path.join(here,'src/figdata.js')).read()+open(os.path.join(here,'src/r05new.js')).read()+open(os.path.join(here,'src/screens2.js')).read()+open(os.path.join(here,'src/screens3.js')).read()+open(os.path.join(here,'src/gen.js')).read()+open(os.path.join(here,'src/corp.js')).read()+open(os.path.join(here,'src/wide.js')).read()+open(os.path.join(here,'src/hitfix.js')).read()+open(os.path.join(here,'src/prev.js')).read())
+core=open(os.path.join(here,'src/core.js')).read().replace('/*__MENU__*/',open(os.path.join(here,'src/menu.js')).read()).replace('/*__FIG__*/','var FIGDATA={};\n'+open(os.path.join(here,'src/fig.js')).read()+open(os.path.join(here,'src/email.js')).read()+open(os.path.join(here,'src/figdata.js')).read()+open(os.path.join(here,'src/r05new.js')).read()+open(os.path.join(here,'src/screens2.js')).read()+open(os.path.join(here,'src/screens3.js')).read()+open(os.path.join(here,'src/gen.js')).read()+open(os.path.join(here,'src/corp.js')).read()+open(os.path.join(here,'src/wide.js')).read()+open(os.path.join(here,'src/hitfix.js')).read()+open(os.path.join(here,'src/prev.js')).read()+open(os.path.join(here,'src/post.js')).read())
 js=js[:a]+core+js[b:]
 # drawer block
 a=js.index("  /* tweak drawer (narrow screens)")

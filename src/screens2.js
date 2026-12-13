@@ -15,10 +15,10 @@ function S06X(d,note){
    +m14(52,446+d,286,['bc1q 8f2k 9x0v 4mzp 7wq3','h5rt e2ly n6cu d8sa jk4t'])
    +pill(28,135,'COPY ADDRESS')+pill(173,135,'COPY AMOUNT')
    +box(318,526+d,44,44,{bg:CR,r:22,sh:SH2,led:1})+box(330,538+d,20,20,{in:IC.qr})
-   +box(28,582+d,334,64,{bg:'#efe9dc',r:24,led:1,attr:'data-act="goid" data-id="S07"'})+tx(52,600+d,'Pay from your balance',{f:6,s:14,w:254,np:1})+tx(52,619+d,'126,520 sat + 10 sat fee. Settles in seconds.',{s:12,c:MU,w:254,np:1})+box(318,604+d,24,24,{in:IC.arr})
+   +box(28,582+d,334,64,{bg:'#efe9dc',r:24,led:1,attr:'data-act="goid" data-id="S06f"'})+tx(52,600+d,'Fund from your balance',{f:6,s:14,w:254,np:1})+tx(52,619+d,'126,520 sat + 10 sat fee. Settles in seconds.',{s:12,c:MU,w:254,np:1})+box(318,604+d,24,24,{in:IC.arr})
    +box(28,capY,334,capH,{bg:'#efe9dc',r:22,clip:1,led:1,in:box(24,19,20,20,{in:IC.warn})+tx(56,12,'Bitcoin only, exact amount. A send below the minimum shown here never converts.',{s:12,lh:17,c:MU,w:254,wrap:1})})
-   +cta(744+d,'Pay with a Bitcoin app','goid" data-id="S06s').replace('font-size:16px','font-size:15px')+menu()}}
-FIGDATA.S06s={nochrome:1,acts:{},hits:[[24,510,342,89,'goid:S07'],[24,613,342,73,'goid:S07'],[24,700,342,73,'goid:S06'],[24,785,342,26,'goid:S06']],lines:`# S06s h=844
+   +cta(744+d,'Fund with a Bitcoin app','goid" data-id="S06s').replace('font-size:16px','font-size:15px')+menu()}}
+FIGDATA.S06s={nochrome:1,acts:{},hits:[[24,510,342,89,'goid:S06f'],[24,613,342,73,'goid:S07'],[24,700,342,73,'goid:S06'],[24,785,342,26,'goid:S06']],lines:`# S06s h=844
 B 0 0 390 844 c=#14120f o=0.55
 B 0 375 390 520 c=#fbf7ee r=28
 B 173 387 44 5 c=#d9d2bf r=3
