@@ -1,6 +1,6 @@
 /* ===== Dec 13: screens from the "Post-demo screens" sections (Figma 3455:1116 mobile). Lines come from figma-export/b11.txt via gen.py. ===== */
 FIGDATA.R06a={nochrome:1,acts:{'Go to your balance':'toW','Re-gift':'toast:Re-gifting opens the Send flow in the real app.','Delete my details':'goid:D02','View all lessons':'goid:R06c'},hits:[[28,2113,334,21,'goid:D02']],lines:'# R06a h=2182'};
-FIGDATA.R06c={nochrome:1,acts:{},hits:[[0,0,130,90,'back'],[28,281,334,104,'lesson:1'],[28,397,334,104,'lesson:2'],[28,513,334,104,'lesson:3'],[28,677,334,104,'lesson:1'],[28,793,334,104,'lesson:2'],[28,909,334,104,'lesson:3']],lines:'# R06c h=1061'};
+FIGDATA.R06c={title:'LESSONS',acts:{},hits:[[0,0,130,90,'back'],[28,281,334,104,'lesson:1'],[28,397,334,104,'lesson:2'],[28,513,334,104,'lesson:3'],[28,677,334,104,'lesson:1'],[28,793,334,104,'lesson:2'],[28,909,334,104,'lesson:3']],lines:'# R06c h=1061\nhdr '};
 FIGDATA.S06f={nochrome:1,acts:{},hits:[[24,722,342,56,'goid:S07'],[24,785,342,30,'goid:S06']],lines:'# S06f h=844'};
 FIGDATA.S08bf={title:'SENT GIFT',acts:{'Send through Gifty':'goid:S07','Preview your gift':'goid:P03a','Delete my details':'goid:D01','Copy link':'copy','Take back extra funds':'toast:Taking back extra funds opens in the real app.'},lines:'# S08bf h=1081\nhdr'};
 FIGDATA.S04t={nochrome:1,acts:{'Send this gift myself':'goid:S05'},hits:[[28,710,330,22,'goid:S04'],[28,752,334,56,'toast:You must agree to Gifty’s Terms of service and Privacy policy to continue'],[119,658,153,36,'goid:P03a']],lines:'# S04t h=986'};
@@ -12,5 +12,5 @@ function postReg(){
   put('send','S06',{id:'S06f',name:'Fund from Your Balance · confirm sheet',fn:function(){var b=S06X(0),sh=figScreen('S06f')();return {h:844,html:b.html+sh.html}},group:SEND,node:'3455:1215'});
   put('send','S08b',{id:'S08bf',name:'Sent gift detail · funded, not shared yet',fn:figScreen('S08bf'),group:SEND,node:'3455:1302'});
   put('recv','R06',{id:'R06a',mode:'hero',name:'Claimed · ALT · note + lessons received',fn:figScreen('R06a'),nochrome:1,group:BAL,node:'3455:1117'});
-  put('recv','R06a',{id:'R06c',name:'All lessons list · from View all lessons',fn:figScreen('R06c'),nochrome:1,group:BAL,node:'3465:1300'});
+  put('recv','R06a',{id:'R06c',name:'All lessons list · from View all lessons',fn:figScreen('R06c'),group:BAL,node:'3465:1300'});
 }

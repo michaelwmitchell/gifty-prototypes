@@ -41,3 +41,8 @@ C01–C06 and W01c are drawn from the Figma wide frames: `figma-export/w_tablet.
 - The experience now opens on S01b (Bitcoin preselected, no "Selected" pill). S01a stays in the list as a reference frame only.
 - Asset carousel (`assetCarousel` in core.js + `initDock` in drawer.js): live drag, fling with momentum, spring snap, tap a tile to bring it to the centre, glides back to Bitcoin. Tiles are centred (icon, name, Soon pill).
 - Post-demo screens added from Figma 3455:1116 (`src/post.js`, lines in `figma-export/b11.txt`): S03d date picker, S04t terms toast, S06f fund-from-balance sheet, S08bf funded gift detail, R06a alt claimed, R06c all lessons. Hooks: S03b/S03c to S03d, S06 balance row to S06f, R03/R05 "View all lessons" to R06c, S04 gets "Preview your gift".
+
+## Dec 17
+- R06c: restored header (logo, menu, back, LESSONS); play-button glow is now a soft disc inside each thumbnail; fixed last-row text overlap.
+- P03c (mobile): gap between value chart and CRYPTO 101 now 64px as in Figma.
+- S03b/S03c: selected lessons use a filled green check, aligned in the circle.

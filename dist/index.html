@@ -1286,7 +1286,7 @@ FIGDATA.R05d=(function(){var c=FIGDATA.R05c,o={};for(var k in c)o[k]=c[k];o.line
 (function(){
  var T=[['What is bitcoin, really?','4:10'],['Why only 21 million exist','3:45'],['Keys, not accounts','5:02'],['How wallets really work','4:20'],['What an exchange does','3:30'],['Staking, without the jargon','5:10']];
 function rows(){var L='B 28 356 334 246 c=#fbf7ee r=24 d=0,10,28,-4,#000000/0.1\nSY 28 356 334 246 24\n',les=state.les||[1,1,1,0,0,0];
-  T.forEach(function(t,i){var y=53*i,on=les[i];L+='B 20 '+(28+y)+' 20 20 r=9999 l='+(on?'#2f6b47':'#8a8077')+'/1.5\n'+(on?'V 24 '+(32+y)+' 12 12 tick #2f6b47\n':'')+'X 48 '+(20+y)+' 168 14 L P5 9 #8a8077 1 0 - | LESSON '+(i+1)+'\nX 48 '+(38+y)+' 190 18 L P6 12 #141210 0 0 - | '+t[0]+'\n'+(i<5?'B 20 '+(64+y)+' 286 1 c=#e4dccb\n':'')+'B 246 '+(16+y)+' 64 36 c=#1a1a1a r=6\nV 265 '+(21+y)+' 26 26 play #ffffff\nX 250 '+(40+y)+' 56 15 R P4 10 #ffffff 0 0 - | '+t[1]+'\nH 0 '+(y+4)+' 246 56 lsel:'+i+'\nH 246 '+(y+16)+' 64 36 lesson:'+(i+1)+'\n'});
+  T.forEach(function(t,i){var y=53*i,on=les[i];L+=(on?'B 20 '+(28+y)+' 20 20 r=9999 c=#2f6b47\nV 22 '+(30+y)+' 16 16 tick #fbf7ee\n':'B 20 '+(28+y)+' 20 20 r=9999 l=#8a8077/1.5\n')+'X 48 '+(20+y)+' 168 14 L P5 9 #8a8077 1 0 - | LESSON '+(i+1)+'\nX 48 '+(38+y)+' 190 18 L P6 12 #141210 0 0 - | '+t[0]+'\n'+(i<5?'B 20 '+(64+y)+' 286 1 c=#e4dccb\n':'')+'B 246 '+(16+y)+' 64 36 c=#1a1a1a r=6\nV 265 '+(21+y)+' 26 26 play #ffffff\nX 250 '+(40+y)+' 56 15 R P4 10 #ffffff 0 0 - | '+t[1]+'\nH 0 '+(y+4)+' 246 56 lsel:'+i+'\nH 246 '+(y+16)+' 64 36 lesson:'+(i+1)+'\n'});
   return L.replace(/^(B|X|V|H) (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)/gm,function(m,k,x,y){if(m.indexOf('B 28 356')===0)return m;return k+' '+(+x+28)+' '+(+y+356)})+'E\n'}
 function common(){return 'X 28 146 334 96 L OB 50 #141210 0 48 - | LEARN &\\nUNLOCK.\nX 28 258 334 42 L P4 14 #141210 0 21 - | Add lessons to the gift. Jamie completes each one before claiming.\nX 28 330 160 15 L P5 10 #141210 1.4 0 - | LESSONS\nX 202 330 160 15 R P5 10 #141210 1.4 0 - o=0.6 | '+((state.les||[1,1,1,0,0,0]).reduce(function(a,b){return a+b},0))+' OF 6 SELECTED\nX 28 610 334 17 L P4 11 #141210 0 17 - o=0.6 | Your dashboard shows each lesson as Jamie completes it.\n'}
  function mkb(){return {title:'SEND A GIFT',acts:{'Continue to review':'next','Set a claim date':'goid:S03d'},hits:[[197,688,163,44,'goid:S03d']],lines:'# S03b h=918\nhdr STEP 03 / 04\nP 28\nP 116\nP 204\nP 292 o\n'+common()+rows()+'X 28 660 160 15 L P5 10 #141210 1.4 0 - | CLAIM DATE\nX 202 660 160 15 R P5 10 #141210 1.4 0 - o=0.6 | OPTIONAL\nB 28 688 334 44 c=#efe9dc r=22\nB 30 690 165 40 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1\nX 30 699 165 20 C P6 13 #141210 0 0 - | Open right away\nX 197 699 163 20 C P6 13 #62594f 0 0 - | Set a claim date\nB 28 790 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1\nX 28 807 334 24 C P6 16 #fbf7ee 0 0 - | Continue to review'}}
@@ -1312,7 +1312,7 @@ function common(){return 'X 28 146 334 96 L OB 50 #141210 0 48 - | LEARN &\\nUNL
    if(v==='b')L+='X 50 '+(y+214)+' 286 15 L P5 9 #6e6459 1.2 0 - | AND AFTER 3 SHORT LESSONS\nB 50 '+(y+238)+' 94 6 c=#efe9dc r=3\nB 150 '+(y+238)+' 94 6 c=#efe9dc r=3\nB 250 '+(y+238)+' 94 6 c=#efe9dc r=3\nX 50 '+(y+256)+' 286 18 L P4 12 #6e6459 0 0 - | 0 of 3 done. Chip picked these for you.\n';
    eb=y+ch+64}
   else if(les){L+='B 28 '+y+' 334 150 c=#fbf7ee r=26 d=0,6,16,-2,#000000/0.1\nX 50 '+(y+22)+' 150 15 L P5 10 #6e6459 1.4 0 - | WHEN IT UNLOCKS\nX 50 '+(y+42)+' 280 27 L P6 18 #141210 0 0 - | After 3 short lessons\nB 50 '+(y+86)+' 94 6 c=#efe9dc r=3\nB 150 '+(y+86)+' 94 6 c=#efe9dc r=3\nB 250 '+(y+86)+' 94 6 c=#efe9dc r=3\nX 50 '+(y+106)+' 290 18 L P4 12 #6e6459 0 0 - | 0 of 3 done. Chip picked these for you.\n';eb=y+214}
-  else eb=y+(claim?348:316)-(claim?0:0);
+  else eb=y+48;
   var cy,hdr;
   if(les){L+='X 28 '+eb+' 150 15 L P5 10 #141210 1.4 0 - | LEARN & UNLOCK\nX 28 '+(eb+22)+' 334 148 L OB 40 #141210 0 37 - | THREE SHORT\\nLESSONS\\nBEFORE YOUR GIFT\\nUNLOCKS.\nX 28 '+(eb+182)+' 334 40 L P4 14 #141210 0 0 - | Each takes a few minutes. Finish all three and you\'re ready to claim it, spend it or pass it on.\n';cy=eb+246}
   else{L+='X 28 '+eb+' 120 15 L P5 10 #141210 1.4 0 - | CRYPTO 101\nX 28 '+(eb+22)+' 334 74 L OB 40 #141210 0 37 - | BUILD YOUR\\nKNOWLEDGE.\nX 28 '+(eb+108)+' 334 40 L P4 14 #141210 0 0 - | From how Bitcoin works to what you can do with yours. Short lessons, watch any, anytime.\n';cy=eb+172}
@@ -1991,7 +1991,7 @@ X 28 183 334 40 L P4 14 #141210 0 20.3 - | Short videos about how bitcoin works.
 X 28 251 334 18 L P5 12 #141210 1.1 0 - | IN YOUR GIFT
 B 28 281 334 104 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
 B 40 293 116 80 c=#141210 r=16
-B 18 253 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 62 297 72 72 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
 B 81 316 34 34 c=#ffd000 r=9999
 V 89 323 20 20 play #141210
 X 126 349 24 18 L P4 12 #fbf7ee 0 0 - | 4:10
@@ -2000,7 +2000,7 @@ X 168 313 182 15 L P4 11 #62594f 0 15.4 - | Rob Wolff · Digital Asset News
 X 168 330 182 17 L P5 11 #2f6b47 1 0 - | DONE
 B 28 397 334 104 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
 B 40 409 116 80 c=#141210 r=16
-B 18 369 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 62 413 72 72 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
 B 81 432 34 34 c=#ffd000 r=9999
 V 89 439 20 20 play #141210
 X 126 465 24 18 L P4 12 #fbf7ee 0 0 - | 3:45
@@ -2009,7 +2009,7 @@ X 168 429 182 15 L P4 11 #62594f 0 15.4 - | Rob Wolff · Digital Asset News
 X 168 446 182 17 L P5 11 #2f6b47 1 0 - | DONE
 B 28 513 334 104 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
 B 40 525 116 80 c=#141210 r=16
-B 18 485 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 62 529 72 72 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
 B 81 548 34 34 c=#ffd000 r=9999
 V 89 555 20 20 play #141210
 X 126 581 24 18 L P4 12 #fbf7ee 0 0 - | 5:02
@@ -2019,7 +2019,7 @@ X 168 562 182 17 L P5 11 #2f6b47 1 0 - | DONE
 X 28 647 334 18 L P5 12 #141210 1.1 0 - | MORE LESSONS
 B 28 677 334 104 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
 B 40 689 116 80 c=#141210 r=16
-B 18 649 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 62 693 72 72 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
 B 81 712 34 34 c=#ffd000 r=9999
 V 89 719 20 20 play #141210
 X 126 745 24 18 L P4 12 #fbf7ee 0 0 - | 5:32
@@ -2028,7 +2028,7 @@ X 168 709 182 15 L P4 11 #62594f 0 15.4 - | Rob Wolff · Digital Asset News
 X 168 726 182 17 L P5 11 #62594f 1 0 - | NOT WATCHED
 B 28 793 334 104 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
 B 40 805 116 80 c=#141210 r=16
-B 18 765 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 62 809 72 72 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
 B 81 828 34 34 c=#ffd000 r=9999
 V 89 835 20 20 play #141210
 X 126 861 24 18 L P4 12 #fbf7ee 0 0 - | 6:05
@@ -2037,13 +2037,13 @@ X 168 825 182 15 L P4 11 #62594f 0 15.4 - | Rob Wolff · Digital Asset News
 X 168 842 182 17 L P5 11 #62594f 1 0 - | NOT WATCHED
 B 28 909 334 104 c=#fbf7ee r=20 d=0,6,16,-2,#000000/0.1
 B 40 921 116 80 c=#141210 r=16
-B 18 881 160 160 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
+B 62 925 72 72 g=#ffd100/0.3@0,#ffd100/0@1 r=9999
 B 81 944 34 34 c=#ffd000 r=9999
 V 89 951 20 20 play #141210
 X 126 977 24 18 L P4 12 #fbf7ee 0 0 - | 4:48
 X 168 921 182 36 L P6 14 #141210 0 18.2 - | Staking, without the jargon
-X 168 941 182 15 L P4 11 #62594f 0 15.4 - | Rob Wolff · Digital Asset News
-X 168 958 182 17 L P5 11 #62594f 1 0 - | NOT WATCHED`;
+X 168 961 182 15 L P4 11 #62594f 0 15.4 - | Rob Wolff · Digital Asset News
+X 168 979 182 17 L P5 11 #62594f 1 0 - | NOT WATCHED`;
 FIGGEN['S06f']=`# h=844
 B 0 0 390 844 c=#000000/0.4
 B 0 404 390 440 c=#fbf7ee rr=28,28,0,0
@@ -3489,7 +3489,7 @@ function prevFn(v){return function(){return WIDE?pvWide(v):pvMobile(v)}}
 function prevHero(){if(!WIDE)return {x:0,y:44,w:390,h:540,r:0};var Wp=K>1.27?1280:834,M=Wp===1280?PV_D:PV_T;return {x:M.cx/K-B,y:48/K,w:M.W/K,h:M.hh/K,r:28/K,cw:SW}}
 /* ===== Dec 13: screens from the "Post-demo screens" sections (Figma 3455:1116 mobile). Lines come from figma-export/b11.txt via gen.py. ===== */
 FIGDATA.R06a={nochrome:1,acts:{'Go to your balance':'toW','Re-gift':'toast:Re-gifting opens the Send flow in the real app.','Delete my details':'goid:D02','View all lessons':'goid:R06c'},hits:[[28,2113,334,21,'goid:D02']],lines:'# R06a h=2182'};
-FIGDATA.R06c={nochrome:1,acts:{},hits:[[0,0,130,90,'back'],[28,281,334,104,'lesson:1'],[28,397,334,104,'lesson:2'],[28,513,334,104,'lesson:3'],[28,677,334,104,'lesson:1'],[28,793,334,104,'lesson:2'],[28,909,334,104,'lesson:3']],lines:'# R06c h=1061'};
+FIGDATA.R06c={title:'LESSONS',acts:{},hits:[[0,0,130,90,'back'],[28,281,334,104,'lesson:1'],[28,397,334,104,'lesson:2'],[28,513,334,104,'lesson:3'],[28,677,334,104,'lesson:1'],[28,793,334,104,'lesson:2'],[28,909,334,104,'lesson:3']],lines:'# R06c h=1061\nhdr '};
 FIGDATA.S06f={nochrome:1,acts:{},hits:[[24,722,342,56,'goid:S07'],[24,785,342,30,'goid:S06']],lines:'# S06f h=844'};
 FIGDATA.S08bf={title:'SENT GIFT',acts:{'Send through Gifty':'goid:S07','Preview your gift':'goid:P03a','Delete my details':'goid:D01','Copy link':'copy','Take back extra funds':'toast:Taking back extra funds opens in the real app.'},lines:'# S08bf h=1081\nhdr'};
 FIGDATA.S04t={nochrome:1,acts:{'Send this gift myself':'goid:S05'},hits:[[28,710,330,22,'goid:S04'],[28,752,334,56,'toast:You must agree to Gifty’s Terms of service and Privacy policy to continue'],[119,658,153,36,'goid:P03a']],lines:'# S04t h=986'};
@@ -3501,7 +3501,7 @@ function postReg(){
   put('send','S06',{id:'S06f',name:'Fund from Your Balance · confirm sheet',fn:function(){var b=S06X(0),sh=figScreen('S06f')();return {h:844,html:b.html+sh.html}},group:SEND,node:'3455:1215'});
   put('send','S08b',{id:'S08bf',name:'Sent gift detail · funded, not shared yet',fn:figScreen('S08bf'),group:SEND,node:'3455:1302'});
   put('recv','R06',{id:'R06a',mode:'hero',name:'Claimed · ALT · note + lessons received',fn:figScreen('R06a'),nochrome:1,group:BAL,node:'3455:1117'});
-  put('recv','R06a',{id:'R06c',name:'All lessons list · from View all lessons',fn:figScreen('R06c'),nochrome:1,group:BAL,node:'3465:1300'});
+  put('recv','R06a',{id:'R06c',name:'All lessons list · from View all lessons',fn:figScreen('R06c'),group:BAL,node:'3465:1300'});
 }
 
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
