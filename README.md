@@ -46,3 +46,4 @@ C01–C06 and W01c are drawn from the Figma wide frames: `figma-export/w_tablet.
 - R06c: restored header (logo, menu, back, LESSONS); play-button glow is now a soft disc inside each thumbnail; fixed last-row text overlap.
 - P03c (mobile): gap between value chart and CRYPTO 101 now 64px as in Figma.
 - S03b/S03c: selected lessons use a filled green check, aligned in the circle.
+- Removed S01a from the prototype (it duplicated S01b and caused a Continue loop S01b→S01a→S01b); S01b now continues to S02. Folded in the in-page edits (empty amount until chosen, Bitcoin tile re-centred).

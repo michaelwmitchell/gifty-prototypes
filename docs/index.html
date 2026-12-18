@@ -274,7 +274,7 @@ window.GIFTY_PROTOTYPES={"commentsUrl": "https://script.google.com/macros/s/AKfy
   /* ---------- screens (Figma frames S01b, S02, S03, S04) ---------- */
   function carCard(x,y,s,bg,sh,inner){return box(x,y,s,s,{bg:bg,r:s*.232,sh:sh,clip:1,in:inner})}
   function s01b(){
-    var chips=[[54,100],[152,250],[250,500]].map(function(c){var on=state.amt===c[1];
+    var chips=[[54,100],[152,250],[250,500]].map(function(c){var on=state.amtSet&&state.amt===c[1];
       return box(c[0],595,86,34,{bg:on?IN:'#efe9dc',r:17,attr:'data-act="amt" data-v="'+c[1]+'"'})+tx(c[0]+43,602,'$'+c[1],{f:6,s:14,c:on?CR:MD,w:86,a:'c',np:1})}).join('');
     var soon=function(x,y,w,h,s){return box(x,y,w,h,{bg:'#e0dbd0',r:h/2,in:tx(w/2,(h-s*1.5)/2,'Soon',{f:5,s:s,c:MU,w:w,a:'c'})})};
     var car=assetCarousel(312,true);
@@ -282,8 +282,8 @@ window.GIFTY_PROTOTYPES={"commentsUrl": "https://script.google.com/macros/s/AKfy
       +tx(28,452,'Other assets coming later · Bitcoin only for now',{s:12,c:MU})+car
       +tx(CW/2,84,'SEND A GIFT',{f:7,s:10,ls:1.4,w:160,a:'c'})+tx(CW-26,84,'STEP 01 / 04',{f:5,s:10,ls:1.4,w:160,a:'r'})
       +box(28,489,(CW-56),150,{bg:CR,r:26,sh:SH1,led:1})+box(54,519,38,38,{in:BTC})
-      +tx(104,514.9,'$'+state.amt,{f:6,s:36,lh:44,w:232})+tx(106,563,AMT[state.amt].btc+' BTC',{s:12,c:MU,w:200})+chips
-      +tx(28,655,'Minimum ≈$51  ·  Maximum ≈$10,373',{s:11,op:.65,w:(CW-56)})+cta(723,'Continue','next')+menu()}}
+      +(state.amtSet?tx(104,514.9,'$'+state.amt,{f:6,s:36,lh:44,w:232})+tx(106,563,AMT[state.amt].btc+' BTC',{s:12,c:MU,w:200}):tx(104,514.9,'$',{f:6,s:36,lh:44})+tx(126,514.9,'Amount',{f:6,s:36,lh:44,c:'#e6dfcb'}))+chips
+      +tx(28,655,'Minimum ≈$51  ·  Maximum ≈$10,373',{s:11,op:.65,w:(CW-56)})+(state.amtSet?cta(723,'Continue','next'):box(28,723,(CW-56),56,{bg:'#c6a200',r:28,attr:'data-act="needamt"'})+tx(CW/2,740,'Choose an amount to continue',{f:6,s:16,c:'#d9c24a',w:(CW-56),a:'c',np:1}))+menu()}}
   function fieldBox(x,y,w,hc,txt,ph,okb){return box(x,y,w,46,{bg:FD,r:14,b:okb?'#3f7d58':null})+'<div class="t" contenteditable="true" spellcheck="false" style="left:'+(x+16)+'px;top:'+(y+11)+'px;width:'+(w-26)+'px;font-size:16px;color:'+IN+';white-space:nowrap;overflow:hidden">'+txt+'</div>'}
   function s02(){
     return {h:1024,html:logo()+prog(2)+head('WHO IS THE','LUCKY<br>PERSON?',50,(CW-60))+tx(28,304,"They don't need a Bitcoin app, just an email.",{s:14,w:(CW-60),wrap:1})+hrow(2)+strip(360)
@@ -442,9 +442,9 @@ window.GIFTY_PROTOTYPES={"commentsUrl": "https://script.google.com/macros/s/AKfy
   var DKBIG='0 8px 20px -3px rgba(0,0,0,.14)',DKSM='0 5px 14px -2px rgba(0,0,0,.1)';
   function dkCard(a,selected,i,c){
     var btc=a.k==='btc',att=btc?(selected?'':'data-act="pick" data-n="Bitcoin"'):'data-act="soon" data-n="'+a.n+'"';
-    var big=btc&&selected?box(0,0,124,124,{bg:IN,r:28.8,clip:1,in:box(39.9,18.8,44.3,44.3,{in:BTC})+tx(0,66.4,'Bitcoin',{f:6,s:16.6,c:CR,w:124,a:'c'})})
+    var big=btc&&selected?box(0,0,124,124,{bg:IN,r:28.8,clip:1,in:box(39.9,25.7,44.3,44.3,{in:BTC})+tx(0,73.3,'Bitcoin',{f:6,s:16.6,c:CR,w:124,a:'c'})})
       :box(0,0,124,124,{bg:CR,r:28.8,sh:DKBIG,clip:1,in:aIcon(a.k,1,39.7)+tx(0,66.4,a.n,{f:6,s:16.6,c:IN,w:124,a:'c'})+(btc?'':soonPill(25.5,92,73,22,10)),attr:att});
-    var sm=box(14,14,96,96,{bg:selected&&btc?IN:CR,r:22.3,sh:DKSM,clip:1,in:(btc&&selected?box(25.7,11.1,44.6,44.6,{in:BTC})+tx(0,57.4,'Bitcoin',{f:6,s:11.1,c:CR,w:96,a:'c'}):aIcon(a.k,1,25.7)+tx(0,57.4,a.n,{f:6,s:11.1,c:MD,w:96,a:'c'})+(btc?'':soonPill(22,73.7,52,19,7.7))),attr:att});
+    var sm=box(14,14,96,96,{bg:selected&&btc?IN:CR,r:22.3,sh:DKSM,clip:1,in:(btc&&selected?box(25.7,16.5,44.6,44.6,{in:BTC})+tx(0,62.8,'Bitcoin',{f:6,s:11.1,c:CR,w:96,a:'c'}):aIcon(a.k,1,25.7)+tx(0,57.4,a.n,{f:6,s:11.1,c:MD,w:96,a:'c'})+(btc?'':soonPill(22,73.7,52,19,7.7))),attr:att});
     return '<div class="dk2" data-i="'+i+'" data-c="'+c+'" style="left:0;top:0;width:124px;height:124px;will-change:transform"><div class="vb" style="left:0;top:0;width:124px;height:124px">'+big+'</div><div class="vs" style="left:0;top:0;width:124px;height:124px">'+sm+'</div></div>'}
   function assetCarousel(y,selected){
     var out='',i,c,m=WIDE?fadeMask(FADE):'';
@@ -3507,8 +3507,7 @@ function postReg(){
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)',CORP='Corporate gifting · concept, outside MVP (switch in drawer)';
   var REG={send:[
-    {id:'S01b',name:'START · How much Bitcoin? · Bitcoin preselected',fn:s01b,group:SEND,node:'1646:345'},
-    {id:'S01a',name:'Choose your gift · reference only (not the entry)',fn:s01a,group:SEND,node:'1646:817',next:'S01b'},
+    {id:'S01b',name:'START · How much Bitcoin? · Bitcoin preselected',fn:s01b,group:SEND,node:'1646:345',next:'S02'},
     {id:'S02',name:'Who is the lucky person?',fn:s02,group:SEND,node:'1646:426',next:'S02c'},
     {id:'S02b',name:'That address cannot open a gift',fn:figScreen('S02b'),group:SEND,node:'1646:467'},
     {id:'S02c',name:'Confirm this address',fn:figScreen('S02c'),next:'S03',group:SEND,node:'1646:507'},
@@ -3666,7 +3665,7 @@ function postReg(){
   function go(flow,id,push){if(push)hist.push({flow:state.flow,id:state.id});state.flow=flow;state.id=id;render();if(!isNarrow())window.scrollTo(0,0);if(cpop&&!cpop.hidden)setTarget()}
   function goNext(){var ent=curEnt(),t=ent.next||nextBuilt();if(t)go(state.flow,t,1);else toast('That is the last screen in this flow.')}
   function goBack(){var p=hist.pop();if(p)go(p.flow,p.id,0);else{var L=REG[state.flow],i=L.indexOf(curEnt()),j;for(j=i-1;j>=0;j--)if(L[j].fn){go(state.flow,L[j].id,0);return}}}
-  function restart(){state.amt=100;state.occ='because';state.occName='Just because';hist=[];var f=REG[state.flow].filter(function(e){return e.fn})[0];go(state.flow,f.id,0)}
+  function restart(){state.amt=100;state.amtSet=0;state.occ='because';state.occName='Just because';hist=[];var f=REG[state.flow].filter(function(e){return e.fn})[0];go(state.flow,f.id,0)}
   scr.addEventListener('click',function(e){var a=e.target.closest('[data-act]');if(!a)return;var k=a.dataset.act;
     if(k==='next')goNext();
     else if(k==='back')goBack();
@@ -3674,7 +3673,7 @@ function postReg(){
     else if(k==='pick'){state.dock=0;state.id='S01b';render()}
     else if(k==='soon')toast((a.dataset.n||'That asset')+' is coming soon. Bitcoin only for now.');
     else if(k==='need')toast('Choose a gift first.');
-    else if(k==='amt'){state.amt=+a.dataset.v;render()}
+    else if(k==='amt'){state.amt=+a.dataset.v;state.amtSet=1;render()}else if(k==='needamt')toast('Choose an amount first.')
     else if(k==='occ'){state.occName=a.dataset.v;var m={'Just because':'because','Birthday':'birthday','Graduation':'graduation','Wedding':'wedding','Holiday':'holiday','Christmas':'christmas'}[a.dataset.v];state.occ=m;var cs=document.getElementById('cs'),sl=cs?cs.scrollLeft:0;render();var c2=document.getElementById('cs');if(c2){c2.style.scrollBehavior='auto';c2.scrollLeft=sl;c2.getBoundingClientRect();c2.style.scrollBehavior='smooth';var on=c2.querySelector('[data-v="'+a.dataset.v+'"]');if(on){var tgt=on.offsetLeft+on.offsetWidth/2-c2.clientWidth/2+(on.parentNode.offsetLeft||0);c2.scrollLeft=Math.max(0,tgt)}}setOcc(m,true)}
     else if(k==='toast')toast(a.dataset.id||'');
     else if(k==='goid')go(state.flow,a.dataset.id,1);

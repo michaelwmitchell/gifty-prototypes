@@ -34,9 +34,9 @@
   var DKBIG='0 8px 20px -3px rgba(0,0,0,.14)',DKSM='0 5px 14px -2px rgba(0,0,0,.1)';
   function dkCard(a,selected,i,c){
     var btc=a.k==='btc',att=btc?(selected?'':'data-act="pick" data-n="Bitcoin"'):'data-act="soon" data-n="'+a.n+'"';
-    var big=btc&&selected?box(0,0,124,124,{bg:IN,r:28.8,clip:1,in:box(39.9,18.8,44.3,44.3,{in:BTC})+tx(0,66.4,'Bitcoin',{f:6,s:16.6,c:CR,w:124,a:'c'})})
+    var big=btc&&selected?box(0,0,124,124,{bg:IN,r:28.8,clip:1,in:box(39.9,25.7,44.3,44.3,{in:BTC})+tx(0,73.3,'Bitcoin',{f:6,s:16.6,c:CR,w:124,a:'c'})})
       :box(0,0,124,124,{bg:CR,r:28.8,sh:DKBIG,clip:1,in:aIcon(a.k,1,39.7)+tx(0,66.4,a.n,{f:6,s:16.6,c:IN,w:124,a:'c'})+(btc?'':soonPill(25.5,92,73,22,10)),attr:att});
-    var sm=box(14,14,96,96,{bg:selected&&btc?IN:CR,r:22.3,sh:DKSM,clip:1,in:(btc&&selected?box(25.7,11.1,44.6,44.6,{in:BTC})+tx(0,57.4,'Bitcoin',{f:6,s:11.1,c:CR,w:96,a:'c'}):aIcon(a.k,1,25.7)+tx(0,57.4,a.n,{f:6,s:11.1,c:MD,w:96,a:'c'})+(btc?'':soonPill(22,73.7,52,19,7.7))),attr:att});
+    var sm=box(14,14,96,96,{bg:selected&&btc?IN:CR,r:22.3,sh:DKSM,clip:1,in:(btc&&selected?box(25.7,16.5,44.6,44.6,{in:BTC})+tx(0,62.8,'Bitcoin',{f:6,s:11.1,c:CR,w:96,a:'c'}):aIcon(a.k,1,25.7)+tx(0,57.4,a.n,{f:6,s:11.1,c:MD,w:96,a:'c'})+(btc?'':soonPill(22,73.7,52,19,7.7))),attr:att});
     return '<div class="dk2" data-i="'+i+'" data-c="'+c+'" style="left:0;top:0;width:124px;height:124px;will-change:transform"><div class="vb" style="left:0;top:0;width:124px;height:124px">'+big+'</div><div class="vs" style="left:0;top:0;width:124px;height:124px">'+sm+'</div></div>'}
   function assetCarousel(y,selected){
     var out='',i,c,m=WIDE?fadeMask(FADE):'';
@@ -63,8 +63,7 @@
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)',CORP='Corporate gifting · concept, outside MVP (switch in drawer)';
   var REG={send:[
-    {id:'S01b',name:'START · How much Bitcoin? · Bitcoin preselected',fn:s01b,group:SEND,node:'1646:345'},
-    {id:'S01a',name:'Choose your gift · reference only (not the entry)',fn:s01a,group:SEND,node:'1646:817',next:'S01b'},
+    {id:'S01b',name:'START · How much Bitcoin? · Bitcoin preselected',fn:s01b,group:SEND,node:'1646:345',next:'S02'},
     {id:'S02',name:'Who is the lucky person?',fn:s02,group:SEND,node:'1646:426',next:'S02c'},
     {id:'S02b',name:'That address cannot open a gift',fn:figScreen('S02b'),group:SEND,node:'1646:467'},
     {id:'S02c',name:'Confirm this address',fn:figScreen('S02c'),next:'S03',group:SEND,node:'1646:507'},
@@ -222,7 +221,7 @@
   function go(flow,id,push){if(push)hist.push({flow:state.flow,id:state.id});state.flow=flow;state.id=id;render();if(!isNarrow())window.scrollTo(0,0);if(cpop&&!cpop.hidden)setTarget()}
   function goNext(){var ent=curEnt(),t=ent.next||nextBuilt();if(t)go(state.flow,t,1);else toast('That is the last screen in this flow.')}
   function goBack(){var p=hist.pop();if(p)go(p.flow,p.id,0);else{var L=REG[state.flow],i=L.indexOf(curEnt()),j;for(j=i-1;j>=0;j--)if(L[j].fn){go(state.flow,L[j].id,0);return}}}
-  function restart(){state.amt=100;state.occ='because';state.occName='Just because';hist=[];var f=REG[state.flow].filter(function(e){return e.fn})[0];go(state.flow,f.id,0)}
+  function restart(){state.amt=100;state.amtSet=0;state.occ='because';state.occName='Just because';hist=[];var f=REG[state.flow].filter(function(e){return e.fn})[0];go(state.flow,f.id,0)}
   scr.addEventListener('click',function(e){var a=e.target.closest('[data-act]');if(!a)return;var k=a.dataset.act;
     if(k==='next')goNext();
     else if(k==='back')goBack();
@@ -230,7 +229,7 @@
     else if(k==='pick'){state.dock=0;state.id='S01b';render()}
     else if(k==='soon')toast((a.dataset.n||'That asset')+' is coming soon. Bitcoin only for now.');
     else if(k==='need')toast('Choose a gift first.');
-    else if(k==='amt'){state.amt=+a.dataset.v;render()}
+    else if(k==='amt'){state.amt=+a.dataset.v;state.amtSet=1;render()}else if(k==='needamt')toast('Choose an amount first.')
     else if(k==='occ'){state.occName=a.dataset.v;var m={'Just because':'because','Birthday':'birthday','Graduation':'graduation','Wedding':'wedding','Holiday':'holiday','Christmas':'christmas'}[a.dataset.v];state.occ=m;var cs=document.getElementById('cs'),sl=cs?cs.scrollLeft:0;render();var c2=document.getElementById('cs');if(c2){c2.style.scrollBehavior='auto';c2.scrollLeft=sl;c2.getBoundingClientRect();c2.style.scrollBehavior='smooth';var on=c2.querySelector('[data-v="'+a.dataset.v+'"]');if(on){var tgt=on.offsetLeft+on.offsetWidth/2-c2.clientWidth/2+(on.parentNode.offsetLeft||0);c2.scrollLeft=Math.max(0,tgt)}}setOcc(m,true)}
     else if(k==='toast')toast(a.dataset.id||'');
     else if(k==='goid')go(state.flow,a.dataset.id,1);
