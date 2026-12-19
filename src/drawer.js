@@ -9,7 +9,7 @@
   if(narrowMq&&narrowMq.addEventListener)narrowMq.addEventListener('change',function(){setDrawer(!isNarrow());render()});
   document.addEventListener('visibilitychange',function(){hidden=document.hidden});
   window.addEventListener('resize',fit);
-  (function(){var m=/^#(send|recv|menu)\/(\w+)/.exec(location.hash||'');if(m&&findEnt(m[1],m[2])){state.flow=m[1];state.id=m[2]}else{state.flow='send';state.id='S01b'}})();
+  (function(){var m=/^#(send|recv|menu|exp)\/(\w+)/.exec(location.hash||'');if(m&&findEnt(m[1],m[2])){state.flow=m[1];state.id=m[2]}else{state.flow='send';state.id='S01b'}})();
   setDrawer(!isNarrow());
 
   /* comments: saved on this device, and posted to a Google Sheet when GIFTY_PROTOTYPES.commentsUrl is set (see apps-script/) */

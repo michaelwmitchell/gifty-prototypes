@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1e1e22">
-<title>Gifty prototypes</title>
+<title>Gifty prototypes · Send + Receive</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=JetBrains+Mono:wght@500&family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 :root{--page:#1e1e22;--rail:#2a2a30;--ink:#f4f4f6;--muted:#a6a6b0;--line:#3a3a42;--accent:#ffd000;--accent-ink:#141210;--font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;--dw:360px;color-scheme:dark}
@@ -149,13 +149,13 @@ body.dock main{margin-left:var(--dw)}
     <h1 id="dtitle">Gifty MVP · send + receive</h1>
     <div class="grp" id="bpg"><span class="lbl" id="bp-l">Preview size</span><div class="seg" id="bps" role="group" aria-labelledby="bp-l"><button data-bp="mobile" aria-pressed="true">Mobile</button><button data-bp="tablet" aria-pressed="false">Tablet</button><button data-bp="desktop" aria-pressed="false">Desktop</button></div></div>
     <div class="tabs" role="tablist" aria-label="Drawer">
-      <button role="tab" id="t-list" aria-selected="true" aria-controls="p-list">Screen list</button>
-      <button role="tab" id="t-anim" aria-selected="false" aria-controls="p-anim">Animation controls</button>
+      <button role="tab" id="t-list" aria-selected="true" aria-controls="p-list">Screens</button>
+      <button role="tab" id="t-anim" aria-selected="false" aria-controls="p-anim">Features</button>
     </div>
   </div>
   <section class="panel" id="p-list" role="tabpanel" aria-labelledby="t-list">
     <p class="hint">Click through the screen, or jump to any frame. Choices you make while sending carry into the recipient's screens. Screens tagged <b>capture</b> are still Figma pictures with tap areas, and <b>to build</b> are not in the prototype yet.</p>
-    <div class="grp"><span class="lbl" id="fl-l">Flow</span><div class="seg" id="flows" role="group" aria-labelledby="fl-l"><button data-f="send" aria-pressed="true">Send</button><button data-f="recv" aria-pressed="false">Receive</button><button data-f="menu" aria-pressed="false">Menu</button></div></div>
+    <div class="grp"><span class="lbl" id="fl-l">Flow</span><div class="seg" id="flows" role="group" aria-labelledby="fl-l"><button data-f="send" aria-pressed="true">Send</button><button data-f="recv" aria-pressed="false">Receive</button><button data-f="menu" aria-pressed="false">Menu</button><button data-f="exp" aria-pressed="false">Experiments</button></div></div>
     <div class="seg"><button class="pill dark" id="restart">Restart</button><button class="pill" id="ffwd" hidden>Fast-forward to claim date</button></div>
     <div id="list"></div>
   </section>

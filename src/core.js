@@ -57,7 +57,7 @@
       +box(28,723,(CW-56),56,{bg:'#c6a200',r:28,attr:'data-act="need"'})+tx(CW/2,740,'Choose a gift to continue',{f:6,s:16,c:'#d9c24a',w:(CW-56),a:'c',np:1})+menu()}}
   function ph(ent){return function(){return {h:844,html:logo()+menu()
       +'<div class="hl" style="left:28px;top:130px;font-size:56px;line-height:56px;width:334px">'+ent.id+'</div>'+tx(28,200,ent.name,{f:6,s:16,w:334,wrap:1,lh:22})
-      +box(28,286,334,150,{bg:CR,r:24,sh:SH1,in:tx(24,24,'This screen isn’t in the prototype yet. Use the screen list to jump to one that is, or keep going.',{s:13,c:MD,w:286,wrap:1,lh:20})})+cta(716,'Next screen','next')}}}
+      +box(28,286,334,150,{bg:CR,r:24,sh:SH1,in:tx(24,24,'This screen isn’t in the prototype yet. Use the Screens tab to jump to one that is, or keep going.',{s:13,c:MD,w:286,wrap:1,lh:20})})+cta(716,'Next screen','next')}}}
 /*__MENU__*/
 /*__FIG__*/
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
@@ -160,7 +160,7 @@
     {id:'M04n',name:'Report an issue',fn:m04,group:MENU,node:'2504:821',next:'M04b'},{id:'M04b',name:'Report sent',fn:m04b,group:MENU,node:'2504:889',next:'R08'},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'2504:933',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:'2504:915'},{id:'M05b',name:'Signed out',fn:m05b,group:MENU,node:'3349:1123',next:'M05'}];
   REG.recv.forEach(function(e){if(e.id==='W01')e.fn=figScreen('W01')});
   REG.send.concat(REG.recv,REG.menu).forEach(function(e){if(!e.fn)e.tag='to build'});
-  postReg();
+  postReg();REG.exp=[];expReg();
   /* ---- per-occasion copy: note text follows Behrad's backend examples (Figma 3267:41164); Holiday + Christmas lines are placeholders, not in Figma ---- */
   var OCCD={because:{eb:'JUST BECAUSE',h:'THINKING\\nOF YOU,\\nJAMIE!',pill:'JUST BECAUSE',noun:'',note:'Thinking of you, Jamie. Hope this one kicks off something big.'},
    birthday:{eb:'FOR YOUR BIRTHDAY',h:'HAPPY\\nBIRTHDAY,\\nJAMIE!',pill:'HAPPY BIRTHDAY!',noun:'birthday ',note:'Happy birthday, Jamie! Hope this one kicks off something big.'},
@@ -204,10 +204,10 @@
   function syncUI(){
     [].forEach.call(document.querySelectorAll('#flows button'),function(b){b.setAttribute('aria-pressed',b.dataset.f===state.flow)});
     [].forEach.call(document.querySelectorAll('#bps button'),function(b){b.setAttribute('aria-pressed',b.dataset.bp===state.bp)});
-    document.getElementById('bpg').style.display=isNarrow()?'none':'';
+    document.getElementById('bpg').style.display=(isNarrow()||state.flow==='exp')?'none':'';
     document.getElementById('cfl').textContent='Comment · '+state.id;
     buildList()}
-  function render(){applyBP();if(menuOpen)setMenu(false);ledges=[];var ent=curEnt(),s=(ent.fn||ph(ent))();H=s.h;mode=ent.mode||'';HR=ent.hero?ent.hero():null;CVW=HR&&HR.cw?HR.cw:390;CH=mode==='hero'?(HR?HR.y+HR.h:540):H;
+  function render(){var _e=curEnt();if(_e&&_e.bp){if(!state._bp0)state._bp0=state.bp;if(!isNarrow())state.bp=_e.bp}else if(state._bp0){state.bp=state._bp0;state._bp0=null}applyBP();if(menuOpen)setMenu(false);ledges=[];var ent=curEnt(),s=(ent.fn||ph(ent))();H=s.h;mode=ent.mode||'';HR=ent.hero?ent.hero():null;CVW=HR&&HR.cw?HR.cw:390;CH=mode==='hero'?(HR?HR.y+HR.h:540):H;
   var ACTW=/^(copy|edit|change|delete|resend|skip|later|choose|view|send|continue|open|share|done|cancel|add|set up|text|whatsapp|email|more|paste|scan|max|claim|re-gift|spend|stake|plan|learn|watch|try|stop|report|sign|get|see|yes|use|pay|top up|deposit|withdraw|review|mark|next|\d+[hdmy]\b|24h|7d|1m|1y|5y|opened|sealed|claimed|expired|needs action|all\b|sent|received|self sent|continue lessons)/i,ACTX=/^(send a gift|deposit|withdraw\.|back|learn & unlock|fund this gift|sent gift|gift states|bitcoin\.|your balance|mark as completed|deposit bitcoin|deposit fees|deposit address|sent · \d|opened sep|claimed sep|claimed aug|claimed\b.*\d)$/i;
   function deadFix(){var scr=document.querySelector('.scr');if(!scr)return;scr.querySelectorAll('div').forEach(function(d){if(d.childElementCount||d.closest('[data-act]'))return;var t=(d.textContent||'').trim();if(!t||t.length>34||ACTX.test(t))return;var fs=parseFloat(getComputedStyle(d).fontSize)||0;if(fs>=30)return;var ul=getComputedStyle(d).textDecorationLine==='underline';if(!ACTW.test(t)&&!ul)return;d.setAttribute('data-act','toast');d.setAttribute('data-id',(t.length>24?t.slice(0,22)+'…':t)+' isn’t wired up in this prototype yet.')})}
   var __r0=render;render=function(){__r0();deadFix()};
@@ -222,6 +222,8 @@
   function goNext(){var ent=curEnt(),t=ent.next||nextBuilt();if(t)go(state.flow,t,1);else toast('That is the last screen in this flow.')}
   function goBack(){var p=hist.pop();if(p)go(p.flow,p.id,0);else{var L=REG[state.flow],i=L.indexOf(curEnt()),j;for(j=i-1;j>=0;j--)if(L[j].fn){go(state.flow,L[j].id,0);return}}}
   function restart(){state.amt=100;state.amtSet=0;state.occ='because';state.occName='Just because';hist=[];var f=REG[state.flow].filter(function(e){return e.fn})[0];go(state.flow,f.id,0)}
+  scr.addEventListener('keydown',function(e){if(e.target.id==='amtin'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+  scr.addEventListener('input',function(e){var el=e.target;if(!el||el.id!=='amtin')return;var d=(el.textContent||'').replace(/\D/g,'').slice(0,5),v=parseInt(d,10)||0;state.amtSet=v>0?1:0;state.amt=v>0?v:100;render();var n=document.getElementById('amtin');if(n){n.focus();var r=document.createRange();r.selectNodeContents(n);r.collapse(false);var s=getSelection();s.removeAllRanges();s.addRange(r)}});
   scr.addEventListener('click',function(e){var a=e.target.closest('[data-act]');if(!a)return;var k=a.dataset.act;
     if(k==='next')goNext();
     else if(k==='back')goBack();

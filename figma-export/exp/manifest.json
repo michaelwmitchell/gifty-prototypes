@@ -1,0 +1,182 @@
+[
+ {
+  "id": "YGc1",
+  "node": "3477:66777",
+  "name": "Current · Sent · Mobile",
+  "group": "Your gifts · Current (Figma)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3477-66777.png"
+ },
+ {
+  "id": "YGc2",
+  "node": "3477:66867",
+  "name": "Current · Sent · Tablet",
+  "group": "Your gifts · Current (Figma)",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3477-66867.png"
+ },
+ {
+  "id": "YGc3",
+  "node": "3477:66958",
+  "name": "Current · Sent · Desktop",
+  "group": "Your gifts · Current (Figma)",
+  "bp": "desktop",
+  "board": 0,
+  "file": "3477-66958.png"
+ },
+ {
+  "id": "YGk1",
+  "node": "3585:34514",
+  "name": "Four directions: A ledger, B needs-you-first, C journeys, D shelf",
+  "group": "Your gifts · Claude first directions (A–D, Options 1–3)",
+  "bp": "desktop",
+  "board": 1,
+  "file": "3585-34514.png"
+ },
+ {
+  "id": "YGk2",
+  "node": "3585:34518",
+  "name": "Option 1 · Ledger rows tinted by status (M · T · D)",
+  "group": "Your gifts · Claude first directions (A–D, Options 1–3)",
+  "bp": "desktop",
+  "board": 1,
+  "file": "3585-34518.png"
+ },
+ {
+  "id": "YGk3",
+  "node": "3585:34521",
+  "name": "Option 2 · Status cards on yellow (M · T · D)",
+  "group": "Your gifts · Claude first directions (A–D, Options 1–3)",
+  "bp": "desktop",
+  "board": 1,
+  "file": "3585-34521.png"
+ },
+ {
+  "id": "YGk4",
+  "node": "3585:34524",
+  "name": "Received tab · same treatment vs simpler",
+  "group": "Your gifts · Claude first directions (A–D, Options 1–3)",
+  "bp": "desktop",
+  "board": 1,
+  "file": "3585-34524.png"
+ },
+ {
+  "id": "YGk5",
+  "node": "3585:34527",
+  "name": "Option 3 · Status chip carousel + tinted rows (M · T · D)",
+  "group": "Your gifts · Claude first directions (A–D, Options 1–3)",
+  "bp": "desktop",
+  "board": 1,
+  "file": "3585-34527.png"
+ },
+ {
+  "id": "YGg1",
+  "node": "3587:1823",
+  "name": "A · Gift ledger · Mobile",
+  "group": "Your gifts · ChatGPT design explorations",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3587-1823.png"
+ },
+ {
+  "id": "YGg2",
+  "node": "3587:1906",
+  "name": "B · Gift inbox · Mobile",
+  "group": "Your gifts · ChatGPT design explorations",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3587-1906.png"
+ },
+ {
+  "id": "YGg3",
+  "node": "3587:1989",
+  "name": "C · Gift tracker · Mobile",
+  "group": "Your gifts · ChatGPT design explorations",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3587-1989.png"
+ },
+ {
+  "id": "YGg4",
+  "node": "3587:2049",
+  "name": "A · Gift ledger · Tablet",
+  "group": "Your gifts · ChatGPT design explorations",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3587-2049.png"
+ },
+ {
+  "id": "YGg5",
+  "node": "3587:2132",
+  "name": "A · Received · Mobile",
+  "group": "Your gifts · ChatGPT design explorations",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3587-2132.png"
+ },
+ {
+  "id": "YGg6",
+  "node": "3587:2196",
+  "name": "A · Gift ledger · Desktop",
+  "group": "Your gifts · ChatGPT design explorations",
+  "bp": "desktop",
+  "board": 0,
+  "file": "3587-2196.png"
+ },
+ {
+  "id": "YGg7",
+  "node": "3587:2282",
+  "name": "All 11 additional states (board)",
+  "group": "Your gifts · ChatGPT design explorations",
+  "bp": "desktop",
+  "board": 1,
+  "file": "3587-2282.png"
+ },
+ {
+  "id": "YGf1",
+  "node": "3594:1751",
+  "name": "A · Status in the corner · Mobile",
+  "group": "Your gifts · Filters and cards (ChatGPT)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3594-1751.png"
+ },
+ {
+  "id": "YGf2",
+  "node": "3594:1836",
+  "name": "B · Amount first · Mobile",
+  "group": "Your gifts · Filters and cards (ChatGPT)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3594-1836.png"
+ },
+ {
+  "id": "YGf3",
+  "node": "3594:1916",
+  "name": "C · Card footer · Mobile",
+  "group": "Your gifts · Filters and cards (ChatGPT)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3594-1916.png"
+ },
+ {
+  "id": "YGf4",
+  "node": "3594:2006",
+  "name": "C · Received · Mobile",
+  "group": "Your gifts · Filters and cards (ChatGPT)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3594-2006.png"
+ },
+ {
+  "id": "YGf5",
+  "node": "3594:2085",
+  "name": "C · Desktop · all 15 gift states",
+  "group": "Your gifts · Filters and cards (ChatGPT)",
+  "bp": "desktop",
+  "board": 0,
+  "file": "3594-2085.png"
+ }
+]

@@ -47,3 +47,7 @@ C01–C06 and W01c are drawn from the Figma wide frames: `figma-export/w_tablet.
 - P03c (mobile): gap between value chart and CRYPTO 101 now 64px as in Figma.
 - S03b/S03c: selected lessons use a filled green check, aligned in the circle.
 - Removed S01a from the prototype (it duplicated S01b and caused a Continue loop S01b→S01a→S01b); S01b now continues to S02. Folded in the in-page edits (empty amount until chosen, Bitcoin tile re-centred).
+
+## Dec 19
+- Drawer tabs renamed: **Screens** and **Features**.
+- New **Experiments** flow (Figma frames as images, zoomable, commentable). See `docs/EXPERIMENTS.md`; data via `tools/exp.py` → `src/exp.js`.

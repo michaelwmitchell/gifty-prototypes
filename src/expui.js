@@ -1,0 +1,9 @@
+  /* ================= Experiments flow: Figma frames exported as images (see tools/exp.py, docs/EXPERIMENTS.md) ================= */
+  function expScreen(x){var nat=x.bp==='mobile'?390:(x.bp==='tablet'?834:1280),w=Math.min(SW,SW*x.w/nat);if(SW<=400)w=SW;var h=Math.round(x.h*w/x.w),l=Math.round((SW-w)/2)-B;
+    return {h:h,html:'<div style="position:absolute;left:'+(-B)+'px;top:0;width:'+SW+'px;height:'+h+'px;background:'+x.bg+'"></div><img class="xz" alt="'+x.name.replace(/"/g,'')+'" src="'+x.src+'" draggable="false" style="position:absolute;left:'+l+'px;top:0;width:'+w+'px;height:'+h+'px;display:block;cursor:zoom-in">'}}
+  function expReg(){REG.exp=EXPDATA.map(function(x){return {id:x.id,name:x.name,group:x.group,node:x.node,bp:x.bp,nochrome:1,exp:x,fn:function(){return expScreen(x)}}})}
+  document.addEventListener('click',function(e){var i=e.target.closest&&e.target.closest('img.xz');if(!i)return;e.stopPropagation();e.preventDefault();
+    var o=document.createElement('div');o.id='xzov';o.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:rgba(20,18,16,.92);overflow:auto;cursor:zoom-out;-webkit-overflow-scrolling:touch';
+    o.innerHTML='<div style="position:sticky;top:0;height:0;text-align:right;z-index:2"><span style="display:inline-block;margin:12px;padding:8px 14px;border-radius:20px;background:#fff;color:#141210;font:600 13px Poppins,system-ui,sans-serif">Close · Esc</span></div><img src="'+i.src+'" alt="" style="display:block;margin:0 auto;max-width:none;width:'+i.naturalWidth+'px">';
+    function close(){o.remove();document.removeEventListener('keydown',k)}function k(ev){if(ev.key==='Escape'){ev.stopPropagation();close()}}
+    o.addEventListener('click',close);document.addEventListener('keydown',k);document.body.appendChild(o)},true);
