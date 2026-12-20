@@ -178,5 +178,248 @@
   "bp": "desktop",
   "board": 0,
   "file": "3594-2085.png"
+ },
+ {
+  "id": "YOs1",
+  "node": "3572:1713",
+  "name": "Occasion selector · A · two rows of three · Tablet",
+  "group": "Occasion selector and preview header",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3572-1713.png"
+ },
+ {
+  "id": "YOs2",
+  "node": "3572:1761",
+  "name": "Occasion selector · B · one row, fades at edges · Tablet",
+  "group": "Occasion selector and preview header",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3572-1761.png"
+ },
+ {
+  "id": "YOs3",
+  "node": "3572:1812",
+  "name": "Occasion selector · A · two rows of three · Desktop",
+  "group": "Occasion selector and preview header",
+  "bp": "desktop",
+  "board": 0,
+  "file": "3572-1812.png"
+ },
+ {
+  "id": "YOs4",
+  "node": "3572:1860",
+  "name": "Occasion selector · B · one row, fades at edges · Desktop",
+  "group": "Occasion selector and preview header",
+  "bp": "desktop",
+  "board": 0,
+  "file": "3572-1860.png"
+ },
+ {
+  "id": "YPh1",
+  "node": "3573:1716",
+  "name": "Preview header · A · pill on the photo · Tablet modal",
+  "group": "Occasion selector and preview header",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3573-1716.png"
+ },
+ {
+  "id": "YPh2",
+  "node": "3573:1916",
+  "name": "Preview header · B · dark glass bar · Tablet modal",
+  "group": "Occasion selector and preview header",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3573-1916.png"
+ },
+ {
+  "id": "YPh3",
+  "node": "3573:2116",
+  "name": "Preview header · C · floating cream card · Tablet modal",
+  "group": "Occasion selector and preview header",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3573-2116.png"
+ },
+ {
+  "id": "YPh4",
+  "node": "3580:1715",
+  "name": "Preview header · A · pill on the photo · Mobile sheet",
+  "group": "Occasion selector and preview header",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3580-1715.png"
+ },
+ {
+  "id": "YPh5",
+  "node": "3580:1917",
+  "name": "Preview header · B · dark glass bar · Mobile sheet",
+  "group": "Occasion selector and preview header",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3580-1917.png"
+ },
+ {
+  "id": "YPh6",
+  "node": "3580:2119",
+  "name": "Preview header · C · floating cream card · Mobile sheet",
+  "group": "Occasion selector and preview header",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3580-2119.png"
+ },
+ {
+  "id": "YEmL01",
+  "node": "3570:1712",
+  "name": "E01 Gift email · Light",
+  "group": "Status emails · Light celebration",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3570-1712.png"
+ },
+ {
+  "id": "YEmL02",
+  "node": "3570:1764",
+  "name": "E02 Reminder · Light",
+  "group": "Status emails · Light celebration",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3570-1764.png"
+ },
+ {
+  "id": "YEmL04",
+  "node": "3570:1816",
+  "name": "E04 Funded · Light",
+  "group": "Status emails · Light celebration",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3570-1816.png"
+ },
+ {
+  "id": "YEmL11",
+  "node": "3570:1864",
+  "name": "E11 Claimed · Light",
+  "group": "Status emails · Light celebration",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3570-1864.png"
+ },
+ {
+  "id": "YEmM01",
+  "node": "3570:1909",
+  "name": "E01 Gift email · Medium",
+  "group": "Status emails · Medium celebration",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3570-1909.png"
+ },
+ {
+  "id": "YEmM02",
+  "node": "3570:1965",
+  "name": "E02 Reminder · Medium",
+  "group": "Status emails · Medium celebration",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3570-1965.png"
+ },
+ {
+  "id": "YEmM04",
+  "node": "3570:2021",
+  "name": "E04 Funded · Medium",
+  "group": "Status emails · Medium celebration",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3570-2021.png"
+ },
+ {
+  "id": "YEmM11",
+  "node": "3570:2073",
+  "name": "E11 Claimed · Medium",
+  "group": "Status emails · Medium celebration",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3570-2073.png"
+ },
+ {
+  "id": "YEmH01",
+  "node": "3570:2122",
+  "name": "E01 Gift email · Heavy",
+  "group": "Status emails · Heavy celebration",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3570-2122.png"
+ },
+ {
+  "id": "YEmH02",
+  "node": "3570:2179",
+  "name": "E02 Reminder · Heavy",
+  "group": "Status emails · Heavy celebration",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3570-2179.png"
+ },
+ {
+  "id": "YEmH04",
+  "node": "3570:2235",
+  "name": "E04 Funded · Heavy",
+  "group": "Status emails · Heavy celebration",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3570-2235.png"
+ },
+ {
+  "id": "YEmH11",
+  "node": "3570:2287",
+  "name": "E11 Claimed · Heavy",
+  "group": "Status emails · Heavy celebration",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3570-2287.png"
+ },
+ {
+  "id": "YInL",
+  "node": "3571:1805",
+  "name": "Gift email in an inbox · Light · Desktop",
+  "group": "Status emails · Inbox view (R01)",
+  "bp": "desktop",
+  "board": 0,
+  "file": "3571-1805.png"
+ },
+ {
+  "id": "YInM",
+  "node": "3571:1845",
+  "name": "Gift email in an inbox · Medium · Desktop",
+  "group": "Status emails · Inbox view (R01)",
+  "bp": "desktop",
+  "board": 0,
+  "file": "3571-1845.png"
+ },
+ {
+  "id": "YInH",
+  "node": "3571:1898",
+  "name": "Gift email in an inbox · Heavy · Desktop",
+  "group": "Status emails · Inbox view (R01)",
+  "bp": "desktop",
+  "board": 0,
+  "file": "3571-1898.png"
+ },
+ {
+  "id": "YInMt",
+  "node": "3571:1957",
+  "name": "Gift email in an inbox · Medium · Tablet",
+  "group": "Status emails · Inbox view (R01)",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3571-1957.png"
+ },
+ {
+  "id": "YInMm",
+  "node": "3571:2010",
+  "name": "Gift email in an inbox · Medium · Mobile",
+  "group": "Status emails · Inbox view (R01)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3571-2010.png"
  }
 ]
