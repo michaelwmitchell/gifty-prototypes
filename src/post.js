@@ -7,10 +7,10 @@ FIGDATA.S04t={nochrome:1,acts:{'Send this gift myself':'goid:S05'},hits:[[28,710
 FIGDATA.S03d={nochrome:1,acts:{},hits:[[24,718,342,56,'goid:S03c'],[24,785,342,30,'goid:S03c']],lines:'# S03d h=844'};
 function postReg(){
   function put(flow,afterId,e){var L=REG[flow],i;for(i=0;i<L.length;i++)if(L[i].id===afterId){L.splice(i+1,0,e);return}L.push(e)}
-  put('send','S03b',{id:'S03d',name:'Claim date picker · calendar sheet',fn:figScreen('S03d'),group:SEND,node:'3469:1417',next:'S03c'});
-  put('send','S04',{id:'S04t',name:'Review · Terms not ticked · toast',fn:figScreen('S04t'),group:SEND,node:'3468:1308'});
-  put('send','S06',{id:'S06f',name:'Fund from Your Balance · confirm sheet',fn:function(){var b=S06X(0),sh=figScreen('S06f')();return {h:844,html:b.html+sh.html}},group:SEND,node:'3455:1215'});
-  put('send','S08b',{id:'S08bf',name:'Sent gift detail · funded, not shared yet',fn:figScreen('S08bf'),group:SEND,node:'3455:1302'});
-  put('recv','R06',{id:'R06a',mode:'hero',name:'Claimed · ALT · note + lessons received',fn:figScreen('R06a'),nochrome:1,group:BAL,node:'3455:1117'});
-  put('recv','R06a',{id:'R06c',name:'All lessons list · from View all lessons',fn:figScreen('R06c'),group:BAL,node:'3465:1300'});
+  put('send','S03b',{id:'S03d',name:'Claim date picker · calendar sheet',fn:postWide('S03d',{'Set claim date':'goid:S03c','Not now':'goid:S03c','__nn':1}),group:SEND,node:'3469:1417',next:'S03c'});
+  put('send','S04',{id:'S04t',name:'Review · Terms not ticked · toast',fn:postWide('S04t',{'Send this gift myself':'goid:S05','Send this gift through Gifty':'toast:You must agree to Gifty’s Terms of service and Privacy policy to continue','Preview your gift':'goid:P03a','__nn':1}),group:SEND,node:'3468:1308'});
+  put('send','S06',{id:'S06f',name:'Fund from Your Balance · confirm sheet',fn:(function(){var w=postWide('S06f',{'Fund this gift':'goid:S07','Not now':'goid:S06','__nn':1});return function(){if(WIDE)return w();var b=S06X(0),sh=figScreen('S06f')();return {h:844,html:b.html+sh.html}}})(),group:SEND,node:'3455:1215'});
+  put('send','S08b',{id:'S08bf',name:'Sent gift detail · funded, not shared yet',fn:postWide('S08bf',{'Send through Gifty':'goid:S07','Preview your gift':'goid:P03a','Delete my details':'goid:D01','Copy link':'copy','Take back extra funds':'toast:Taking back extra funds opens in the real app.','__nn':1}),group:SEND,node:'3455:1302'});
+  put('recv','R06',{id:'R06a',mode:'hero',name:'Claimed · ALT · note + lessons received',fn:postWide('R06a',{'Go to your balance':'toW','Re-gift':'toast:Re-gifting opens the Send flow in the real app.','Delete my details':'goid:D02','View all lessons':'goid:R06c','__nn':1}),nochrome:1,group:BAL,node:'3455:1117'});
+  put('recv','R06a',{id:'R06c',name:'All lessons list · from View all lessons',fn:postWide('R06c',{'__nn':1}),group:BAL,node:'3465:1300'});
 }

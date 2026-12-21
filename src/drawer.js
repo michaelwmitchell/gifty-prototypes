@@ -211,9 +211,9 @@ var STICKY_HDR=true;
   var __id=window.initDock;window.initDock=function(){if(__id)__id.apply(this,arguments);try{edgeFade()}catch(e){console.error('edge',e)}};
   /* mouse drag-to-scroll for the occasion row (touch already pans natively) */
   var dn=null,x0=0,s0=0,mv=0;
-  document.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button>0)return;var c=e.target.closest&&e.target.closest('.cs');if(!c)return;dn=c;x0=e.clientX;s0=c.scrollLeft;mv=0;c.style.scrollBehavior='auto'},true);
+  document.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button>0)return;var c=e.target.closest&&e.target.closest('.cs');if(!c&&document.elementsFromPoint){var es=document.elementsFromPoint(e.clientX,e.clientY);for(var i=0;i<es.length&&!c;i++)if(es[i].classList&&es[i].classList.contains('cs'))c=es[i]}if(!c)return;dn=c;x0=e.clientX;s0=c.scrollLeft;mv=0;c.style.scrollBehavior='auto'},true);
   document.addEventListener('pointermove',function(e){if(!dn)return;var dx=(e.clientX-x0);if(Math.abs(dx)>4)mv=1;if(mv)dn.scrollLeft=s0-dx/(typeof SC==='number'?SC:1)},true);
   function up(){if(!dn)return;var c=dn;dn=null;c.style.scrollBehavior='';if(mv){state._dd=Date.now()}}
   document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
-  document.addEventListener('click',function(e){if(Date.now()-(state._dd||0)<250&&e.target.closest&&e.target.closest('.cs')){e.stopPropagation();e.preventDefault()}},true);
+  document.addEventListener('click',function(e){if(Date.now()-(state._dd||0)<250&&e.target.closest&&(e.target.closest('.cs')||e.target.closest('.hl'))){e.stopPropagation();e.preventDefault()}},true);
 })();
