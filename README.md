@@ -51,3 +51,8 @@ C01–C06 and W01c are drawn from the Figma wide frames: `figma-export/w_tablet.
 ## Dec 19
 - Drawer tabs renamed: **Screens** and **Features**.
 - New **Experiments** flow (Figma frames as images, zoomable, commentable). See `docs/EXPERIMENTS.md`; data via `tools/exp.py` → `src/exp.js`.
+
+## Dec 21
+- **Your gifts (S08/R08) rebuilt** from Figma 3682:2632 / 2746 / 2816 / 2930 / 3000 / 3114: `ledgerWide()` in `src/screens3.js` is now the single builder for mobile, tablet (2 cols) and desktop (3 cols). Search box, chips (scroller on mobile), tiered status pills with icons, Recover / Gift details / Top up / Claim buttons. Old `buildS08/buildR08` in figdata.js are unused.
+- **Edge fade E** (progressive blur + yellow fade) for the occasion row and the asset carousel at all sizes: `edgeFade()` at the end of `src/drawer.js`. The occasion row also drags with the mouse now.
+- S06d (funded gift preview) is a hero zone and plays the occasion celebration.

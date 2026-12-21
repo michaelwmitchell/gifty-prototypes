@@ -185,3 +185,35 @@ var STICKY_HDR=true;
   scr.addEventListener('click',function(e){var a=e.target.closest('[data-act="toast"]');if(!a||!state.corp)return;
     if((a.dataset.id||'').indexOf('Sending to a team')===0){e.stopImmediatePropagation();go('send','C01',1)}},true);
 })();
+
+/* Edge fade "E": progressive blur (8 stacked, masked blur layers) + yellow fade, on the occasion row and the asset carousel. Mouse drag for the row. */
+(function(){
+  var YEL='255,208,0';
+  function ease(n){var a=[],i,t;for(i=0;i<=n;i++){t=i/n;a.push(t*t*(3-2*t))}return a}
+  function mk(css){var d=document.createElement('div');d.className='glass efade';d.style.cssText=css;return d}
+  function side(scr,el,sd,F){
+    var x=parseFloat(el.style.left)||0,y=parseFloat(el.style.top)||0,w=parseFloat(el.style.width)||390,h=parseFloat(el.style.height)||52,N=8,k,g=[],dir=sd==='left'?'right':'left';
+    for(k=0;k<N;k++){var wd=F*(N-k)/N+F/N,lf=sd==='left'?x:x+w-wd;
+      var m='linear-gradient(to '+dir+',rgba(0,0,0,1) 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.35) 70%,rgba(0,0,0,0) 100%)';
+      var d=mk('left:'+lf+'px;top:'+y+'px;width:'+wd+'px;height:'+h+'px;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:'+m+';mask-image:'+m);g.push(d)}
+    var st=ease(12),o=[];st.forEach(function(a,i){o.push('rgba('+YEL+','+(1-a).toFixed(3)+') '+(i/12*100).toFixed(1)+'%')});
+    var yw=F*.9;g.push(mk('left:'+(sd==='left'?x:x+w-yw)+'px;top:'+y+'px;width:'+yw+'px;height:'+h+'px;background:linear-gradient(to '+dir+','+o.join(',')+')'));
+    g.forEach(function(d){d.dataset.side=sd;scr.appendChild(d)});
+    return g}
+  window.edgeFade=function(){
+    var scr=document.querySelector('.scr');if(!scr)return;
+    scr.querySelectorAll('.efade').forEach(function(d){d.remove()});
+    var F=WIDE?Math.max(60,Math.min(110,FADE)):46;
+    scr.querySelectorAll('.cs,[data-dock]').forEach(function(el){
+      var L=side(scr,el,'left',F),R=side(scr,el,'right',F),cs=el.classList.contains('cs');
+      function upd(){if(!cs)return;var max=el.scrollWidth-el.clientWidth,a=Math.min(1,el.scrollLeft/28),b=Math.min(1,(max-el.scrollLeft)/28);L.forEach(function(d){d.style.opacity=a});R.forEach(function(d){d.style.opacity=b})}
+      if(cs){el.addEventListener('scroll',upd);upd();setTimeout(upd,60)}})};
+  var __id=window.initDock;window.initDock=function(){if(__id)__id.apply(this,arguments);try{edgeFade()}catch(e){console.error('edge',e)}};
+  /* mouse drag-to-scroll for the occasion row (touch already pans natively) */
+  var dn=null,x0=0,s0=0,mv=0;
+  document.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button>0)return;var c=e.target.closest&&e.target.closest('.cs');if(!c)return;dn=c;x0=e.clientX;s0=c.scrollLeft;mv=0;c.style.scrollBehavior='auto'},true);
+  document.addEventListener('pointermove',function(e){if(!dn)return;var dx=(e.clientX-x0);if(Math.abs(dx)>4)mv=1;if(mv)dn.scrollLeft=s0-dx/(typeof SC==='number'?SC:1)},true);
+  function up(){if(!dn)return;var c=dn;dn=null;c.style.scrollBehavior='';if(mv){state._dd=Date.now()}}
+  document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
+  document.addEventListener('click',function(e){if(Date.now()-(state._dd||0)<250&&e.target.closest&&e.target.closest('.cs')){e.stopPropagation();e.preventDefault()}},true);
+})();
