@@ -1,21 +1,34 @@
-  function emailInbox(o){var sc=CW/390,P="font-family:Poppins,sans-serif;",A=function(l,t,w,st,tx){return '<div style="position:absolute;left:'+l+'px;top:'+t+'px;width:'+w+'px;'+P+st+'">'+tx+'</div>'};
-    var h='<div class="em" style="position:absolute;left:0;top:0;width:390px;height:844px;transform:scale('+sc+');transform-origin:0 0;background:#f1efea;color:#141210;'+P+'">'
-    +'<div style="position:absolute;left:0;top:0;width:390px;height:189px;background:#fff;border-bottom:1px solid #e4e0d8"></div>'
-    +A(20,62,80,'font-size:14px;line-height:20px;color:#6e6459','‹&nbsp; Inbox')+A(344,62,26,'font-size:14px;line-height:20px;color:#6e6459;text-align:right;white-space:nowrap','· · ·')
-    +A(20,100,350,'font-size:16px;line-height:21px;font-weight:600',o.subject)
-    +'<div style="position:absolute;left:20px;top:132px;width:32px;height:32px;border-radius:50%;background:#ffd000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;'+P+'">G</div>'
-    +A(62,132,240,'font-size:12px;line-height:17px',o.sender+' via Gifty')+A(62,148,268,'font-size:12px;line-height:17px;color:#6e6459','gifts@gifts.giftylabs.io · to Jamie')+A(290,134,80,'font-size:12px;line-height:18px;color:#6e6459;text-align:right','9:41 AM')
-    +'<div style="position:absolute;left:20px;top:220px;width:350px;height:442px;background:#ffd000;border-radius:24px;box-shadow:0 8px 24px rgba(20,18,15,.10)"></div>'
-    +A(44,244,302,'font-size:18px;line-height:27px;font-weight:700;letter-spacing:-.6px','gifty')
-    +A(44,276,302,'font-family:Oswald,sans-serif;font-weight:700;font-size:34px;line-height:31px;text-transform:uppercase',o.head)
-    +(o.note?A(44,362,302,'font-size:12px;line-height:18px;letter-spacing:1.2px;text-transform:uppercase;color:#625a52','A note from '+o.sender)+A(44,384,302,'font-size:14px;line-height:20px',o.note):'')
-    +(o.lessons?A(44,430,302,'font-size:12px;line-height:17px;opacity:.7',o.lessons):'')
-    +'<div data-act="'+(o.act||'next')+'" style="position:absolute;left:44px;top:490px;width:302px;height:56px;border-radius:999px;background:#141210;color:#fbf7ee;text-align:center;line-height:56px;font-weight:600;font-size:16px;cursor:pointer;'+P+'">'+o.btn+'</div>'
-    +A(44,562,302,'font-size:12px;line-height:17px','See your gift right away. You only sign in when you open it.')
-    +A(44,604,302,'font-size:12px;line-height:17px','Not sure it’s from '+o.sender+'? Check with them first.')
-    +A(20,690,350,'font-size:12px;line-height:17px;color:#625a52;text-align:center','You received this email because '+o.sender+' used Gifty to send a gift to this address. Looking at your gift doesn’t open it or create an account. &nbsp;·&nbsp; <span data-act="toast" data-id="Unsubscribe isn’t wired up in this prototype.">Stop reminders and future gift emails</span>')
-    +'</div>';
-    var hh=Math.max(844,Math.round(844*sc));return {html:'<div style="position:absolute;left:0;top:0;width:'+CW+'px;height:'+hh+'px;background:#f1efea"></div>'+h,h:hh}}
+  function emailInbox(o){var Wd=Math.round(SW*K),m=Wd<=450,cw=m?Wd-40:560,f=m?.8:1,p=m?24:32,iw=cw-2*p,ml=Math.round((Wd-cw)/2),P="font-family:Poppins,sans-serif;",
+    A=function(l,t,w,st,tx){return '<div style="position:absolute;left:'+l+'px;top:'+t+'px;width:'+w+'px;'+P+st+'">'+tx+'</div>'},
+    Y=function(v){return Math.round(v*f)},F=function(v){return (v*(m?.86:1)).toFixed(1)},
+    O=occD(),eb=(O.eb||'JUST BECAUSE').replace(/^FOR YOUR /,'').toUpperCase(),ph=(typeof heroBG==='function')?heroBG():'',
+    bg=ph?'background:#3a3320 url('+ph+') center/cover':'background:linear-gradient(160deg,#8a6d00,#3a3320)',
+    nl=o.note?Math.ceil(o.note.length*(m?7.4:8.6)/iw):0,dy=nl>1?(nl-1)*Y(25):0,
+    cardTop=205,bt=Y(471)+dy+(m?46:38),lk=bt+Y(58)+18,se=lk+(m?42:38),no=se+(m?42:38),cardH=no+(m?60:52),fy=cardTop+cardH+18,H0=Math.ceil(fy+(m?100:96)+20),H=Math.max(H0,Math.round(844*K)),
+    card='<div style="position:absolute;left:0;top:0;width:'+cw+'px;height:'+cardH+'px;border-radius:28px;overflow:hidden;background:#ffd000;box-shadow:0 8px 24px rgba(20,18,15,.10)">'
+     +'<div style="position:absolute;left:0;top:0;width:'+cw+'px;height:'+Y(340)+'px;'+bg+'"></div>'
+     +'<div style="position:absolute;left:0;top:0;width:'+cw+'px;height:'+Y(340)+'px;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(20,16,4,.78) 100%)"></div>'
+     +A(p,Y(24),200,'font-weight:700;font-size:'+F(34)+'px;line-height:'+Y(45)+'px;letter-spacing:-1.2px;color:#fff','gifty')
+     +A(p,Y(198),iw,'font-size:'+F(13)+'px;line-height:'+Y(18)+'px;letter-spacing:1.4px;font-weight:500;color:#fff;text-transform:uppercase',eb+' · FROM '+o.sender)
+     +A(p,Y(224),iw,'font-family:Oswald,sans-serif;font-weight:700;font-size:'+F(44)+'px;line-height:'+F(44)+'px;text-transform:uppercase;color:#fff',o.head)
+     +(o.note?A(p,Y(364),iw,'font-size:'+F(12)+'px;line-height:'+Y(17)+'px;letter-spacing:1.2px;text-transform:uppercase;color:#625a52','A note from '+o.sender)+A(p,Y(389),iw,'font-size:'+F(18)+'px;line-height:25px;font-weight:500',o.note):'')
+     +(o.lessons?A(p,Y(432)+dy,iw,'font-size:'+F(16)+'px;line-height:21px;color:#625a52',o.lessons):'')
+     +A(p,Y(471)+dy,iw,'font-size:'+F(14)+'px;line-height:20px','Open it by Dec 14. After that, '+o.sender+' can take it back.')
+     +'<div data-act="'+(o.act||'next')+'" style="position:absolute;left:'+p+'px;top:'+bt+'px;width:'+iw+'px;height:'+Y(58)+'px;border-radius:999px;background:#141210;color:#fbf7ee;text-align:center;line-height:'+Y(58)+'px;font-weight:600;font-size:'+F(16)+'px;cursor:pointer;'+P+'">'+o.btn+'</div>'
+     +A(p,lk,iw,'font-size:'+F(14)+'px;line-height:20px','Or open this link: gifty.app/g/GFT-4821')
+     +A(p,se,iw,'font-size:'+F(14)+'px;line-height:20px','See your gift right away. You only sign in when you open it.')
+     +A(p,no,iw,'font-size:'+F(14)+'px;line-height:20px','Not sure it’s from '+o.sender+'? Check with them first.')
+     +'</div>',
+    t=function(x){return '<span data-act="toast" data-id="'+x+' isn’t wired up in this prototype.">'+x+'</span>'},
+    foot=A(ml,fy,cw,'font-size:'+(m?10.5:12)+'px;line-height:1.5;color:#625a52;text-align:center','You received this email because '+o.sender+' used Gifty to send a gift to this address. Looking at your gift doesn’t open it or create an account.<br>'+t('Stop emails about gifts sent to this address')+' &nbsp;·&nbsp; '+t('Delete my details')+' &nbsp;·&nbsp; '+t('Report an issue')+'<br>support@giftylabs.io, quoting gift GFT-4821 &nbsp;·&nbsp; 1234 Taylor St, Unit 102, San Francisco, CA 94108, USA'),
+    h='<div class="em" style="position:absolute;left:'+(-B)+'px;top:0;width:'+Wd+'px;height:'+H+'px;transform:scale('+(1/K)+');transform-origin:0 0;background:#f1efea;color:#141210;'+P+'">'
+    +'<div style="position:absolute;left:0;top:0;width:'+Wd+'px;height:189px;background:#fff;border-bottom:1px solid #e4e0d8"></div>'
+    +A(ml,62,80,'font-size:14px;line-height:20px;color:#6e6459','‹&nbsp; Inbox')+A(ml+cw-26,62,26,'font-size:14px;line-height:20px;color:#6e6459;text-align:right;white-space:nowrap','· · ·')
+    +A(ml,100,cw,'font-size:16px;line-height:21px;font-weight:600',o.subject)
+    +'<div style="position:absolute;left:'+ml+'px;top:132px;width:32px;height:32px;border-radius:50%;background:#ffd000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;'+P+'">G</div>'
+    +A(ml+42,132,240,'font-size:12px;line-height:17px',o.sender+' via Gifty')+A(ml+42,148,Math.min(cw-100,400),'font-size:12px;line-height:17px;color:#6e6459','gifts@gifts.giftylabs.io · to Jamie')+A(ml+cw-80,134,80,'font-size:12px;line-height:18px;color:#6e6459;text-align:right','9:41 AM')
+    +'<div style="position:absolute;left:'+ml+'px;top:'+cardTop+'px;width:'+cw+'px;height:'+cardH+'px">'+card+'</div>'+foot+'</div>';
+    return {html:h,h:Math.ceil(H/K)}}
   function emailScreen(o0){return function(){var o=Object.assign({},o0);o.subject=occSub(o.subject);o.note=o.note&&occSub(o.note);if(o.inbox)return emailInbox(o);var sc=CW/600,P="font-family:Poppins,sans-serif;",
     h='<div class="em" style="position:absolute;left:0;top:0;width:600px;transform:scale('+sc+');transform-origin:0 0;background:#f1efea;padding:20px 20px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;color:#141210">'
     +(o.inbox?'<div style="margin:-20px -20px 0;background:#fff;padding:28px 30px 22px;border-bottom:1px solid #e4e0d8;'+P+'"><div style="display:flex;justify-content:space-between;font-size:22px;color:#6e6459;margin-bottom:28px"><span>‹ &nbsp;Inbox</span><span>···</span></div><div style="font-weight:600;font-size:28px;line-height:1.3;margin-bottom:24px">'+o.subject+'</div><div style="display:flex;gap:16px;align-items:center"><div style="width:48px;height:48px;border-radius:50%;background:#ffd000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">G</div><div style="flex:1;font-size:20px;line-height:1.35"><div>'+o.sender+' via Gifty</div><div style="color:#6e6459;font-size:19px">gifts@gifts.giftylabs.io · to Jamie</div></div><div style="font-size:19px;color:#6e6459">9:41 AM</div></div></div>':'<div style="background:#fff;border:1px solid #7373cc;border-radius:12px;padding:12px 14px;font:11px Inter,sans-serif;color:#1a1a33;display:flex;flex-direction:column;gap:4px"><div style="font-weight:600;color:#1a1a4d">'+o.trigger+'</div><div>FROM  '+o.sender+' via Gifty &lt;gifts@gifts.giftylabs.io&gt;</div><div>TO  '+o.to+'</div><div>SUBJECT  '+o.subject+'</div><div>PREHEADER  '+o.pre+'</div></div>')
