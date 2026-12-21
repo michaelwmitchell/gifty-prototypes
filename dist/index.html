@@ -643,6 +643,7 @@ var FIGDATA={};
   function ficon(name,x,y,w,h,c){var s='';
     if(/BTC/.test(name))s=BTC;else if(/warning/.test(name))s=IC.warn;else if(/arrow-ri/.test(name))s=IC.arr;else if(/qr/.test(name))s=IC.qr;else if(/check|ok/.test(name))s=IC.ok;else if(/clock|time/.test(name))s=IC.clk;
     else if(/play/.test(name))s='<svg viewBox="0 0 22 22" width="100%" height="100%"><path d="M6 3.5v15l13-7.5z" fill="'+(c||IN)+'"/></svg>';
+    else if(name==='lock')s='<svg viewBox="0 0 24 24" width="100%" height="100%"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="'+(c||IN)+'"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="'+(c||IN)+'" stroke-width="2.2"/></svg>';
     else if(name==='arrdn')s='<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 4v15M5.5 12.5L12 19l6.5-6.5" fill="none" stroke="'+(c||IN)+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     else if(name==='arrup')s='<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="'+(c||IN)+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     else if(name==='arrne')s='<svg viewBox="0 0 24 24" width="100%" height="100%"><circle cx="12" cy="12" r="11" fill="none" stroke="'+(c||IN)+'" stroke-width="1.6"/><path d="M8.5 15.5l7-7M9.5 8.5h6v6" fill="none" stroke="'+(c||IN)+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -686,7 +687,7 @@ var FIGDATA={};
         st='left:'+ad[0]+'px;top:'+y+'px;width:'+ad[1]+'px;height:'+hh+'px;';
         if(c)st+='background:'+fcol(c)+';'+(c==='#5b4a3a'&&y===0&&hh===540?(heroBG()?'background-image:url(&quot;'+heroBG()+'&quot;);background-size:cover;background-position:center;':(state.bgf&&state.bgf!=='off'&&bgBad?heroFB():'')):'');else if(g){var gs=g.split(',').map(function(s){var p=s.split('@');return fcol(p[0])+' '+(+p[1]*100)+'%'});st+='background:linear-gradient(180deg,'+gs.join(',')+');'}else if(tok.indexOf('img')>0)st+=(function(){var e=(typeof curEnt==='function')&&curEnt();return e&&e.id==='S06d'&&typeof heroBG==='function'&&heroBG()?'background:url(&quot;'+heroBG()+'&quot;) center/cover;':'background:#d8cfbb;'})();
         if(r)st+='border-radius:'+(+r>=9999?'50%':r+'px')+';';else if(rr)st+='border-radius:'+rr.split(',').map(function(v){return v+'px'}).join(' ')+';';
-        if(l){var lp=l.split('/');st+='border:'+lp[1]+'px solid '+fcol(lp[0])+';box-sizing:border-box;'}
+        if(l){var lp=l.split('/');st+='border:'+lp[1]+'px '+(lp[2]||'solid')+' '+fcol(lp[0])+';box-sizing:border-box;'}
         if(d){var dp=d.split(',');st+='box-shadow:'+dp[0]+'px '+dp[1]+'px '+dp[2]+'px '+dp[3]+'px '+fcol(dp[4])+';'}
         if(op)st+='opacity:'+op+';';
         o+='<div style="'+st+'"></div>';if(!sy&&r&&hh>=40&&hh<=64&&w>=100)btns.push({x:ad[0],y:y,w:ad[1],h:hh,dark:c==='#141210'})}
@@ -1184,7 +1185,7 @@ X 28 745 334 24 C P6 16 #fbf7ee 0 0 - | Go to your balance
 B 28 796 334 56 r=28 l=#141210/1.5
 X 28 813 334 24 C P6 16 #141210 0 0 - | Re-gift
 X 28 880 334 21 C P6 14 #141210 0 0 - | Delete my details`};
-FIGDATA.R06d={title:' ',acts:{'Open Internet Identity':'toast:Internet Identity opens in a new tab in the real app.','I’ve done it':'next','Later':'next','Watch the tutorial first':'toast:The tutorial video plays here in the real app.'},lines:`# R06d h=920
+FIGDATA.R06d={title:' ',acts:{'Open Internet Identity':'goid:R06i1','I’ve done it':'next','Later':'next','Watch the tutorial first':'goid:R06t'},lines:`# R06d h=920
 hdr
 X 28 126 334 96 L OB 50 #141210 0 48 - | PROTECT YOUR GIFT.
 X 28 236 334 69 L P4 15 #141210 0 0 - | Add a second way in. If you lose your phone or your Google account, this is how you get back to your bitcoin. Gifty can’t do it for you.
@@ -1816,6 +1817,37 @@ function ledgerWide(kind,f,emp){var S=kind==='S',IN2='#141210',CRM='#fbf7ee',MU3
  o+=box(mg,by,wide?179:cwid,53,{bg:IN2,r:27,attr:'data-act="tosend"'})+tx(mg+(wide?179:cwid)/2,by+16,'Send another gift',{f:6,s:14,c:CRM,w:wide?179:cwid,a:'c',np:1});
  if(wide)return {h:Math.max(844,Math.ceil((by+53+40)/K)),html:logo()+menu()+'<div style="left:'+(-B)+'px;top:0;width:'+CWd+'px;height:'+(by+93)+'px;transform:scale('+(1/K)+');transform-origin:0 0">'+o+'</div>'};
  return {h:Math.max(844,by+53+40),html:logo()+menu()+o}}
+
+/* R07a: tutorial overlay over R06d, and the four Internet Identity placeholder steps */
+FIGDATA.R06tc={title:' ',nochrome:1,acts:{'Close tutorial':'goid:R06d'},lines:`# R06tc h=926 nohdr
+B 28 226 334 392 c=#fbf7ee r=26 d=0,12,40,-6,#000000/0.35
+B 40 238 310 186 c=#1c1a17 r=18
+B 167 302 56 56 c=#fbf7ee r=9999
+V 184 319 22 22 play #141210
+X 59 392 120 14 L P4 12 #fbf7ee 0 0 - | 0:00 / 0:00
+B 59 412 272 3 c=#fbf7ee r=999 o=0.9
+X 47 446 297 15 L P5 10 #62594f 0.6 0 - | TUTORIAL · BEFORE YOU START
+X 47 468 297 30 L OB 27.5 #141210 0 30 - | PROTECT YOUR GIFT
+X 47 505 297 40 L P4 14 #141210 0 20 - | A short walkthrough of the steps in Internet Identity, before you start.
+B 40 556 310 50 r=999 l=#141210/1.5
+X 40 571 310 20 C P6 16 #141210 0 0 - | Close tutorial`};
+(function(){var T=['Sign in','Recovery methods','Recovery email','Recovery phrase'];
+ T.forEach(function(t,i){var n=i+1,nx=n<4?'goid:R06i'+(n+1):'goid:R06d';
+  FIGDATA['R06i'+n]={title:' ',nochrome:1,acts:{},hits:[[24,96,342,724,nx]],lines:'# R06i'+n+' h=844 nohdr\nB 0 0 390 844 c=#f4f4f6\nB 0 0 390 44 c=#e4e4e8\nX 36 15 60 14 L P6 12 #62594f 0 0 - | gifty\nB 20 19 7 7 c=#ffd400 r=9999\nB 112 6 112 38 c=#f4f4f6 rr=10,10,0,0\nV 126 15 14 14 lock #141210\nX 142 15 60 14 L P6 12 #141210 0 0 - | id.ai\nX 28 56 334 32 L P5 11 #62594f 0.4 16 - | REFERENCE ONLY · THIS SCREEN BELONGS TO INTERNET IDENTITY\nB 28 96 334 724 r=24 l=#9a948a/1.5/dashed\nX 48 406 294 15 C P5 11 #62594f 0.4 0 - | II STEP '+n+' OF 4\nX 48 428 294 28 C P6 22 #141210 0 0 - | '+t+'\nX 48 470 294 40 C P4 14 #62594f 0 20 - | Blank placeholder. Behrad is sending the real II screen.\nX 48 780 294 17 C P4 12 #62594f 0 0 - | '+(n<4?'Tap to go to step '+(n+1):'Tap to go back to Gifty')}})})();
+/* Report an issue when there is no gift in context (Figma 1882:1257) */
+FIGDATA.M04g={title:' ',acts:{'Email support@giftylabs.io':'toast:Opens your email app, addressed to support@giftylabs.io.','Copy address':'toast:Copied support@giftylabs.io'},lines:`# M04g h=844
+hdr
+X 28 144 334 100 L OB 50 #141210 0 48 - | REPORT AN\\nISSUE.
+X 28 252 334 66 L P4 16 #141210 0 22 - | Tell us what went wrong and we’ll look into it. We’ll never ask for a recovery phrase or passcode, so don’t send one.
+B 28 337 334 135 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 48 353 294 15 L P5 11 #62594f 0.8 0 - | WE’LL ADD, SO WE CAN FIND IT
+X 48 379 294 18 L P4 14 #141210 0 0 - | Screen · Your gift
+X 48 407 294 18 L P4 14 #141210 0 0 - | Time · Dec 2, 2026 · 9:41 AM
+X 48 435 294 18 L P4 14 #141210 0 0 - | App version · 0.9.0
+B 28 487 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
+X 28 503 334 24 C P6 16 #fbf7ee 0 0 - | Email support@giftylabs.io
+B 28 559 334 56 r=28 l=#141210/1.5
+X 28 576 334 24 C P6 16 #141210 0 0 - | Copy address`};
 /* generated by tools/gen.py from figma-export/*.txt. Do not edit by hand. */
 FIGGEN['S08b']=`# h=972
 B 28 820 334 56 r=999 l=#141210/1.5 d=0,8,18,-4,#14120f/0.2
@@ -4524,6 +4556,7 @@ var EXPDATA=[{"id": "YGc1", "node": "3477:66777", "name": "Current · Sent · Mo
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)',CORP='Corporate gifting · concept, outside MVP (switch in drawer)';
   function overSheet(base,key){var sh=figScreen(key);return function(){var b=base(),s=sh(),H=Math.max(844,s.h);return {h:H,html:'<div style="position:absolute;left:-2000px;top:0;width:5000px;height:'+H+'px;overflow:hidden"><div style="position:absolute;left:2000px;top:0;width:100%">'+b.html+'</div><div style="position:absolute;left:0;top:0;width:5000px;height:'+H+'px;background:rgba(0,0,0,.4)"></div></div>'+s.html}}}
+  function iiPage(k){var f=figScreen(k);return function(){var r=f();r.html='<div style="position:absolute;left:-2000px;top:0;width:5000px;height:'+r.h+'px;background:#f4f4f6"></div>'+r.html;return r}}
   function curFn(id){var r=null;['send','recv','menu'].forEach(function(f){(REG[f]||[]).forEach(function(e){if(e.id===id)r=e.fn})});return r||function(){return {h:844,html:''}}}
   var REG={send:[
     {id:'S01b',name:'START · How much Bitcoin? · Bitcoin preselected',fn:s01b,group:SEND,node:'1646:345',next:'S02'},
@@ -4607,7 +4640,12 @@ var EXPDATA=[{"id": "YGc1", "node": "3477:66777", "name": "Current · Sent · Mo
     {id:'R08b',name:'Your gifts · Received · empty',fn:function(){return ledgerWide('R','All',1)},group:RECV,node:'1840:832'},
     {id:'D02',name:'Delete my details · confirmation (received gift)',fn:overSheet(function(){return curFn('R06')()},'D02'),wnc:1,group:RECV,node:'1646:3964'},
     {id:'R06',name:'Claimed · gift-page style',fn:(function(){var m=figScreen('R06');return function(){return WIDE?curFn('R06a')():m()}})(),wnc:1,group:BAL,node:'1646:3707'},
-    {id:'R06d',name:'Protect your gift',fn:figScreen('R06d'),group:BAL,node:'1646:3275'},
+    {id:'R06d',name:'Protect your gift',fn:figScreen('R06d'),group:BAL,node:'1646:3275',next:'A01'},
+    {id:'R06t',name:'Protect your gift · tutorial video',fn:function(){var b=figScreen('R06d')(),sh=figScreen('R06tc')();return {h:Math.max(b.h,926),html:'<div style="position:absolute;left:-2000px;top:0;width:5000px;height:100%;filter:blur(4px)"><div style="position:absolute;left:2000px;top:0;width:100%">'+b.html+'</div></div><div style="position:absolute;left:-2000px;top:0;width:5000px;height:100%;background:rgba(20,18,16,.45)"></div>'+sh.html}},group:BAL,node:'2613:930'},
+    {id:'R06i1',name:'Internet Identity · step 1 · Sign in',fn:iiPage('R06i1'),group:BAL,node:'2630:1013',wnc:1},
+    {id:'R06i2',name:'Internet Identity · step 2 · Recovery methods',fn:iiPage('R06i2'),group:BAL,node:'2630:1033',wnc:1},
+    {id:'R06i3',name:'Internet Identity · step 3 · Recovery email',fn:iiPage('R06i3'),group:BAL,node:'2630:1052',wnc:1},
+    {id:'R06i4',name:'Internet Identity · step 4 · Recovery phrase',fn:iiPage('R06i4'),group:BAL,node:'2630:1070',wnc:1},
     {id:'A01',name:'Send to another account',fn:figScreen('A01'),group:BAL,node:'1657:366'},
     {id:'A02',name:'Send to another account · invalid account',fn:figScreen('A02'),group:BAL,node:'1881:746'},
     {id:'A03',name:'Send to another account · nothing to send',fn:figScreen('A03'),group:BAL,node:'1881:771'},
@@ -4620,7 +4658,7 @@ var EXPDATA=[{"id": "YGc1", "node": "3477:66777", "name": "Current · Sent · Mo
     {id:'R08',name:'Your gifts · Received',fn:function(){return ledgerWide('R',state.r8f||'All')},group:BAL,node:'1646:3393'}]};
   REG.menu=[
     {id:'M01',name:'Settings',fn:function(){return m01()},group:MENU,node:'2502:824'},{id:'M01b',name:'Settings · updates off · no email on file',fn:function(){return m01('b')},group:MENU,node:'2696:1037'},{id:'M01r',name:'Settings · recipient',fn:function(){return m01('r')},group:MENU,node:'2516:876'},{id:'M02',name:'Privacy',fn:m02,group:MENU,node:''},{id:'M03',name:'Terms of service',fn:m03,group:MENU,node:''},
-    {id:'M04n',name:'Report an issue',fn:m04,group:MENU,node:'2504:821',next:'M04b'},{id:'M04b',name:'Report sent',fn:m04b,group:MENU,node:'2504:889',next:'R08'},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'2504:933',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:'2504:915'},{id:'M05b',name:'Signed out',fn:m05b,group:MENU,node:'3349:1123',next:'M05'}];
+    {id:'M04n',name:'Report an issue',fn:m04,group:MENU,node:'2504:821',next:'M04b'},{id:'M04g',name:'Report an issue · no gift',fn:figScreen('M04g'),group:MENU,node:'1882:1257'},{id:'M04b',name:'Report sent',fn:m04b,group:MENU,node:'2504:889',next:'R08'},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'2504:933',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:'2504:915'},{id:'M05b',name:'Signed out',fn:m05b,group:MENU,node:'3349:1123',next:'M05'}];
   REG.recv.forEach(function(e){if(e.id==='W01')e.fn=figScreen('W01')});
   REG.send.concat(REG.recv,REG.menu).forEach(function(e){if(!e.fn)e.tag='to build'});
   postReg();REG.exp=[];expReg();

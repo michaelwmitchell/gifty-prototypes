@@ -67,6 +67,7 @@
   /* ----- registry: the taken screens from the Nov 18 COMPLETE sections. fn = built here, tag = how it is built ----- */
   var MENU='Menu pages',SEND='Send flow',PB='Send · Path B (send it yourself)',RECV='Receive flow',VAR='Gift page variants',BAL='Claim and Your Balance',EM_G='Emails (E02–E14)',CORP='Corporate gifting · concept, outside MVP (switch in drawer)';
   function overSheet(base,key){var sh=figScreen(key);return function(){var b=base(),s=sh(),H=Math.max(844,s.h);return {h:H,html:'<div style="position:absolute;left:-2000px;top:0;width:5000px;height:'+H+'px;overflow:hidden"><div style="position:absolute;left:2000px;top:0;width:100%">'+b.html+'</div><div style="position:absolute;left:0;top:0;width:5000px;height:'+H+'px;background:rgba(0,0,0,.4)"></div></div>'+s.html}}}
+  function iiPage(k){var f=figScreen(k);return function(){var r=f();r.html='<div style="position:absolute;left:-2000px;top:0;width:5000px;height:'+r.h+'px;background:#f4f4f6"></div>'+r.html;return r}}
   function curFn(id){var r=null;['send','recv','menu'].forEach(function(f){(REG[f]||[]).forEach(function(e){if(e.id===id)r=e.fn})});return r||function(){return {h:844,html:''}}}
   var REG={send:[
     {id:'S01b',name:'START · How much Bitcoin? · Bitcoin preselected',fn:s01b,group:SEND,node:'1646:345',next:'S02'},
@@ -150,7 +151,12 @@
     {id:'R08b',name:'Your gifts · Received · empty',fn:function(){return ledgerWide('R','All',1)},group:RECV,node:'1840:832'},
     {id:'D02',name:'Delete my details · confirmation (received gift)',fn:overSheet(function(){return curFn('R06')()},'D02'),wnc:1,group:RECV,node:'1646:3964'},
     {id:'R06',name:'Claimed · gift-page style',fn:(function(){var m=figScreen('R06');return function(){return WIDE?curFn('R06a')():m()}})(),wnc:1,group:BAL,node:'1646:3707'},
-    {id:'R06d',name:'Protect your gift',fn:figScreen('R06d'),group:BAL,node:'1646:3275'},
+    {id:'R06d',name:'Protect your gift',fn:figScreen('R06d'),group:BAL,node:'1646:3275',next:'A01'},
+    {id:'R06t',name:'Protect your gift · tutorial video',fn:function(){var b=figScreen('R06d')(),sh=figScreen('R06tc')();return {h:Math.max(b.h,926),html:'<div style="position:absolute;left:-2000px;top:0;width:5000px;height:100%;filter:blur(4px)"><div style="position:absolute;left:2000px;top:0;width:100%">'+b.html+'</div></div><div style="position:absolute;left:-2000px;top:0;width:5000px;height:100%;background:rgba(20,18,16,.45)"></div>'+sh.html}},group:BAL,node:'2613:930'},
+    {id:'R06i1',name:'Internet Identity · step 1 · Sign in',fn:iiPage('R06i1'),group:BAL,node:'2630:1013',wnc:1},
+    {id:'R06i2',name:'Internet Identity · step 2 · Recovery methods',fn:iiPage('R06i2'),group:BAL,node:'2630:1033',wnc:1},
+    {id:'R06i3',name:'Internet Identity · step 3 · Recovery email',fn:iiPage('R06i3'),group:BAL,node:'2630:1052',wnc:1},
+    {id:'R06i4',name:'Internet Identity · step 4 · Recovery phrase',fn:iiPage('R06i4'),group:BAL,node:'2630:1070',wnc:1},
     {id:'A01',name:'Send to another account',fn:figScreen('A01'),group:BAL,node:'1657:366'},
     {id:'A02',name:'Send to another account · invalid account',fn:figScreen('A02'),group:BAL,node:'1881:746'},
     {id:'A03',name:'Send to another account · nothing to send',fn:figScreen('A03'),group:BAL,node:'1881:771'},
@@ -163,7 +169,7 @@
     {id:'R08',name:'Your gifts · Received',fn:function(){return ledgerWide('R',state.r8f||'All')},group:BAL,node:'1646:3393'}]};
   REG.menu=[
     {id:'M01',name:'Settings',fn:function(){return m01()},group:MENU,node:'2502:824'},{id:'M01b',name:'Settings · updates off · no email on file',fn:function(){return m01('b')},group:MENU,node:'2696:1037'},{id:'M01r',name:'Settings · recipient',fn:function(){return m01('r')},group:MENU,node:'2516:876'},{id:'M02',name:'Privacy',fn:m02,group:MENU,node:''},{id:'M03',name:'Terms of service',fn:m03,group:MENU,node:''},
-    {id:'M04n',name:'Report an issue',fn:m04,group:MENU,node:'2504:821',next:'M04b'},{id:'M04b',name:'Report sent',fn:m04b,group:MENU,node:'2504:889',next:'R08'},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'2504:933',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:'2504:915'},{id:'M05b',name:'Signed out',fn:m05b,group:MENU,node:'3349:1123',next:'M05'}];
+    {id:'M04n',name:'Report an issue',fn:m04,group:MENU,node:'2504:821',next:'M04b'},{id:'M04g',name:'Report an issue · no gift',fn:figScreen('M04g'),group:MENU,node:'1882:1257'},{id:'M04b',name:'Report sent',fn:m04b,group:MENU,node:'2504:889',next:'R08'},{id:'M06',name:'Delete my details',fn:m06,group:MENU,node:'2504:933',next:'M06b'},{id:'M06b',name:'Details deleted',fn:m06b,group:MENU,node:''},{id:'M05',name:'Sign in',fn:m05,group:MENU,node:'2504:915'},{id:'M05b',name:'Signed out',fn:m05b,group:MENU,node:'3349:1123',next:'M05'}];
   REG.recv.forEach(function(e){if(e.id==='W01')e.fn=figScreen('W01')});
   REG.send.concat(REG.recv,REG.menu).forEach(function(e){if(!e.fn)e.tag='to build'});
   postReg();REG.exp=[];expReg();

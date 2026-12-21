@@ -271,3 +271,34 @@ function ledgerWide(kind,f,emp){var S=kind==='S',IN2='#141210',CRM='#fbf7ee',MU3
  o+=box(mg,by,wide?179:cwid,53,{bg:IN2,r:27,attr:'data-act="tosend"'})+tx(mg+(wide?179:cwid)/2,by+16,'Send another gift',{f:6,s:14,c:CRM,w:wide?179:cwid,a:'c',np:1});
  if(wide)return {h:Math.max(844,Math.ceil((by+53+40)/K)),html:logo()+menu()+'<div style="left:'+(-B)+'px;top:0;width:'+CWd+'px;height:'+(by+93)+'px;transform:scale('+(1/K)+');transform-origin:0 0">'+o+'</div>'};
  return {h:Math.max(844,by+53+40),html:logo()+menu()+o}}
+
+/* R07a: tutorial overlay over R06d, and the four Internet Identity placeholder steps */
+FIGDATA.R06tc={title:' ',nochrome:1,acts:{'Close tutorial':'goid:R06d'},lines:`# R06tc h=926 nohdr
+B 28 226 334 392 c=#fbf7ee r=26 d=0,12,40,-6,#000000/0.35
+B 40 238 310 186 c=#1c1a17 r=18
+B 167 302 56 56 c=#fbf7ee r=9999
+V 184 319 22 22 play #141210
+X 59 392 120 14 L P4 12 #fbf7ee 0 0 - | 0:00 / 0:00
+B 59 412 272 3 c=#fbf7ee r=999 o=0.9
+X 47 446 297 15 L P5 10 #62594f 0.6 0 - | TUTORIAL · BEFORE YOU START
+X 47 468 297 30 L OB 27.5 #141210 0 30 - | PROTECT YOUR GIFT
+X 47 505 297 40 L P4 14 #141210 0 20 - | A short walkthrough of the steps in Internet Identity, before you start.
+B 40 556 310 50 r=999 l=#141210/1.5
+X 40 571 310 20 C P6 16 #141210 0 0 - | Close tutorial`};
+(function(){var T=['Sign in','Recovery methods','Recovery email','Recovery phrase'];
+ T.forEach(function(t,i){var n=i+1,nx=n<4?'goid:R06i'+(n+1):'goid:R06d';
+  FIGDATA['R06i'+n]={title:' ',nochrome:1,acts:{},hits:[[24,96,342,724,nx]],lines:'# R06i'+n+' h=844 nohdr\nB 0 0 390 844 c=#f4f4f6\nB 0 0 390 44 c=#e4e4e8\nX 36 15 60 14 L P6 12 #62594f 0 0 - | gifty\nB 20 19 7 7 c=#ffd400 r=9999\nB 112 6 112 38 c=#f4f4f6 rr=10,10,0,0\nV 126 15 14 14 lock #141210\nX 142 15 60 14 L P6 12 #141210 0 0 - | id.ai\nX 28 56 334 32 L P5 11 #62594f 0.4 16 - | REFERENCE ONLY · THIS SCREEN BELONGS TO INTERNET IDENTITY\nB 28 96 334 724 r=24 l=#9a948a/1.5/dashed\nX 48 406 294 15 C P5 11 #62594f 0.4 0 - | II STEP '+n+' OF 4\nX 48 428 294 28 C P6 22 #141210 0 0 - | '+t+'\nX 48 470 294 40 C P4 14 #62594f 0 20 - | Blank placeholder. Behrad is sending the real II screen.\nX 48 780 294 17 C P4 12 #62594f 0 0 - | '+(n<4?'Tap to go to step '+(n+1):'Tap to go back to Gifty')}})})();
+/* Report an issue when there is no gift in context (Figma 1882:1257) */
+FIGDATA.M04g={title:' ',acts:{'Email support@giftylabs.io':'toast:Opens your email app, addressed to support@giftylabs.io.','Copy address':'toast:Copied support@giftylabs.io'},lines:`# M04g h=844
+hdr
+X 28 144 334 100 L OB 50 #141210 0 48 - | REPORT AN\\nISSUE.
+X 28 252 334 66 L P4 16 #141210 0 22 - | Tell us what went wrong and we’ll look into it. We’ll never ask for a recovery phrase or passcode, so don’t send one.
+B 28 337 334 135 c=#fbf7ee r=24 d=0,6,16,-2,#000000/0.1
+X 48 353 294 15 L P5 11 #62594f 0.8 0 - | WE’LL ADD, SO WE CAN FIND IT
+X 48 379 294 18 L P4 14 #141210 0 0 - | Screen · Your gift
+X 48 407 294 18 L P4 14 #141210 0 0 - | Time · Dec 2, 2026 · 9:41 AM
+X 48 435 294 18 L P4 14 #141210 0 0 - | App version · 0.9.0
+B 28 487 334 56 c=#141210 r=28 d=0,6,16,-2,#000000/0.1
+X 28 503 334 24 C P6 16 #fbf7ee 0 0 - | Email support@giftylabs.io
+B 28 559 334 56 r=28 l=#141210/1.5
+X 28 576 334 24 C P6 16 #141210 0 0 - | Copy address`};
