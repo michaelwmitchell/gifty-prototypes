@@ -114,7 +114,7 @@
     {id:'S06B',name:'Fund your gift · Path B',fn:figScreen('S06B'),next:'S06c',group:PB,node:'1646:1234'},
     {id:'S06c',name:'Your gift is funded · send it yourself',fn:figScreen('S06c'),next:'S06d',group:PB,node:'1646:1270'},
     {id:'S06cs',name:'Share sheet · Send it to Jamie',fn:function(){var b=figScreen('S06c')(),sh=figScreen('S06cs')();return {h:b.h,html:b.html+sh.html}},group:PB,node:'1651:293'},
-    {id:'S06d',name:'Variant · funded gift preview',fn:figScreen('S06d'),group:PB,node:'1646:1354'},
+    {id:'S06d',name:'Variant · funded gift preview',fn:figScreen('S06d'),mode:'hero',hero:function(){return {x:20,y:208,w:350,h:150,r:24}},group:PB,node:'1646:1354'},
     {id:'S08B',name:'Your gifts · Self sent filter',fn:figScreen('S08B'),group:PB,node:'1646:1290'}],
   recv:[
     {id:'R01',name:'Gift email',fn:emailScreen({trigger:'E01 · RECIPIENT · TRIGGER: Gift is fully paid and the sender chose Send by Gifty.',inbox:1,sender:'Uncle Chip',to:'set by the protocol (never a variable)',subject:'Uncle Chip sent you a birthday gift',pre:'See your gift right away. You only sign in when you open it.',head:'Uncle Chip sent you a gift.',note:'Happy birthday, Jamie! Hope this one kicks off something big.',lessons:'Unlocks after 1 short lesson',ret:'',btn:'View gift',h:848}),nochrome:1,next:'R02',group:RECV,node:'1646:1647'},

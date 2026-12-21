@@ -684,7 +684,7 @@ var FIGDATA={};
       if(k==='B'){if(y===118&&hh===4){barT++;if(op==null)barN++;continue}
         ad=fadapt1(x,w);var c=fkv(tok,'c'),g=fkv(tok,'g'),r=fkv(tok,'r'),rr=fkv(tok,'rr'),l=fkv(tok,'l'),d=fkv(tok,'d');
         st='left:'+ad[0]+'px;top:'+y+'px;width:'+ad[1]+'px;height:'+hh+'px;';
-        if(c)st+='background:'+fcol(c)+';'+(c==='#5b4a3a'&&y===0&&hh===540?(heroBG()?'background-image:url(&quot;'+heroBG()+'&quot;);background-size:cover;background-position:center;':(state.bgf&&state.bgf!=='off'&&bgBad?heroFB():'')):'');else if(g){var gs=g.split(',').map(function(s){var p=s.split('@');return fcol(p[0])+' '+(+p[1]*100)+'%'});st+='background:linear-gradient(180deg,'+gs.join(',')+');'}else if(tok.indexOf('img')>0)st+='background:#d8cfbb;';
+        if(c)st+='background:'+fcol(c)+';'+(c==='#5b4a3a'&&y===0&&hh===540?(heroBG()?'background-image:url(&quot;'+heroBG()+'&quot;);background-size:cover;background-position:center;':(state.bgf&&state.bgf!=='off'&&bgBad?heroFB():'')):'');else if(g){var gs=g.split(',').map(function(s){var p=s.split('@');return fcol(p[0])+' '+(+p[1]*100)+'%'});st+='background:linear-gradient(180deg,'+gs.join(',')+');'}else if(tok.indexOf('img')>0)st+=(function(){var e=(typeof curEnt==='function')&&curEnt();return e&&e.id==='S06d'&&typeof heroBG==='function'&&heroBG()?'background:url(&quot;'+heroBG()+'&quot;) center/cover;':'background:#d8cfbb;'})();
         if(r)st+='border-radius:'+(+r>=9999?'50%':r+'px')+';';else if(rr)st+='border-radius:'+rr.split(',').map(function(v){return v+'px'}).join(' ')+';';
         if(l){var lp=l.split('/');st+='border:'+lp[1]+'px solid '+fcol(lp[0])+';box-sizing:border-box;'}
         if(d){var dp=d.split(',');st+='box-shadow:'+dp[0]+'px '+dp[1]+'px '+dp[2]+'px '+dp[3]+'px '+fcol(dp[4])+';'}
@@ -3571,7 +3571,7 @@ var EXPDATA=[{"id": "YGc1", "node": "3477:66777", "name": "Current · Sent · Mo
     {id:'S06B',name:'Fund your gift · Path B',fn:figScreen('S06B'),next:'S06c',group:PB,node:'1646:1234'},
     {id:'S06c',name:'Your gift is funded · send it yourself',fn:figScreen('S06c'),next:'S06d',group:PB,node:'1646:1270'},
     {id:'S06cs',name:'Share sheet · Send it to Jamie',fn:function(){var b=figScreen('S06c')(),sh=figScreen('S06cs')();return {h:b.h,html:b.html+sh.html}},group:PB,node:'1651:293'},
-    {id:'S06d',name:'Variant · funded gift preview',fn:figScreen('S06d'),group:PB,node:'1646:1354'},
+    {id:'S06d',name:'Variant · funded gift preview',fn:figScreen('S06d'),mode:'hero',hero:function(){return {x:20,y:208,w:350,h:150,r:24}},group:PB,node:'1646:1354'},
     {id:'S08B',name:'Your gifts · Self sent filter',fn:figScreen('S08B'),group:PB,node:'1646:1290'}],
   recv:[
     {id:'R01',name:'Gift email',fn:emailScreen({trigger:'E01 · RECIPIENT · TRIGGER: Gift is fully paid and the sender chose Send by Gifty.',inbox:1,sender:'Uncle Chip',to:'set by the protocol (never a variable)',subject:'Uncle Chip sent you a birthday gift',pre:'See your gift right away. You only sign in when you open it.',head:'Uncle Chip sent you a gift.',note:'Happy birthday, Jamie! Hope this one kicks off something big.',lessons:'Unlocks after 1 short lesson',ret:'',btn:'View gift',h:848}),nochrome:1,next:'R02',group:RECV,node:'1646:1647'},
