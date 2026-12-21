@@ -26,7 +26,7 @@ var PV_T={W:770,cx:32,p:35,tw:700,hh:675,fe:14,
  gap2:20,gapL:80,ln:{w:312.5,h:347.5,step:327.5,art:[12.5,12.5,287.5,175],glow:[40,12.5,232,175],pc:[127.7,72,57],pi:[144,87.5,26],ch:[25,25,82,30],cx:9,cy:6,du:[266,161.5],ti:[20,207.5,272.5],ds:[20,238.5,272.5],pk:[20,307.5,178]},
  lhdr:{sub:82,cta:32.5},cta:{h:70,gap:16},rdy:92,ban:{h:[48,56],gap:20},ac:{w:344.2,h:173.5,x2:357.1,dy:189.5,tl:[20,20,50],ic:[31,31,28],lk:[303.4,22,20.8],ti:[20,87.5],ds:[20,117.5]},
  ft:{g:64,u:56,d:48,end:25},fsz:16,bm:14};
-function pvLines(v,M,live){var sealed=v==='b'||v==='d',les=v==='a'||v==='b',claim=v==='c',L=[],W=M.W,p=M.p,tw=M.tw,y;
+function pvLines(v,M,live){var r5=v.charAt(0)==='5',w5=v.charAt(1),dn=r5&&(w5==='a'||w5==='b'),sealed=v==='b'||v==='d',les=v==='a'||v==='b',claim=v==='c'||r5,L=[],W=M.W,p=M.p,tw=M.tw,y;
  function B(x,y,w,h,e){L.push('B '+x+' '+y+' '+w+' '+h+(e?' '+e:''))}
  function T(x,y,w,h,al,f,fs,c,ls,lh,s,u){L.push('X '+x+' '+y+' '+w+' '+h+' '+al+' '+f+' '+fs+' '+c+' '+(ls||0)+' '+(lh||0)+' '+(u?'u':'-')+' | '+s)}
  function V(x,y,w,h,n,c){L.push('V '+x+' '+y+' '+w+' '+h+' '+n+' '+(c||'#141210'))}
@@ -38,9 +38,10 @@ function pvLines(v,M,live){var sealed=v==='b'||v==='d',les=v==='a'||v==='b',clai
  B(M.cl[0],M.cl[1],M.cl[2],M.cl[2],'c=#fbf7ee r=9999 '+SH1);
  if(live){var mc=M.cl[0]+M.cl[2]/2,mt=M.cl[1]+M.cl[2]/2;[-6,0,6].forEach(function(o){B(mc-10,mt+o-1.25,20,2.5,'c=#141210 r=2')});hits.push([M.cl[0],M.cl[1],M.cl[2],M.cl[2],'menu'])}
  else{V(M.cl[0]+M.cl[2]/2-8,M.cl[1]+M.cl[2]/2-8,16,16,'close');hits.push([M.cl[0],M.cl[1],M.cl[2],M.cl[2],'pclose'])}
+ if(r5&&w5!=='a'){var pt=w5==='d'?'READY TO CLAIM':'UNSEALED · SEP 24, 2027',pw=w5==='d'?160:221;B(p-1,M.eb[0]-47.5,pw,33,'c=#ffd000 r=999');T(p+13,M.eb[0]-40,pw-20,21,'L','P6',14,IN,1.1,0,pt)}
  T(p,M.eb[0],364,M.eb[1],'L','P5',fe,CR,1.4,0,'FOR YOUR BIRTHDAY · FROM UNCLE CHIP');
  T(p,M.hd[0],tw,M.hd[1],'L','OB',M.hd[2],CR,0,M.hd[3],'HAPPY\\nBIRTHDAY,\\nJAMIE!');
- T(p,M.sb[0],tw,M.sb[1],'L','P4',M.sb[2],CR,0,M.sb[3],'Uncle Chip sent you $100 of Bitcoin.');
+ T(p,M.sb[0],tw,M.sb[1],'L','P4',M.sb[2],CR,0,M.sb[3],r5?{a:'Lessons done. It\'s yours to claim.',b:'Lessons done. Matured and unsealed.',c:'Matured and unsealed. It’s yours to claim.',d:'Ready to claim, whenever you like.'}[w5]:'Uncle Chip sent you $100 of Bitcoin.');
  var vd=M.vd;B(vd.x,vd.y,vd.w,vd.h,'r=999 l=#fbf7ee/1.6');V(vd.ix,vd.iy,vd.is,vd.is,'play',CR);T(vd.tx,vd.ty,vd.tw,21,'L','P5',vd.fs,CR,0,0,'Gifty welcome video');
  hits.push([vd.x,vd.y,vd.w,vd.h,'toast:The welcome video plays in the real app.']);
  /* gift card */
@@ -53,10 +54,10 @@ function pvLines(v,M,live){var sealed=v==='b'||v==='d',les=v==='a'||v==='b',clai
  T(p+g.us[0],y+g.us[1],40,21,'L','P6',14,IN,0,0,'USD');
  T(p+g.bt[0],y+g.bt[1],160,24,'L','P4',g.bt[2],MU,0,0,'0.001205 BTC');T(p+g.st[0],y+g.st[1],240,20,'L','P4',14,MU,0,19.6,'120,500 sat at today\'s rate');
  y+=g.h+M.nt.gap;
- if(claim){B(p,y,tw,M.cta.h,'c=#141210 r=36.4 '+SH1);T(p,y+M.cta.h/2-15,tw,30,'C','P6',20,CR,0,0,'Claim your $100');hits.push([p,y,tw,M.cta.h,live?'next':'toast:Claiming is disabled in a preview.']);y+=M.cta.h+(M.W>900?36:M.nt.gap)}
+ if(claim){B(p,y,tw,M.cta.h,'c=#141210 r=36.4 '+SH1);T(p,y+M.cta.h/2-15,tw,30,'C','P6',20,CR,0,0,r5?'Claim your ≈$100':'Claim your $100');hits.push([p,y,tw,M.cta.h,live?'next':'toast:Claiming is disabled in a preview.']);y+=M.cta.h+(M.W>900?36:M.nt.gap)}
  var n=M.nt;B(p,y,tw,n.h,'c=#fbf7ee r=24 '+SH3);T(p+n.e[0],y+n.e[1],tw-60,24,'L','P5',fe,MU,1.4,0,'A NOTE FROM UNCLE CHIP');
  T(p+n.b[0],y+n.b[1],tw-60,26,'L','P4',n.bs,IN,0,26.1,'Happy birthday, Jamie! Hope this one kicks off something big.');T(p+n.s[0],y+n.s[1],120,20,'L','P6',16,IN,0,20,'Uncle Chip');
- y+=n.h;
+ y+=n.h;var noteEnd=y;
  function sec(y,e,h2,sub){T(p,y,tw,24,'L','P5',fe,IN,1.4,0,e);T(p,y+M.gl.h2o,tw,M.gl.h2h,'L','OB',M.gl.h2fs,IN,0,M.gl.h2lh,h2);T(p,y+M.gl.subo,tw,M.gl.subh,'L','P4',M.gl.subfs,IN,0,23.2,sub)}
  y+=M.gl.gap;var gy=y;sec(y,'YOUR GIFT, AT A GLANCE','THE NUMBERS\\nWORTH WATCHING.','What your gift is worth right now. The value moves with the price of Bitcoin.');
  y=gy+M.gl.vc;var c=M.vc,iw=tw-2*c.e;
@@ -73,10 +74,12 @@ function pvLines(v,M,live){var sealed=v==='b'||v==='d',les=v==='a'||v==='b',clai
   T(p+s.eb,y+s.mt,320,20,'L','P6',16,IN,0,20,'Let it mature before you claim it.');
   if(v==='b'){T(p+s.eb,y+s.aft,300,24,'L','P5',fe,MU,1.4,0,'AND AFTER 3 SHORT LESSONS');bars(y+s.ab);T(p+s.eb,y+s.at,400,20,'L','P4',14,MU,0,19.6,'0 of 3 done. Uncle Chip picked these for you.')}
   y+=ch+M.gapL}
+ else if(dn){var k=M.uk,bw=M.uk.bar[1];B(p,y,tw,k.h,'c=#fbf7ee r=24 '+SH1);T(p+M.vc.e,y+M.vc.e,200,24,'L','P5',fe,MU,1.4,0,'UNLOCKED');T(p+M.vc.e,y+k.t,400,25,'L','P6',20,IN,0,25,w5==='a'?'All 3 lessons done':'Matured and unsealed');for(var bi=0;bi<3;bi++)B(p+M.vc.e+bi*(bw+k.bar[2]),y+k.bar[0],bw,6,'c=#141210 r=3');T(p+M.vc.e,y+k.pb,460,20,'L','P4',14,MU,0,19.6,w5==='a'?'3 of 3 done. It\'s yours to claim.':'Matured Sep 24, 2027. 3 of 3 lessons done.');y+=k.h+M.gapL}
  else if(les){var k=M.uk;B(p,y,tw,k.h,'c=#fbf7ee r=24 '+SH1);T(p+M.vc.e,y+M.vc.e,200,24,'L','P5',fe,MU,1.4,0,'WHEN IT UNLOCKS');T(p+M.vc.e,y+k.t,300,25,'L','P6',20,IN,0,25,'After 3 short lessons');bars(y+k.bar[0]);T(p+M.vc.e,y+k.pb,420,20,'L','P4',14,MU,0,19.6,'0 of 3 done. Uncle Chip picked these for you.');y+=k.h+M.gapL}
  else y+=M.gapL-M.gap2;
  /* lessons */
- if(les)sec(y,'LEARN & UNLOCK','THREE SHORT LESSONS BEFORE YOUR GIFT UNLOCKS.','Each takes a few minutes. Finish all three and you\'re ready to claim it, spend it or pass it on.');
+ if(dn)sec(y,'LEARN & UNLOCK',w5==='a'?'YOU FINISHED\\nALL THREE!':'LESSONS DONE.\\nGIFT UNSEALED.',w5==='a'?'Rewatch any of them whenever you like.':'Your gift reached its maturation date and is now unsealed. Tap Claim whenever you’re ready.');
+ else if(les)sec(y,'LEARN & UNLOCK','THREE SHORT LESSONS BEFORE YOUR GIFT UNLOCKS.','Each takes a few minutes. Finish all three and you\'re ready to claim it, spend it or pass it on.');
  else sec(y,'CRYPTO 101','BUILD YOUR\\nKNOWLEDGE.','From how Bitcoin works to what you can do with yours. Short lessons, watch any, anytime.');
  var ly=y+M.gl.car,ln=M.ln,i,lessons=[['Lesson 01','4:10','What is bitcoin, really?','A plain-English look at what you now own.'],['Lesson 02','3:45','Why only 21 million exist','Why a fixed supply matters, in a few minutes.'],['Lesson 03','5:02','Keys, not accounts','How holding bitcoin works, and how to keep it safe.']];
  for(i=0;i<3;i++){var q=lessons[i],x=p+i*ln.step;if(x>=W)break;
@@ -84,7 +87,7 @@ function pvLines(v,M,live){var sealed=v==='b'||v==='d',les=v==='a'||v==='b',clai
   B(x+ln.pc[0],ly+ln.pc[1],ln.pc[2],ln.pc[2],'c=#ffd000 r=9999');V(x+ln.pi[0],ly+ln.pi[1],ln.pi[2],ln.pi[2],'play');
   B(x+ln.ch[0],ly+ln.ch[1],ln.ch[2],ln.ch[3],'c=#fbf7ee r=999');T(x+ln.ch[0]+ln.cx,ly+ln.ch[1]+ln.cy,ln.ch[2]-14,21,'L','P6',14,IN,0,0,q[0]);
   T(x+ln.du[0],ly+ln.du[1],30,18,'L','P4',12,CR,0,0,q[1]);T(x+ln.ti[0],ly+ln.ti[1],ln.ti[2],23,'L','P6',18,IN,0,23.4,q[2]);T(x+ln.ds[0],ly+ln.ds[1],ln.ds[2],40,'L','P4',14,MU,0,19.6,q[3]);
-  T(x+ln.pk[0],ly+ln.pk[1],ln.pk[2],21,'L','P5',14,MU,1.3,0,les?'PICKED BY UNCLE CHIP':'RECOMMENDED');
+  T(x+ln.pk[0],ly+ln.pk[1],ln.pk[2],21,'L','P5',14,dn?'#2f6b47':MU,1.3,0,dn?'DONE':les?'PICKED BY UNCLE CHIP':'RECOMMENDED');
   hits.push([x,ly,ln.w,ln.h,'lesson:'+(i+1)])}
  y=ly+ln.h+M.lhdr.cta;
  if(les){B(p,y,tw,M.cta.h,'c=#141210 r=36.4 '+SH1);T(p,y+M.cta.h/2-15,tw,30,'C','P6',20,CR,0,0,'Start lesson 1');hits.push([p,y,tw,M.cta.h,live?'goid:R04':'lesson:1']);y+=M.cta.h+M.cta.gap}
@@ -93,7 +96,7 @@ function pvLines(v,M,live){var sealed=v==='b'||v==='d',les=v==='a'||v==='b',clai
  sec(y,"WHEN YOU'RE READY",'WHAT YOU CAN\\nDO WITH IT.','');L.pop();
  var by=y+M.gl.subo,two=claim||v==='b'||v==='d'&&false,bh=(claim||v==='b')?M.ban.h[1]:M.ban.h[0];
  B(p,by,tw,bh,'c=#faf0d1 r=13');B(p+12,by+(bh-36.4)/2,36.4,36.4,'r=9999 l=#141210/2');V(p+21,by+(bh-18)/2,18,18,claim?'tick':'lock');
- if(claim){T(p+60.4,by+8,tw-80,22,'L','P5',16,IN,0,22.4,"It's yours");T(p+60.4,by+30,tw-80,22,'L','P4',16,MU,0,22.4,'Choose what to do with it.')}
+ if(claim){T(p+60.4,by+8,tw-80,22,'L','P5',16,IN,0,22.4,dn?'Unlocked':"It's yours");T(p+60.4,by+30,tw-80,22,'L','P4',16,MU,0,22.4,'Choose what to do with it.')}
  else if(v==='b'){T(p+60.4,by+8,tw-80,22,'L','P5',16,IN,0,22.4,'Unlocks Sep 24, 2027');T(p+60.4,by+30,tw-80,22,'L','P4',16,MU,0,22.4,'after your 3 lessons')}
  else if(v==='d')T(p+60.4,by+(bh-22)/2+1,tw-80,22,'L','P5',16,IN,0,22.4,'Unlocks Sep 24, 2027');
  else T(p+60.4,by+(bh-22)/2+1,tw-80,22,'L','P5',16,IN,0,22.4,'Unlocks when you finish your 3 lessons');
@@ -108,7 +111,7 @@ function pvLines(v,M,live){var sealed=v==='b'||v==='d',les=v==='a'||v==='b',clai
  T(p,y,tw,46,'C','P7',16,IN,0,23.2,'New to this? \\n{P4 16 #141210}The {P6 16 #141210}Gifty welcome video{P4 16 #141210} covers it in two minutes.');
  T(p,y+M.ft.u,tw,22,'C','P4',16,'#14120f',0,22.4,'Uncle Chip via Gifty · app.giftylabs.io');
  T(p,y+M.ft.u+M.ft.d,tw,24,'C','P6',16,IN,0,0,'Delete my details',1);hits.push([p+tw/2-90,y+M.ft.u+M.ft.d-8,180,40,'goid:D02']);
- return {lines:L.join('\n'),hits:hits,h:Math.ceil(y+M.ft.u+M.ft.d+24+M.ft.end)}}
+ return {lines:L.join('\n'),hits:hits,h:Math.ceil(y+M.ft.u+M.ft.d+24+M.ft.end),ne:noteEnd}}
 function pvWide(v){var Wp=K>1.27?1280:834,M=Wp===1280?PV_D:PV_T,r=pvLines(v,M),gk='PVW'+v+(Wp===1280?'D':'T'),bd=s03(),s={K:K,CW:CW,SW:SW,B:B,W:WIDE},o;
  FIGDATA[gk]={title:'',acts:{},nochrome:1,hits:r.hits,lines:'# '+gk+' h='+r.h+'\n'+r.lines};
  K=1;CW=390;SW=Wp;B=0;WIDE=false;
@@ -128,7 +131,7 @@ function prevHero(){if(!WIDE)return {x:0,y:44,w:390,h:540,r:0};var Wp=K>1.27?128
 
 /* Receive R03 family on tablet/desktop: full page from the same Figma measurements as the preview modal
    (Figma 1764:3422 / 1764:1802 / 1764:2012 / 1764:2182 tablet, 1764:3744 / 3940 / 4150 / 4320 desktop: content x 67 / 156.4). */
-function recvWide(v){var Wp=K>1.27?1280:834,M=Wp===1280?PV_D:PV_T,r=pvLines(v,M,1),gk='RVW'+v+(Wp===1280?'D':'T'),s={K:K,CW:CW,SW:SW,B:B,W:WIDE},o;
+function recvWide(v){var Wp=K>1.27?1280:834,M=Wp===1280?PV_D:PV_T,r=v==='r2'?r2Lines(M):pvLines(v,M,1),gk='RVW'+v+(Wp===1280?'D':'T'),s={K:K,CW:CW,SW:SW,B:B,W:WIDE},o;
  FIGDATA[gk]={title:'',acts:{},nochrome:1,hits:r.hits,lines:'# '+gk+' h='+r.h+'\n'+r.lines};
  K=1;CW=390;SW=M.W;B=0;WIDE=false;
  try{o=figScreen(gk)()}finally{K=s.K;CW=s.CW;SW=s.SW;B=s.B;WIDE=s.W}
@@ -140,3 +143,15 @@ function recvWide(v){var Wp=K>1.27?1280:834,M=Wp===1280?PV_D:PV_T,r=pvLines(v,M,
  return {h:Math.ceil(r.h/s.K),html:fr}}
 function recvHero(){if(!WIDE)return null;var Wp=K>1.27?1280:834,M=Wp===1280?PV_D:PV_T;return {x:-B,y:0,w:Wp/K,h:M.hh/K,r:0,cw:SW}}
 function recvFn(v,key){var base=figScreen(key);return function(){return WIDE?recvWide(v):base()}}
+
+/* R02 (gift preview with the identity steps) on tablet/desktop: the R03 top half, then the WHAT HAPPENS NEXT card. */
+function r2Lines(M){var r=pvLines('a',M,1),a=r.lines.split('\n'),i=a.findIndex(function(l){return l.indexOf('YOUR GIFT, AT A GLANCE')>0}),L=a.slice(0,i),p=M.p,tw=M.tw,y=r.ne+M.nt.gap,IN='#141210',MU='#62594f',hits=r.hits.filter(function(h){return h[1]<r.ne});
+ function B(x,y,w,h,e){L.push('B '+x+' '+y+' '+w+' '+h+(e?' '+e:''))}
+ function T(x,y,w,h,al,f,fs,c,ls,lh,s){L.push('X '+x+' '+y+' '+w+' '+h+' '+al+' '+f+' '+fs+' '+c+' '+(ls||0)+' '+(lh||0)+' - | '+s)}
+ var steps=[['Confirm it’s you','So we know your gift landed in the right hands. Your email is Gmail, so it’s quick: choose your Google account, then tap Allow to share your email. Using a different email? Internet Identity opens instead. Make a passkey with Face ID or your fingerprint.',96],['Watch 3 short lessons','Uncle Chip picked them. A few minutes each.',48],['Claim it','It’s yours to keep, spend or pass on.',48]];
+ var ch=36+30+steps.reduce(function(a,q){return a+q[2]+40},0);B(p,y,tw,ch,'c=#fbf7ee r=24 d=0,12,30,-4,#000000/0.2');T(p+28,y+28,300,21,'L','P5',14,MU,1.4,0,'WHAT HAPPENS NEXT');
+ var sy=y+70;steps.forEach(function(q,k){B(p+28,sy,36,36,'c=#141210 r=9999');T(p+28,sy+7,36,22,'C','P6',16,'#fbf7ee',0,0,String(k+1));T(p+80,sy+4,tw-120,26,'L','P6',20,IN,0,26,q[0]);T(p+80,sy+36,tw-120,q[2],'L','P4',16,MU,0,24,q[1]);sy+=q[2]+40});
+ y+=ch+M.nt.gap;B(p,y,tw,M.cta.h,'c=#141210 r=36.4');T(p,y+M.cta.h/2-15,tw,30,'C','P6',20,'#fbf7ee',0,0,'Open your gift');hits.push([p,y,tw,M.cta.h,'next']);y+=M.cta.h+24;
+ T(p,y,tw,48,'C','P4',16,IN,0,24,'Just looking doesn’t open your gift or start any clock. Nothing changes until you tap {P6 16 #141210}Open your gift{P4 16 #141210}.');y+=72;
+ T(p,y,tw,22,'C','P4',14,MU,0,0,'Uncle Chip via Gifty  ·  app.giftylabs.io');
+ return {lines:L.join('\n'),hits:hits,h:Math.ceil(y+60)}}
