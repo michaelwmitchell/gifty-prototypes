@@ -32,16 +32,20 @@
   function soonPill(x,y,w,h,s){return box(x,y,w,h,{bg:'#e0dbd0',r:h/2,in:tx(0,(h-s*1.5)/2,'Soon',{f:5,s:s,c:MU,w:w,a:'c'})})}
   /* Dock-style circular asset picker, driven live by initDock() in drawer.js: drag, fling, tap-to-centre, snap, and it glides back to Bitcoin. Every layer is centred in its tile. */
   var DKBIG='0 8px 20px -3px rgba(0,0,0,.14)',DKSM='0 5px 14px -2px rgba(0,0,0,.1)';
+  window.__pickAsset=function(k){state.asset=k;render()};
+  function curAsset(){return state.asset||'btc'}
   function dkCard(a,selected,i,c){
-    var btc=a.k==='btc',att=btc?(selected?'':'data-act="pick" data-n="Bitcoin"'):'data-act="soon" data-n="'+a.n+'"';
-    var big=btc&&selected?box(0,0,124,124,{bg:IN,r:28.8,clip:1,in:box(39.9,25.7,44.3,44.3,{in:BTC})+tx(0,73.3,'Bitcoin',{f:6,s:16.6,c:CR,w:124,a:'c'})})
+    var btc=a.k==='btc',on=selected&&a.k===curAsset(),att=on?'':(btc?'data-act="pick" data-n="Bitcoin"':'data-act="soon" data-n="'+a.n+'"');
+    var nm=(a.k==='eth'||a.k==='icp'||a.k==='sol'||a.k==='xrp'||a.k==='gold')&&on;
+    var big=on?box(0,0,124,124,{bg:IN,r:28.8,clip:1,in:(btc?box(39.9,25.7,44.3,44.3,{in:BTC})+tx(0,73.3,'Bitcoin',{f:6,s:16.6,c:CR,w:124,a:'c'}):aIcon(a.k,1,39.7)+tx(0,66.4,a.n,{f:6,s:16.6,c:CR,w:124,a:'c'})+box(25.5,92,73,22,{bg:'rgba(255,255,255,.16)',r:11,in:tx(0,(22-15)/2,'Soon',{f:5,s:10,c:CR,w:73,a:'c'})}))})
       :box(0,0,124,124,{bg:CR,r:28.8,sh:DKBIG,clip:1,in:aIcon(a.k,1,39.7)+tx(0,66.4,a.n,{f:6,s:16.6,c:IN,w:124,a:'c'})+(btc?'':soonPill(25.5,92,73,22,10)),attr:att});
-    var sm=box(14,14,96,96,{bg:selected&&btc?IN:CR,r:22.3,sh:DKSM,clip:1,in:(btc&&selected?box(25.7,16.5,44.6,44.6,{in:BTC})+tx(0,62.8,'Bitcoin',{f:6,s:11.1,c:CR,w:96,a:'c'}):aIcon(a.k,1,25.7)+tx(0,57.4,a.n,{f:6,s:11.1,c:MD,w:96,a:'c'})+(btc?'':soonPill(22,73.7,52,19,7.7))),attr:att});
-    return '<div class="dk2" data-i="'+i+'" data-c="'+c+'" style="left:0;top:0;width:124px;height:124px;will-change:transform"><div class="vb" style="left:0;top:0;width:124px;height:124px">'+big+'</div><div class="vs" style="left:0;top:0;width:124px;height:124px">'+sm+'</div></div>'}
+    var sm=box(14,14,96,96,{bg:on?IN:CR,r:22.3,sh:DKSM,clip:1,in:(on&&btc?box(25.7,16.5,44.6,44.6,{in:BTC})+tx(0,62.8,'Bitcoin',{f:6,s:11.1,c:CR,w:96,a:'c'}):aIcon(a.k,1,25.7)+tx(0,57.4,a.n,{f:6,s:11.1,c:on?CR:MD,w:96,a:'c'})+(btc?'':soonPill(22,73.7,52,19,7.7))),attr:att});
+    return '<div class="dk2" data-i="'+i+'" data-c="'+c+'" data-k="'+a.k+'" style="left:0;top:0;width:124px;height:124px;will-change:transform"><div class="vb" style="left:0;top:0;width:124px;height:124px">'+big+'</div><div class="vs" style="left:0;top:0;width:124px;height:124px">'+sm+'</div></div>'}
   function assetCarousel(y,selected){
     var out='',i,c,m=WIDE?fadeMask(FADE):'';
     for(c=0;c<3;c++)for(i=0;i<6;i++)out+=dkCard(ORDER[i],selected,i,c);
-    return '<div data-dock="1" data-sel="'+(selected?1:0)+'" data-sw="'+SW+'" style="left:'+(-B)+'px;top:'+y+'px;width:'+SW+'px;height:124px;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;'+(WIDE?'-webkit-mask-image:'+m+';mask-image:'+m+';':'')+'">'+out+'</div>'+glass(-B,y,SW,124)}
+    var st=selected?Math.max(0,ORDER.map(function(o){return o.k}).indexOf(curAsset())):0;
+    return '<div data-dock="1" data-start="'+st+'" data-sel="'+(selected?1:0)+'" data-sw="'+SW+'" style="left:'+(-B)+'px;top:'+y+'px;width:'+SW+'px;height:124px;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;'+(WIDE?'-webkit-mask-image:'+m+';mask-image:'+m+';':'')+'">'+out+'</div>'+glass(-B,y,SW,124)}
   /* Occasion chips: scrolls from the very edge of the screen; first chip still lines up with the 28px margin */
   function stagDock(h){var i=0,lv=0;return h.replace(/<div style="left:/g,function(){return '<div class="cc dk" style="--d:'+Math.min(i++*35,420)+'ms;left:'})}
   function stagChips(h){var seen=[];return h.replace(/<div (class="t" )?style="left:([\d.]+)px/g,function(m,c,l){var i=seen.indexOf(l);if(i<0){seen.push(l);i=seen.length-1}return '<div class="'+(c?'t ':'')+'cc" style="--d:'+(i*55)+'ms;left:'+l+'px'})}
@@ -228,7 +232,7 @@
     if(k==='next')goNext();
     else if(k==='back')goBack();
     else if(k==='pclose'){hist=hist.filter(function(q){return !/^P03/.test(q.id)});go('send','S03',0)}
-    else if(k==='pick'){state.dock=0;state.id='S01b';render()}
+    else if(k==='pick'){state.dock=0;state.asset='btc';state.id='S01b';render()}
     else if(k==='soon')toast((a.dataset.n||'That asset')+' is coming soon. Bitcoin only for now.');
     else if(k==='need')toast('Choose a gift first.');
     else if(k==='amt'){state.amt=+a.dataset.v;state.amtSet=1;render()}else if(k==='needamt')toast('Choose an amount first.')

@@ -60,7 +60,7 @@
   function dkS(d){var a=Math.min(12,Math.abs(d)),k=Math.floor(a),f=a-k;return DKS[k]+(DKS[k+1]-DKS[k])*f}
   function initDock(){var box=document.querySelector('[data-dock]');if(!box||box._ok)return;box._ok=1;
     var cards=[].slice.call(box.querySelectorAll('.dk2')),sel=box.dataset.sel==='1',SWd=+box.dataset.sw||390,UNIT=100;
-    var p=0,v=0,T=0,drag=0,x0=0,p0=0,moved=0,raf=0,last=0,hist=[],idle=0,lastR=0,pid=-1,cap=0;
+    var START=+box.dataset.start||0,p=START,v=0,T=START,drag=0,x0=0,p0=0,moved=0,raf=0,last=0,hist=[],idle=0,lastR=0,pid=-1,cap=0;
     function draw(){var cx=SWd/2;cards.forEach(function(el){var u=(+el.dataset.i)+6*(+el.dataset.c),d=((u-p+9)%18+18)%18-9,ad=Math.abs(d);
         if(ad>8.4){el.style.display='none';return}el.style.display='';
         var sz=dkS(d),vb=el.children[0],vs=el.children[1],ob=Math.max(0,1-ad*2),os=Math.min(1,ad*2.2),lift=drag&&ad<.5?1.03:1;
@@ -75,7 +75,7 @@
         if(Math.abs(T-p)<.0015&&Math.abs(v)<.02){p=T;v=0;draw();raf=0;settled();return}}
       draw();raf=requestAnimationFrame(tick)}
     function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
-    function settled(){clearTimeout(idle);if(!sel)return;var home=Math.round(p/6)*6;if(home!==Math.round(p))idle=setTimeout(function(){if(alive()&&!drag){T=home;run()}},1700)}
+    function settled(){clearTimeout(idle);if(!sel)return;var ci=((Math.round(p)%6)+6)%6,cc=cards.filter(function(c){return +c.dataset.i===ci})[0];if(cc&&cc.dataset.k!==(state.asset||'btc')&&window.__pickAsset){window.__pickAsset(cc.dataset.k);return}var home=START+Math.round((p-START)/6)*6;if(home!==Math.round(p))idle=setTimeout(function(){if(alive()&&!drag){T=home;run()}},1700)}
     function glideTo(n){clearTimeout(idle);T=n;run()}
     box.addEventListener('pointerdown',function(e){if(e.button>0)return;clearTimeout(idle);drag=1;moved=0;x0=e.clientX;p0=p;v=0;hist=[[performance.now(),e.clientX]];pid=e.pointerId;cap=0;run()});
     box.addEventListener('pointermove',function(e){if(!drag)return;var dx=(e.clientX-x0)/SC;moved=Math.max(moved,Math.abs(dx));if(moved>5){if(!cap){cap=1;try{box.setPointerCapture(pid)}catch(er){}}p=p0-dx/UNIT;hist.push([performance.now(),e.clientX]);if(hist.length>6)hist.shift()}});
