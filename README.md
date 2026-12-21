@@ -56,3 +56,8 @@ C01–C06 and W01c are drawn from the Figma wide frames: `figma-export/w_tablet.
 - **Your gifts (S08/R08) rebuilt** from Figma 3682:2632 / 2746 / 2816 / 2930 / 3000 / 3114: `ledgerWide()` in `src/screens3.js` is now the single builder for mobile, tablet (2 cols) and desktop (3 cols). Search box, chips (scroller on mobile), tiered status pills with icons, Recover / Gift details / Top up / Claim buttons. Old `buildS08/buildR08` in figdata.js are unused.
 - **Edge fade E** (progressive blur + yellow fade) for the occasion row and the asset carousel at all sizes: `edgeFade()` at the end of `src/drawer.js`. The occasion row also drags with the mouse now.
 - S06d (funded gift preview) is a hero zone and plays the occasion celebration.
+
+## Dec 21 (later)
+- S03 message text is 16px / 23.2 (was 18px and clipped in the card), per comment sheet.
+- R03, R03b, R03c, R03d on tablet/desktop are full pages built by `recvWide()` in `src/prev.js` from the same Figma measurements as the preview modal (content x 67 tablet, 156.4 desktop). Fixes the broken "What you can do with it" grid. R05 family still uses the generic wide adapter.
+- Gift tag on the preview/receive card follows the occasion (`occSub` maps "Happy birthday!").

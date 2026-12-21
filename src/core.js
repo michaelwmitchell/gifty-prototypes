@@ -121,13 +121,13 @@
     {id:'R02',name:'Gift preview · identity steps explained',fn:figScreen('R02'),nochrome:1,group:RECV,node:'1646:3191',next:'R02c'},
     {id:'R02b',name:'Internet Identity (non-Gmail)',fn:figScreen('R02b'),nochrome:1,next:'R03',group:RECV,node:'1646:3265'},
     {id:'R02c',name:'Welcome back · sign in the way you did last time',fn:r02c,group:RECV,node:'1646:1677',next:'R03'},
-    {id:'R03',mode:'hero',name:'Your gift · lessons to unlock',fn:figScreen('R03a'),next:'R04',nochrome:1,group:RECV,node:'1646:1718'},
+    {id:'R03',mode:'hero',name:'Your gift · lessons to unlock',fn:recvFn('a','R03a'),hero:recvHero,wnc:1,next:'R04',nochrome:1,group:RECV,node:'1646:1718'},
     {id:'R04',name:'Lesson · first play',fn:figScreen('R04'),next:'R04b',group:RECV,node:'1646:1700'},
     {id:'R04b',name:'Lesson · video finished',fn:figScreen('R04b'),next:'R05',group:RECV,node:'1646:3689'},
     {id:'R05',name:'Your gift · lessons done, ready to claim',fn:figScreen('R05'),next:'R06',group:RECV,node:'1646:1913'},
-    {id:'R03b',mode:'hero',name:'Sealed until a date + lessons',fn:figScreen('R03b'),nochrome:1,group:VAR,node:'1646:2141'},
-    {id:'R03c',mode:'hero',name:'No lessons, no date, claimable now',fn:figScreen('R03c'),nochrome:1,group:VAR,node:'1646:2552'},
-    {id:'R03d',mode:'hero',name:'Sealed, lessons optional',fn:figScreen('R03d'),nochrome:1,group:VAR,node:'1646:2350'},
+    {id:'R03b',mode:'hero',name:'Sealed until a date + lessons',fn:recvFn('b','R03b'),hero:recvHero,wnc:1,nochrome:1,group:VAR,node:'1646:2141'},
+    {id:'R03c',mode:'hero',name:'No lessons, no date, claimable now',fn:recvFn('c','R03c'),hero:recvHero,wnc:1,nochrome:1,group:VAR,node:'1646:2552'},
+    {id:'R03d',mode:'hero',name:'Sealed, lessons optional',fn:recvFn('d','R03d'),hero:recvHero,wnc:1,nochrome:1,group:VAR,node:'1646:2350'},
     {id:'R05b',name:'Lessons done + matured, unsealed',fn:figScreen('R05b'),next:'R06',group:VAR,node:'1646:2721'},
     {id:'R05c',name:'Matured, unsealed, no lessons',fn:figScreen('R05c'),next:'R06',group:VAR,node:'1646:2899'},
     {id:'R05d',name:'No lessons, no claim date, claimable',fn:figScreen('R05d'),next:'R06',group:VAR,node:'1646:3518'},
@@ -174,7 +174,7 @@
    christmas:{eb:'FOR CHRISTMAS',h:'MERRY\\nCHRISTMAS,\\nJAMIE!',pill:'MERRY CHRISTMAS!',noun:'Christmas ',note:'Merry Christmas, Jamie! Hope this one kicks off something big.'}};
   function occD(){return OCCD[state.occ]||OCCD.because}
   function occSub(t){var O=occD();if(state.occ==='birthday'&&0)return t;
-   return t.replace(/FOR YOUR BIRTHDAY/g,O.eb).replace(/HAPPY\\nBIRTHDAY,\\nJAMIE!/g,O.h).replace(/HAPPY BIRTHDAY, JAMIE\./g,O.h.replace(/\\n/g,' ').replace(/!$/,'.')).replace(/HAPPY BIRTHDAY!/g,O.pill)
+   return t.replace(/FOR YOUR BIRTHDAY/g,O.eb).replace(/HAPPY\\nBIRTHDAY,\\nJAMIE!/g,O.h).replace(/HAPPY BIRTHDAY, JAMIE\./g,O.h.replace(/\\n/g,' ').replace(/!$/,'.')).replace(/HAPPY BIRTHDAY!/g,O.pill).replace(/^Happy birthday!$/,O.pill.charAt(0)+O.pill.slice(1).toLowerCase())
     .replace(/Happy birthday, Jamie! Hope this one kicks off something big\./g,O.note).replace(/a birthday gift/g,'a '+O.noun+'gift').replace(/a  gift/g,'a gift').replace(/\b(FROM|NOTE FROM) CHIP\b/g,'$1 UNCLE CHIP').replace(/^Chip$/,'Uncle Chip').replace(/^Chip sent you/,'Uncle Chip sent you')}
   var state_defaults={amt:100,occ:'because',occName:'Just because'};
   state.id='S01b';state.bp='mobile';

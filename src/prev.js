@@ -26,17 +26,18 @@ var PV_T={W:770,cx:32,p:35,tw:700,hh:675,fe:14,
  gap2:20,gapL:80,ln:{w:312.5,h:347.5,step:327.5,art:[12.5,12.5,287.5,175],glow:[40,12.5,232,175],pc:[127.7,72,57],pi:[144,87.5,26],ch:[25,25,82,30],cx:9,cy:6,du:[266,161.5],ti:[20,207.5,272.5],ds:[20,238.5,272.5],pk:[20,307.5,178]},
  lhdr:{sub:82,cta:32.5},cta:{h:70,gap:16},rdy:92,ban:{h:[48,56],gap:20},ac:{w:344.2,h:173.5,x2:357.1,dy:189.5,tl:[20,20,50],ic:[31,31,28],lk:[303.4,22,20.8],ti:[20,87.5],ds:[20,117.5]},
  ft:{g:64,u:56,d:48,end:25},fsz:16,bm:14};
-function pvLines(v,M){var sealed=v==='b'||v==='d',les=v==='a'||v==='b',claim=v==='c',L=[],W=M.W,p=M.p,tw=M.tw,y;
+function pvLines(v,M,live){var sealed=v==='b'||v==='d',les=v==='a'||v==='b',claim=v==='c',L=[],W=M.W,p=M.p,tw=M.tw,y;
  function B(x,y,w,h,e){L.push('B '+x+' '+y+' '+w+' '+h+(e?' '+e:''))}
  function T(x,y,w,h,al,f,fs,c,ls,lh,s,u){L.push('X '+x+' '+y+' '+w+' '+h+' '+al+' '+f+' '+fs+' '+c+' '+(ls||0)+' '+(lh||0)+' '+(u?'u':'-')+' | '+s)}
  function V(x,y,w,h,n,c){L.push('V '+x+' '+y+' '+w+' '+h+' '+n+' '+(c||'#141210'))}
  var SH1='d=0,7.8,20.8,-2.6,#000000/0.1',SH2='d=0,15.6,39,-5.2,#000000/0.2',SH3='d=0,13,36.4,-5.2,#000000/0.1';
  var hits=[],MU='#62594f',IN='#141210',CR='#fbf7ee',fe=M.fe,sfs=M.fsz;
  /* hero */
- B(0,0,W,M.hh,'g=#14120f/0.3@0,#14120f/0.2@0.4,#14120f/0.9@1');
+ if(!live)B(0,0,W,M.hh,'g=#14120f/0.3@0,#14120f/0.2@0.4,#14120f/0.9@1');
  T(M.g[0],M.g[1],M.g[2],M.g[3],'L','P7',30,CR,0,0,'gifty');
- B(M.cl[0],M.cl[1],M.cl[2],M.cl[2],'c=#fbf7ee r=9999 '+SH1);V(M.cl[0]+M.cl[2]/2-8,M.cl[1]+M.cl[2]/2-8,16,16,'close');
- hits.push([M.cl[0],M.cl[1],M.cl[2],M.cl[2],'pclose']);
+ B(M.cl[0],M.cl[1],M.cl[2],M.cl[2],'c=#fbf7ee r=9999 '+SH1);
+ if(live){var mc=M.cl[0]+M.cl[2]/2,mt=M.cl[1]+M.cl[2]/2;[-6,0,6].forEach(function(o){B(mc-10,mt+o-1.25,20,2.5,'c=#141210 r=2')});hits.push([M.cl[0],M.cl[1],M.cl[2],M.cl[2],'menu'])}
+ else{V(M.cl[0]+M.cl[2]/2-8,M.cl[1]+M.cl[2]/2-8,16,16,'close');hits.push([M.cl[0],M.cl[1],M.cl[2],M.cl[2],'pclose'])}
  T(p,M.eb[0],364,M.eb[1],'L','P5',fe,CR,1.4,0,'FOR YOUR BIRTHDAY · FROM UNCLE CHIP');
  T(p,M.hd[0],tw,M.hd[1],'L','OB',M.hd[2],CR,0,M.hd[3],'HAPPY\\nBIRTHDAY,\\nJAMIE!');
  T(p,M.sb[0],tw,M.sb[1],'L','P4',M.sb[2],CR,0,M.sb[3],'Uncle Chip sent you $100 of Bitcoin.');
@@ -52,7 +53,7 @@ function pvLines(v,M){var sealed=v==='b'||v==='d',les=v==='a'||v==='b',claim=v==
  T(p+g.us[0],y+g.us[1],40,21,'L','P6',14,IN,0,0,'USD');
  T(p+g.bt[0],y+g.bt[1],160,24,'L','P4',g.bt[2],MU,0,0,'0.001205 BTC');T(p+g.st[0],y+g.st[1],240,20,'L','P4',14,MU,0,19.6,'120,500 sat at today\'s rate');
  y+=g.h+M.nt.gap;
- if(claim){B(p,y,tw,M.cta.h,'c=#141210 r=36.4 '+SH1);T(p,y+M.cta.h/2-15,tw,30,'C','P6',20,CR,0,0,'Claim your $100');hits.push([p,y,tw,M.cta.h,'toast:Claiming is disabled in a preview.']);y+=M.cta.h+(M.W>900?36:M.nt.gap)}
+ if(claim){B(p,y,tw,M.cta.h,'c=#141210 r=36.4 '+SH1);T(p,y+M.cta.h/2-15,tw,30,'C','P6',20,CR,0,0,'Claim your $100');hits.push([p,y,tw,M.cta.h,live?'next':'toast:Claiming is disabled in a preview.']);y+=M.cta.h+(M.W>900?36:M.nt.gap)}
  var n=M.nt;B(p,y,tw,n.h,'c=#fbf7ee r=24 '+SH3);T(p+n.e[0],y+n.e[1],tw-60,24,'L','P5',fe,MU,1.4,0,'A NOTE FROM UNCLE CHIP');
  T(p+n.b[0],y+n.b[1],tw-60,26,'L','P4',n.bs,IN,0,26.1,'Happy birthday, Jamie! Hope this one kicks off something big.');T(p+n.s[0],y+n.s[1],120,20,'L','P6',16,IN,0,20,'Uncle Chip');
  y+=n.h;
@@ -86,8 +87,8 @@ function pvLines(v,M){var sealed=v==='b'||v==='d',les=v==='a'||v==='b',claim=v==
   T(x+ln.pk[0],ly+ln.pk[1],ln.pk[2],21,'L','P5',14,MU,1.3,0,les?'PICKED BY UNCLE CHIP':'RECOMMENDED');
   hits.push([x,ly,ln.w,ln.h,'lesson:'+(i+1)])}
  y=ly+ln.h+M.lhdr.cta;
- if(les){B(p,y,tw,M.cta.h,'c=#141210 r=36.4 '+SH1);T(p,y+M.cta.h/2-15,tw,30,'C','P6',20,CR,0,0,'Start lesson 1');hits.push([p,y,tw,M.cta.h,'lesson:1']);y+=M.cta.h+M.cta.gap}
- B(p,y,tw,M.cta.h,'r=36.4 l=#141210/2');T(p,y+M.cta.h/2-15,tw,30,'C','P6',20,IN,0,0,'View all lessons');hits.push([p,y,tw,M.cta.h,'toast:All lessons open in the real app.']);
+ if(les){B(p,y,tw,M.cta.h,'c=#141210 r=36.4 '+SH1);T(p,y+M.cta.h/2-15,tw,30,'C','P6',20,CR,0,0,'Start lesson 1');hits.push([p,y,tw,M.cta.h,live?'goid:R04':'lesson:1']);y+=M.cta.h+M.cta.gap}
+ B(p,y,tw,M.cta.h,'r=36.4 l=#141210/2');T(p,y+M.cta.h/2-15,tw,30,'C','P6',20,IN,0,0,'View all lessons');hits.push([p,y,tw,M.cta.h,live?'goid:R06c':'toast:All lessons open in the real app.']);
  y+=M.cta.h+M.rdy;
  sec(y,"WHEN YOU'RE READY",'WHAT YOU CAN\\nDO WITH IT.','');L.pop();
  var by=y+M.gl.subo,two=claim||v==='b'||v==='d'&&false,bh=(claim||v==='b')?M.ban.h[1]:M.ban.h[0];
@@ -102,8 +103,7 @@ function pvLines(v,M){var sealed=v==='b'||v==='d',les=v==='a'||v==='b',claim=v==
   if(locked)V(x+a.lk[0],yy+a.lk[1],a.lk[2],a.lk[2],'lock','#6e6459');
   if(soon){B(x+a.w-80,yy+22,60,26,'c=rgba(20,18,16,.1) r=999');T(x+a.w-80,yy+25,60,20,'C','P5',12,'#4d463e',0,0,'Soon')}
   T(x+a.ti[0],yy+a.ti[1],a.w-40,20,'L','P6',16,IN,0,20,c[0]);T(x+a.ds[0],yy+a.ds[1],a.w-40,20,'L','P4',14,MU,0,19.6,c[1]);
-  if(!dim)hits.push([x,yy,a.w,a.h,i===2?'toast:Claiming is disabled in a preview.':'toast:'+c[0].replace(/ /g,'_')+'_is_not_part_of_this_preview.']);
-  if(claim&&i===2)hits.push([x,yy,a.w,a.h,'toast:Claiming is disabled in a preview.'])});
+  if(!dim)hits.push([x,yy,a.w,a.h,live?(i===2?'next':i===0?'tosend':'toast:'+c[0].replace(/ /g,'_')+'_is_coming_soon.'):i===2?'toast:Claiming is disabled in a preview.':'toast:'+c[0].replace(/ /g,'_')+'_is_not_part_of_this_preview.'])});
  y+=3*a.dy-(a.dy-a.h)+M.ft.g;
  T(p,y,tw,46,'C','P7',16,IN,0,23.2,'New to this? \\n{P4 16 #141210}The {P6 16 #141210}Gifty welcome video{P4 16 #141210} covers it in two minutes.');
  T(p,y+M.ft.u,tw,22,'C','P4',16,'#14120f',0,22.4,'Uncle Chip via Gifty · app.giftylabs.io');
@@ -125,3 +125,18 @@ function pvMobile(v){var bd=s03(),m=figScreen('P03'+v)(),T0=44,h=T0+m.h;
   +'<div class="psheet" style="position:absolute;left:0;top:'+T0+'px;width:390px;height:'+m.h+'px;border-radius:28px 28px 0 0;overflow:hidden;background:#ffd000;box-shadow:0 -8px 40px rgba(0,0,0,.35)">'+m.html+'<div style="position:absolute;left:175px;top:8px;width:40px;height:5px;border-radius:3px;background:rgba(251,247,238,.8);z-index:5;pointer-events:none"></div></div>'}}
 function prevFn(v){return function(){return WIDE?pvWide(v):pvMobile(v)}}
 function prevHero(){if(!WIDE)return {x:0,y:44,w:390,h:540,r:0};var Wp=K>1.27?1280:834,M=Wp===1280?PV_D:PV_T;return {x:M.cx/K-B,y:48/K,w:M.W/K,h:M.hh/K,r:28/K,cw:SW}}
+
+/* Receive R03 family on tablet/desktop: full page from the same Figma measurements as the preview modal
+   (Figma 1764:3422 / 1764:1802 / 1764:2012 / 1764:2182 tablet, 1764:3744 / 3940 / 4150 / 4320 desktop: content x 67 / 156.4). */
+function recvWide(v){var Wp=K>1.27?1280:834,M=Wp===1280?PV_D:PV_T,r=pvLines(v,M,1),gk='RVW'+v+(Wp===1280?'D':'T'),s={K:K,CW:CW,SW:SW,B:B,W:WIDE},o;
+ FIGDATA[gk]={title:'',acts:{},nochrome:1,hits:r.hits,lines:'# '+gk+' h='+r.h+'\n'+r.lines};
+ K=1;CW=390;SW=M.W;B=0;WIDE=false;
+ try{o=figScreen(gk)()}finally{K=s.K;CW=s.CW;SW=s.SW;B=s.B;WIDE=s.W}
+ var bg=(typeof heroBG==='function'&&heroBG())||'',hero=bg?'background:url(&quot;'+bg+'&quot;) center/cover':(typeof heroFB==='function'?heroFB():'background:#5b4a3a');
+ var fr='<div style="position:absolute;left:'+(-s.B)+'px;top:0;width:'+Wp+'px;height:'+r.h+'px;transform:scale('+(1/s.K)+');transform-origin:0 0;background:#ffd000">'
+  +'<div style="position:absolute;left:0;top:0;width:'+Wp+'px;height:'+M.hh+'px;'+hero+'"></div>'
+  +'<div style="position:absolute;left:0;top:0;width:'+Wp+'px;height:'+M.hh+'px;background:linear-gradient(180deg,rgba(20,18,15,.3) 0%,rgba(20,18,15,.2) 40%,rgba(20,18,15,.9) 100%)"></div>'
+  +'<div style="position:absolute;left:'+M.cx+'px;top:0;width:'+M.W+'px;height:'+r.h+'px">'+o.html+'</div></div>';
+ return {h:Math.ceil(r.h/s.K),html:fr}}
+function recvHero(){if(!WIDE)return null;var Wp=K>1.27?1280:834,M=Wp===1280?PV_D:PV_T;return {x:-B,y:0,w:Wp/K,h:M.hh/K,r:0,cw:SW}}
+function recvFn(v,key){var base=figScreen(key);return function(){return WIDE?recvWide(v):base()}}
