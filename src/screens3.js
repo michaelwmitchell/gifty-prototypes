@@ -226,7 +226,7 @@ B 24 910 342 56 r=28 l=#141210/1.5
 X 24 928 342 24 C P6 16 #141210 0 0 - | Send me updates
 X 24 980 342 20 C P6 14 #141210 0 0 - | Not now`};
 /* ---- Your gifts (NEW Dec 20, Figma 3682:2632 / 2746 / 3000): one builder for mobile, tablet and desktop. 1/2/3 card columns. ---- */
-function ledgerWide(kind,f){var S=kind==='S',IN2='#141210',CRM='#fbf7ee',MU3='#5c544a',wide=WIDE,CWd=wide?SW*K:CW,cols=CWd>=1100?3:(CWd>=700?2:1),
+function ledgerWide(kind,f,emp){var S=kind==='S',IN2='#141210',CRM='#fbf7ee',MU3='#5c544a',wide=WIDE,CWd=wide?SW*K:CW,cols=CWd>=1100?3:(CWd>=700?2:1),
  mg=!wide?28:(K>1.28?120:40),cwid=CWd-2*mg,gap=wide?14:12,cardW=(cwid-gap*(cols-1))/cols,dy=wide?15:0,
  PL={red:['#fbe1dc','#9b1c13','x'],amb:['#ffe7b0','#7a4600','w'],grn:['#d8f1dc','#14602b','c']},PWD={'Gift closed':65,'Bounced':54,'Top up':42,'Not opened yet':93,'Claimed Aug 2':90},BW={'Recover':82,'Gift details':98,'Top up':74,'Claim':69},
  rowsS=[{n:'Alex',a:'≈$100',s:'Unopened for 90 days',p:['red','Gift closed'],b:'Recover',t:['All','Closed','Needs action'],toast:'Recovering a closed gift opens in the real app.'},
@@ -241,15 +241,15 @@ function ledgerWide(kind,f){var S=kind==='S',IN2='#141210',CRM='#fbf7ee',MU3='#5
   {n:'From Dad',a:'≈$200',s:'Birthday',x:'Sealed until May 30, 2027',t:['All','Sealed'],go:'R05'},
   {n:'From Priya',a:'≈$25',s:'Added to your balance',p:['grn','Claimed Aug 2'],t:['All','Claimed'],go:'R05'}],
  chips=S?[['All',51],['Needs action',116],['Opened',84],['Sealed',77],['Claimed',88],['Closed',78],['Self sent',87]]:[['All',51],['Ready to claim',127],['Claiming',92],['Sealed',77],['Claimed',88]],
- rows=S?rowsS:rowsR,vis=rows.filter(function(r){return r.t.indexOf(f)>=0});
+ rows=S?rowsS:rowsR,vis=emp?[]:rows.filter(function(r){return r.t.indexOf(f)>=0});
  function ico(k,x,y,c,z){z=z||16;var P={x:'<circle cx="8" cy="8" r="6.25"/><path d="M5.9 5.9l4.2 4.2M10.1 5.9L5.9 10.1"/>',w:'<circle cx="8" cy="8" r="6.25"/><path d="M8 4.8v3.6"/><circle cx="8" cy="11" r=".5" fill="'+c+'"/>',c:'<circle cx="8" cy="8" r="6.25"/><path d="M5.4 8.2l1.8 1.8 3.4-3.6"/>',s:'<circle cx="7" cy="7" r="5"/><path d="M10.7 10.7L14 14"/>'}[k];
   return '<div style="left:'+x+'px;top:'+y+'px;width:'+z+'px;height:'+z+'px"><svg viewBox="0 0 16 16" width="100%" height="100%" fill="none" stroke="'+c+'" stroke-width="'+(k==='s'?'1.2':'1.1')+'" stroke-linecap="round" stroke-linejoin="round">'+P+'</svg></div>'}
  var o=tx(mg,78+(wide?12:0),'YOUR GIFTS.',{f:'OB',s:64,w:cwid,lh:80});
  o='<div class="hl" style="left:'+mg+'px;top:'+(wide?92:84)+'px;font-size:64px;line-height:80px;width:'+cwid+'px">YOUR GIFTS.</div>'
- +tx(mg,189+dy+(wide?4:0),S?'5 SENT  ·  ≈$575':'4 RECEIVED  ·  ≈$315',{f:6,s:11,ls:.7,w:300});
+ +tx(mg,189+dy+(wide?4:0),S?'5 SENT  ·  ≈$575':(emp?'0 RECEIVED':'4 RECEIVED  ·  ≈$315'),{f:6,s:11,ls:.7,w:300});
  var ty=222+dy+(wide?4:0),tw=wide?223:cwid,sw=wide?[92,119]:[(cwid-8)/2,(cwid-8)/2],w1=sw[0],w2=sw[1];
  o+=box(mg,ty,tw,50,{bg:CRM,r:25})+box(mg+4+(S?0:w1),ty+4,S?w1:w2,42,{bg:IN2,r:21})
- +tx(mg+4+w1/2,ty+15,'Sent · 5',{f:S?6:6,s:13,c:S?CRM:IN2,w:w1,a:'c',np:1})+tx(mg+4+w1+w2/2,ty+15,'Received · 4',{f:6,s:13,c:S?IN2:CRM,w:w2,a:'c',np:1})
+ +tx(mg+4+w1/2,ty+15,'Sent · 5',{f:S?6:6,s:13,c:S?CRM:IN2,w:w1,a:'c',np:1})+tx(mg+4+w1+w2/2,ty+15,(emp?'Received · 0':'Received · 4'),{f:6,s:13,c:S?IN2:CRM,w:w2,a:'c',np:1})
  +box(mg+4,ty+4,w1,42,{attr:S?'':'data-act="toS8"'})+box(mg+4+w1,ty+4,w2,42,{attr:S?'data-act="toR8"':''});
  var sy=ty+66,sw2=wide?420:cwid;
  o+=box(mg,sy,sw2,46,{bg:CRM,r:23})+ico('s',mg+16,sy+14,'#5c544a',18)+tx(mg+46,sy+13,S?'Search by name, amount or status':'Search by sender, amount or status',{f:4,s:13,c:MU3,w:sw2-60,np:1})+box(mg,sy,sw2,46,{attr:'data-act="toast" data-id="Search works in the real app."'});
@@ -259,7 +259,7 @@ function ledgerWide(kind,f){var S=kind==='S',IN2='#141210',CRM='#fbf7ee',MU3='#5
  else o+='<div class="cs" id="cs" style="left:0;top:'+(cy-1)+'px;width:'+CW+'px;height:41px"><div style="position:relative;left:0;top:0;width:'+(mg+cx+20)+'px;height:41px">'+ch+'</div></div>';
  var y0=cy+55;o+=tx(mg,y0,'Sort: Newest first',{f:6,s:11,w:200});
  var top=y0+33,rowY=top,i,row=[],rh=0;
- if(!vis.length)o+=tx(mg,top+6,'Nothing here yet.',{s:12,c:MU3,w:cwid});
+ var eh=0;if(!vis.length){var ew=wide?Math.min(cwid,560):cwid;eh=96;o+=box(mg,top,ew,eh,{bg:CRM,r:20,sh:'0 4px 14px rgba(0,0,0,.1)'})+tx(mg+20,top+20,emp?'No gifts received yet.':'Nothing here yet.',{f:6,s:15,w:ew-40})+tx(mg+20,top+48,emp?'When someone sends you a gift and you open it, it shows up here.':'No gifts match this filter. Try All.',{s:12,lh:18,c:MU3,w:ew-40,wrap:1})}
  vis.forEach(function(r,k){var c=k%cols,x=mg+c*(cardW+gap),ft=r.b?134:(r.p?128:118),X=x+16,iw=cardW-32;
   o+=box(x,rowY,cardW,ft,{bg:CRM,r:20,sh:'0 4px 14px rgba(0,0,0,.1)',attr:r.go&&!r.bgo?'data-act="goid" data-id="'+r.go+'"':''});
   o+=tx(X,rowY+14,r.n,{f:6,s:15,w:iw-100})+tx(X+iw,rowY+14,r.a,{f:6,s:15,w:iw,a:'r'})+tx(X,rowY+47,r.s,{f:4,s:12,c:MU3,w:iw,np:1})+box(X,rowY+75,iw,1,{bg:'#e5e0d4'});
@@ -267,7 +267,7 @@ function ledgerWide(kind,f){var S=kind==='S',IN2='#141210',CRM='#fbf7ee',MU3='#5
   if(r.x)o+=tx(X,rowY+(r.b?94:86),r.x,{f:5,s:12,c:MU3,w:iw-90,np:1});
   if(r.b){var bw=BW[r.b];o+=box(X+iw-bw,rowY+86,bw,34,{bg:IN2,r:17,attr:r.bgo||r.go?(r.bgo?'data-act="goid" data-id="'+r.go+'"':(r.toast?'data-act="toast" data-id="'+r.toast+'"':'data-act="goid" data-id="'+r.go+'"')):'data-act="toast" data-id="'+r.toast+'"'})+tx(X+iw-bw/2,rowY+94,r.b,{f:6,s:12,c:CRM,w:bw,a:'c',np:1})}
   rh=Math.max(rh,ft);if(c===cols-1||k===vis.length-1){rowY+=rh+gap;rh=0}});
- var by=(vis.length?rowY:top+40)+2;
+ var by=(vis.length?rowY:top+eh+gap)+2;
  o+=box(mg,by,wide?179:cwid,53,{bg:IN2,r:27,attr:'data-act="tosend"'})+tx(mg+(wide?179:cwid)/2,by+16,'Send another gift',{f:6,s:14,c:CRM,w:wide?179:cwid,a:'c',np:1});
  if(wide)return {h:Math.max(844,Math.ceil((by+53+40)/K)),html:logo()+menu()+'<div style="left:'+(-B)+'px;top:0;width:'+CWd+'px;height:'+(by+93)+'px;transform:scale('+(1/K)+');transform-origin:0 0">'+o+'</div>'};
  return {h:Math.max(844,by+53+40),html:logo()+menu()+o}}

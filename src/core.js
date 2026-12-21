@@ -117,7 +117,7 @@
     {id:'S06c',name:'Your gift is funded · send it yourself',fn:figScreen('S06c'),next:'S06d',group:PB,node:'1646:1270'},
     {id:'S06cs',name:'Share sheet · Send it to Jamie',fn:function(){var b=figScreen('S06c')(),sh=figScreen('S06cs')();return {h:b.h,html:b.html+sh.html}},group:PB,node:'1651:293'},
     {id:'S06d',name:'Variant · funded gift preview',fn:figScreen('S06d'),mode:'hero',hero:function(){return {x:20,y:208,w:350,h:150,r:24}},group:PB,node:'1646:1354'},
-    {id:'S08B',name:'Your gifts · Self sent filter',fn:figScreen('S08B'),group:PB,node:'1646:1290'}],
+    {id:'S08B',name:'Your gifts · Self sent filter',fn:function(){return ledgerWide('S','Self sent')},group:PB,node:'1646:1290'}],
   recv:[
     {id:'R01',name:'Gift email',fn:emailScreen({trigger:'E01 · RECIPIENT · TRIGGER: Gift is fully paid and the sender chose Send by Gifty.',inbox:1,sender:'Uncle Chip',to:'set by the protocol (never a variable)',subject:'Uncle Chip sent you a birthday gift',pre:'See your gift right away. You only sign in when you open it.',head:'Uncle Chip sent you a gift.',note:'Happy birthday, Jamie! Hope this one kicks off something big.',lessons:'Unlocks after 1 short lesson',ret:'',btn:'View gift',h:848}),nochrome:1,next:'R02',group:RECV,node:'1646:1647'},
     {id:'R02',name:'Gift preview · identity steps explained',fn:recvFn('r2','R02'),hero:recvHero,wnc:1,nochrome:1,group:RECV,node:'1646:3191',next:'R02c'},
@@ -147,7 +147,7 @@
     {id:'E12',name:'On hold · sender delete details',fn:EMAILFN['E12'],nochrome:1,group:EM_G,node:'1652:468'},
     {id:'E13',name:'On hold · recipient delete details',fn:EMAILFN['E13'],nochrome:1,group:EM_G,node:'1652:482'},
     {id:'E14',name:'Deposit arrived',fn:EMAILFN['E14'],nochrome:1,group:EM_G,node:'3703:75538'},
-    {id:'R08b',name:'Your gifts · Received · empty',fn:figScreen('R08b'),group:RECV,node:'1840:832'},
+    {id:'R08b',name:'Your gifts · Received · empty',fn:function(){return ledgerWide('R','All',1)},group:RECV,node:'1840:832'},
     {id:'D02',name:'Delete my details · confirmation (received gift)',fn:overSheet(function(){return curFn('R06')()},'D02'),wnc:1,group:RECV,node:'1646:3964'},
     {id:'R06',name:'Claimed · gift-page style',fn:(function(){var m=figScreen('R06');return function(){return WIDE?curFn('R06a')():m()}})(),wnc:1,group:BAL,node:'1646:3707'},
     {id:'R06d',name:'Protect your gift',fn:figScreen('R06d'),group:BAL,node:'1646:3275'},
