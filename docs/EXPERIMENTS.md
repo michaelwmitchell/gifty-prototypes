@@ -10,3 +10,5 @@ The **Experiments** flow (Screens tab → Flow → Experiments) shows design exp
 Groups become headings in the Screens tab. Tap an image to zoom to full size. Comments use the normal pin/comment capture and land in the same comments Sheet with flow = `exp`, the entry id (e.g. YGk2) and the Figma node id.
 
 Currently included: Your gifts (Figma 3477, 3585, 3587, 3594), Occasion selector and preview header options (3572:1711), Status emails: carry the celebration (3565:31014; E01/E02/E04/E11 at Light, Medium, Heavy plus inbox views).
+
+Added Dec 23: Your gifts MVP direction (3667:1843), Dec 22 call options (3745:2269 pill reduction, 3746:2003 send flow, 3747:2080 withdraw/chart/delete details, 3765:2200 dashboard home and signed-in account, 3766:2210 what-you-can-do pages) and the three ChatGPT studies (3770:2253, 3771:2253, 3772:2253). 111 entries in total. Not included: the Dec 20 edge-fade and ultra-wide A–D boards (decided and built) and the 85-frame email boards.

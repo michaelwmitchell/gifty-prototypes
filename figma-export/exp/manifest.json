@@ -484,5 +484,518 @@
   "bp": "desktop",
   "board": 0,
   "file": "3663-621.png"
+ },
+ {
+  "id": "YMs1",
+  "node": "3667:1844",
+  "name": "Sent · Mobile",
+  "group": "Your gifts · MVP direction (Dec 20)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3667-1844.png"
+ },
+ {
+  "id": "YMs2",
+  "node": "3667:1955",
+  "name": "Sent · Tablet",
+  "group": "Your gifts · MVP direction (Dec 20)",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3667-1955.png"
+ },
+ {
+  "id": "YMs3",
+  "node": "3667:2066",
+  "name": "Sent · Desktop",
+  "group": "Your gifts · MVP direction (Dec 20)",
+  "bp": "desktop",
+  "board": 0,
+  "file": "3667-2066.png"
+ },
+ {
+  "id": "YMr1",
+  "node": "3667:2181",
+  "name": "Received · Mobile",
+  "group": "Your gifts · MVP direction (Dec 20)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3667-2181.png"
+ },
+ {
+  "id": "YMr2",
+  "node": "3667:2248",
+  "name": "Received · Tablet",
+  "group": "Your gifts · MVP direction (Dec 20)",
+  "bp": "tablet",
+  "board": 0,
+  "file": "3667-2248.png"
+ },
+ {
+  "id": "YMr3",
+  "node": "3667:2315",
+  "name": "Received · Desktop",
+  "group": "Your gifts · MVP direction (Dec 20)",
+  "bp": "desktop",
+  "board": 0,
+  "file": "3667-2315.png"
+ },
+ {
+  "id": "YPr0",
+  "node": "3745:2270",
+  "name": "Current",
+  "group": "Your gifts · Pill reduction (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3745-2270.png"
+ },
+ {
+  "id": "YPr1",
+  "node": "3745:2386",
+  "name": "A · Filters in one menu",
+  "group": "Your gifts · Pill reduction (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3745-2386.png"
+ },
+ {
+  "id": "YPr2",
+  "node": "3745:2513",
+  "name": "B · Three plain filters",
+  "group": "Your gifts · Pill reduction (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3745-2513.png"
+ },
+ {
+  "id": "YPr3",
+  "node": "3745:2629",
+  "name": "C · No pills, grouped list",
+  "group": "Your gifts · Pill reduction (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3745-2629.png"
+ },
+ {
+  "id": "YPr4",
+  "node": "3745:2765",
+  "name": "D · Bigger tiles",
+  "group": "Your gifts · Pill reduction (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3745-2765.png"
+ },
+ {
+  "id": "YSf1",
+  "node": "3746:2004",
+  "name": "S03 · A · Centred occasion",
+  "group": "Send flow options · S03, S03b, S04 (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3746-2004.png"
+ },
+ {
+  "id": "YSf2",
+  "node": "3746:2061",
+  "name": "S03b · A · Three clear choices",
+  "group": "Send flow options · S03, S03b, S04 (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3746-2061.png"
+ },
+ {
+  "id": "YSf3",
+  "node": "3746:2174",
+  "name": "S03b · B · Bundle first",
+  "group": "Send flow options · S03, S03b, S04 (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3746-2174.png"
+ },
+ {
+  "id": "YSf4",
+  "node": "3746:2273",
+  "name": "S04 · A · Choice on the review page",
+  "group": "Send flow options · S03, S03b, S04 (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3746-2273.png"
+ },
+ {
+  "id": "YSf5",
+  "node": "3746:2365",
+  "name": "S04 · B · Its own screen",
+  "group": "Send flow options · S03, S03b, S04 (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3746-2365.png"
+ },
+ {
+  "id": "YSf6",
+  "node": "3764:2225",
+  "name": "S04 · C · Review plus two ways to send",
+  "group": "Send flow options · S03, S03b, S04 (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3764-2225.png"
+ },
+ {
+  "id": "YWd1",
+  "node": "3747:2081",
+  "name": "Withdraw · B · You have, first",
+  "group": "Withdraw, chart, Delete my details (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3747-2081.png"
+ },
+ {
+  "id": "YWd2",
+  "node": "3747:2133",
+  "name": "Withdraw · C · Use it all",
+  "group": "Withdraw, chart, Delete my details (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3747-2133.png"
+ },
+ {
+  "id": "YWd3",
+  "node": "3747:2185",
+  "name": "Chart · TradingView on a phone",
+  "group": "Withdraw, chart, Delete my details (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3747-2185.png"
+ },
+ {
+  "id": "YWd4",
+  "node": "3747:2282",
+  "name": "Remove my name and note · A · Clearer name",
+  "group": "Withdraw, chart, Delete my details (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3747-2282.png"
+ },
+ {
+  "id": "YWd5",
+  "node": "3747:2348",
+  "name": "Remove my name and note · B · By request",
+  "group": "Withdraw, chart, Delete my details (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3747-2348.png"
+ },
+ {
+  "id": "YDh1",
+  "node": "3765:2201",
+  "name": "Home · A · Value, then gifts",
+  "group": "Dashboard home and signed-in account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3765-2201.png"
+ },
+ {
+  "id": "YDh2",
+  "node": "3765:2278",
+  "name": "Home · B · Gifts and balance in one",
+  "group": "Dashboard home and signed-in account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3765-2278.png"
+ },
+ {
+  "id": "YDh3",
+  "node": "3765:2371",
+  "name": "Home · C · Timeline",
+  "group": "Dashboard home and signed-in account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3765-2371.png"
+ },
+ {
+  "id": "YDh4",
+  "node": "3765:2438",
+  "name": "Home · Sent view of A",
+  "group": "Dashboard home and signed-in account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3765-2438.png"
+ },
+ {
+  "id": "YDh5",
+  "node": "3765:2519",
+  "name": "Signed in · A · Top of the menu",
+  "group": "Dashboard home and signed-in account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3765-2519.png"
+ },
+ {
+  "id": "YDh6",
+  "node": "3765:2743",
+  "name": "Signed in · B · Profile circle",
+  "group": "Dashboard home and signed-in account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3765-2743.png"
+ },
+ {
+  "id": "YDh7",
+  "node": "3765:2821",
+  "name": "Signed in · C · Always visible line",
+  "group": "Dashboard home and signed-in account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3765-2821.png"
+ },
+ {
+  "id": "YWy1",
+  "node": "3766:2211",
+  "name": "What you can do · Re-gift",
+  "group": "What you can do pages, help tooltip, shorter giving (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3766-2211.png"
+ },
+ {
+  "id": "YWy2",
+  "node": "3766:2247",
+  "name": "What you can do · Transfer",
+  "group": "What you can do pages, help tooltip, shorter giving (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3766-2247.png"
+ },
+ {
+  "id": "YWy3",
+  "node": "3766:2295",
+  "name": "What you can do · Claim",
+  "group": "What you can do pages, help tooltip, shorter giving (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3766-2295.png"
+ },
+ {
+  "id": "YWy4",
+  "node": "3766:2331",
+  "name": "What you can do · Spend",
+  "group": "What you can do pages, help tooltip, shorter giving (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3766-2331.png"
+ },
+ {
+  "id": "YWy5",
+  "node": "3766:2374",
+  "name": "What you can do · Stake",
+  "group": "What you can do pages, help tooltip, shorter giving (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3766-2374.png"
+ },
+ {
+  "id": "YWy6",
+  "node": "3766:2410",
+  "name": "What you can do · Plan",
+  "group": "What you can do pages, help tooltip, shorter giving (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3766-2410.png"
+ },
+ {
+  "id": "YWy7",
+  "node": "3766:2446",
+  "name": "Help tooltip · open",
+  "group": "What you can do pages, help tooltip, shorter giving (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3766-2446.png"
+ },
+ {
+  "id": "YWy8",
+  "node": "3766:2506",
+  "name": "Shorter giving · 1 of 2 · One page",
+  "group": "What you can do pages, help tooltip, shorter giving (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3766-2506.png"
+ },
+ {
+  "id": "YWy9",
+  "node": "3766:2550",
+  "name": "Shorter giving · 2 of 2 · Review and send",
+  "group": "What you can do pages, help tooltip, shorter giving (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3766-2550.png"
+ },
+ {
+  "id": "YCa1",
+  "node": "3770:2257",
+  "name": "A1 · Combined home",
+  "group": "ChatGPT studies · 01 Your gift home (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3770-2257.png"
+ },
+ {
+  "id": "YCa2",
+  "node": "3770:2348",
+  "name": "A2 · Sent",
+  "group": "ChatGPT studies · 01 Your gift home (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3770-2348.png"
+ },
+ {
+  "id": "YCa3",
+  "node": "3770:2441",
+  "name": "B1 · Action first",
+  "group": "ChatGPT studies · 01 Your gift home (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3770-2441.png"
+ },
+ {
+  "id": "YCa4",
+  "node": "3770:2501",
+  "name": "B2 · First send",
+  "group": "ChatGPT studies · 01 Your gift home (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3770-2501.png"
+ },
+ {
+  "id": "YCa5",
+  "node": "3770:2535",
+  "name": "C · One gift",
+  "group": "ChatGPT studies · 01 Your gift home (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3770-2535.png"
+ },
+ {
+  "id": "YCa6",
+  "node": "3770:2588",
+  "name": "A3 · Balance expanded",
+  "group": "ChatGPT studies · 01 Your gift home (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3770-2588.png"
+ },
+ {
+  "id": "YCb1",
+  "node": "3771:2257",
+  "name": "S03 · The note",
+  "group": "ChatGPT studies · 02 Make it personal (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3771-2257.png"
+ },
+ {
+  "id": "YCb2",
+  "node": "3771:2294",
+  "name": "S03b · Choose lessons",
+  "group": "ChatGPT studies · 02 Make it personal (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3771-2294.png"
+ },
+ {
+  "id": "YCb3",
+  "node": "3771:2378",
+  "name": "S04 · Send by email",
+  "group": "ChatGPT studies · 02 Make it personal (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3771-2378.png"
+ },
+ {
+  "id": "YCb4",
+  "node": "3771:2434",
+  "name": "S04 · Share it yourself",
+  "group": "ChatGPT studies · 02 Make it personal (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3771-2434.png"
+ },
+ {
+  "id": "YCb5",
+  "node": "3771:2515",
+  "name": "S06 · Payment code open",
+  "group": "ChatGPT studies · 02 Make it personal (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3771-2515.png"
+ },
+ {
+  "id": "YCc1",
+  "node": "3772:2257",
+  "name": "01 · Wallet",
+  "group": "ChatGPT studies · 03 Balance and account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3772-2257.png"
+ },
+ {
+  "id": "YCc2",
+  "node": "3772:2295",
+  "name": "02 · Bitcoin withdrawal",
+  "group": "ChatGPT studies · 03 Balance and account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3772-2295.png"
+ },
+ {
+  "id": "YCc3",
+  "node": "3772:2342",
+  "name": "03 · Account transfer",
+  "group": "ChatGPT studies · 03 Balance and account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3772-2342.png"
+ },
+ {
+  "id": "YCc4",
+  "node": "3772:2382",
+  "name": "04 · Deposit",
+  "group": "ChatGPT studies · 03 Balance and account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3772-2382.png"
+ },
+ {
+  "id": "YCc5",
+  "node": "3772:2408",
+  "name": "05 · Market context",
+  "group": "ChatGPT studies · 03 Balance and account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3772-2408.png"
+ },
+ {
+  "id": "YCc6",
+  "node": "3772:2470",
+  "name": "06 · Account and privacy",
+  "group": "ChatGPT studies · 03 Balance and account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3772-2470.png"
+ },
+ {
+  "id": "YCc7",
+  "node": "3772:2499",
+  "name": "07 · Request by gift",
+  "group": "ChatGPT studies · 03 Balance and account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3772-2499.png"
+ },
+ {
+  "id": "YCc8",
+  "node": "3772:2527",
+  "name": "08 · Protect your gift",
+  "group": "ChatGPT studies · 03 Balance and account (Dec 22)",
+  "bp": "mobile",
+  "board": 0,
+  "file": "3772-2527.png"
  }
 ]
